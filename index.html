@@ -57,6 +57,9 @@ p{margin:0}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .brand{font:400 1.05rem var(--font-display);letter-spacing:.08em}
+/* The round compass from the app icon, beside the name. */
+.brand-w{display:flex;align-items:center;gap:10px}
+.brand-mark{width:26px;height:26px;flex:none;display:block}
 .goal-line{display:flex;align-items:center;gap:5px;margin-top:3px;font:400 .82rem var(--font-display);color:var(--gold-ink);letter-spacing:.02em}
 .goal-line svg{width:11px;height:11px;flex:none}
 .goal-why{margin:-6px 0 12px;font-size:.85rem;color:var(--ink-2)}
@@ -101,7 +104,7 @@ label,.lbl{display:block;margin:12px 0 6px;font:500 .78rem var(--font-body);colo
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:10px}
 .row-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .row-actions.sm{margin-top:8px;gap:12px}
-.today-end{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.today-end{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 22px}
 .today-end .btn{width:100%;max-width:320px}
 .link.quiet{color:var(--ink-2);font-weight:500;font-size:.8rem;text-decoration-color:color-mix(in srgb,var(--ink-2) 40%,transparent)}
 .hint{color:var(--ink-2);font-size:.9rem;margin-bottom:12px;max-width:60ch}
@@ -187,6 +190,30 @@ details.carry .c-done{color:var(--gold-ink)}
 .intro-dots span{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .intro-dots span.on{background:var(--gold)}
 .intro-a{display:flex;justify-content:space-between;align-items:center}
+.intro-bg.intro-bub{place-items:start center;padding-top:var(--ibt,64px)}
+.intro.q-bubble{margin:0;background:color-mix(in srgb,var(--gold) 22%,var(--surface));display:block}
+.intro.q-bubble::before{top:-8px}
+.intro.q-bubble>.intro-dots{justify-content:center;margin:18px 0 14px}
+.intro.q-bubble>.intro-a{justify-content:space-between;margin-top:0}
+.intro.q-bubble .intro-dots span{background:color-mix(in srgb,var(--ink-2) 28%,transparent)}
+.intro.q-bubble .intro-dots span.on{background:var(--gold)}
+.char-sub{margin:22px 0 4px;font:600 .7rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.char-card .r-chart-h+.char-sub{margin-top:6px}
+.inst h2{margin-bottom:6px}
+.inst-steps{margin:14px 0 4px;padding-left:22px}
+.inst-steps li{margin:0 0 10px;line-height:1.45}
+.inst-ic{width:18px;height:18px;vertical-align:-3px;color:var(--blue,#1f3a8a)}
+.inst-warn{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--gold) 18%,var(--surface));font-size:.92rem}
+.inst-app{margin:12px 0 0;font-size:.95rem}
+.inst-go{margin:14px 0 6px}
+.inst-alt{font-size:.92rem;color:var(--ink-2)}
+.inst-a{margin-top:16px}
+.wkrev{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--gold) 18%,var(--surface));text-align:center}
+.wkrev p{margin:0 0 6px}
+.wkrev .link{font-weight:600}
+.rate-top{margin:0 0 14px}
+.mn-foot .btn{white-space:nowrap;flex:none}
+.intro-gap{height:18px}
 .intro-link{margin:0 0 10px;text-align:right;font-size:.85rem}
 .c-sub{margin:8px 0 0;font:italic 400 .78rem var(--font-body);color:var(--ink-2)}
 details.carry .wk-chev{font-size:1.1rem;line-height:1;color:var(--ink-2);transition:transform .2s}
@@ -320,11 +347,17 @@ textarea[data-bind=rans][placeholder*="\a"],textarea[data-bind=rans]{min-height:
 .r-th .mono{font-size:.66rem;letter-spacing:.06em;margin-right:4px}
 .done-row{margin-top:18px}
 .done-msg{margin:0;font-family:var(--serif,Georgia,serif);font-size:1.05rem;color:var(--gold-ink,var(--ink))}
-.lrow{margin:4px 0 10px;flex-wrap:wrap}
+.seg.lrow{margin:4px 0 10px;flex-wrap:nowrap;gap:4px}
+@media (max-width:370px){.lrow{overflow-x:auto;scrollbar-width:none}.lrow::-webkit-scrollbar{display:none}}
 .lrow button{flex:0 0 auto;padding-left:12px;padding-right:12px}
-.lrow button{font-size:.78rem;padding-left:4px;padding-right:4px;white-space:nowrap}
+.seg.lrow button{flex:1 1 auto;font-size:.74rem;padding-left:3px;padding-right:3px;white-space:nowrap}
 .lq-empty{margin:8px 0 0}
 .th-add{display:block;margin:4px 0 14px}
+.th-out{margin:-4px 0 14px;padding:0 4px}
+.th-out .th-add{margin:0}
+.th-out .row-actions:empty,.th-card .row-actions:empty{display:none}
+/* Character: a thin line between its four questions, so each '+ Answer' clearly belongs to its question. */
+.char-card .q-block+.q-block{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
 .q-opt{font-size:.8em}
 .prac-b .qstep{display:block;margin:8px 0 2px}
 .est-undo{margin:8px 0 0}
@@ -498,7 +531,11 @@ textarea.grow{min-height:2.7rem;resize:none;overflow:hidden;line-height:1.5}
 .lq-q{font-size:.8rem;margin:0 0 8px;font-style:italic}
 .lper{margin:0 0 8px}
 .lq-n{font-size:.68rem;letter-spacing:.06em;margin:6px 0 2px}
-.learn-r #learnq{margin:0 0 6px}
+.learn-r .lqw{position:relative;margin:4px 0 10px}
+.learn-r #learnq{margin:0;width:100%;padding:10px 36px 10px 38px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237b869c' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center;font:400 .95rem var(--font-body);color:var(--ink);-webkit-appearance:none;appearance:none}
+.learn-r #learnq::-webkit-search-cancel-button{display:none}
+.learn-r #learnq:focus{outline:none;border-color:var(--primary)}
+.learn-r .lq-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);font-size:1.2rem;line-height:1;cursor:pointer}
 .ltag{display:block;font:500 .6rem var(--font-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--gold-ink);margin-bottom:1px}
 .ltx{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .psn{display:block;margin-top:2px;font-size:.92rem;line-height:1.4}
@@ -557,15 +594,30 @@ textarea.grow{min-height:2.7rem;resize:none;overflow:hidden;line-height:1.5}
 .wk-det .wk-chev{font-size:1.2rem;line-height:1;color:var(--ink-2);transition:transform .2s}
 .wk-det[open] .wk-chev{transform:rotate(90deg)}
 .wk{display:grid;grid-template-columns:minmax(7rem,1fr) repeat(7,minmax(18px,26px));gap:4px;align-items:center;margin-top:8px}
-.wd{font:500 .66rem var(--font-mono);text-align:center;color:var(--ink-2)}
+.wd{font:500 .74rem var(--font-body);text-align:center;color:var(--ink-2)}
 .wd.now{color:var(--gold-ink)}
 .wn{font-size:.8rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wc{display:block;height:18px;border-radius:4px;border:1px solid var(--line);background:transparent}
 .swatches .wc{width:18px}
-.wc.v1{background:var(--surface-2);border-color:var(--ink-2)}
+/* No: a small dash, so it can't be mistaken for a blank day. */
+.wc.v1{background:transparent;border-color:var(--line);position:relative}
+.wc.v1::after{content:"";position:absolute;left:28%;right:28%;top:50%;height:2px;margin-top:-1px;background:var(--ink-2);border-radius:1px}
 .wc.v2{background:color-mix(in srgb,var(--gold) 45%,var(--surface-2));border-color:transparent}
 .wc.v3{background:var(--gold);border-color:transparent}
-.wc.fut{border-style:dashed;opacity:.5}
+.wc.fut{border-style:dotted;opacity:.6}
+/* Key above the grid: the same cells, small. */
+.wk-key{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:12px 0 2px;font-size:.8rem;color:var(--ink-2)}
+.wk-key span{display:inline-flex;align-items:center;gap:6px}
+.wk-key .wc{width:18px;height:14px}
+/* Week by week reads top-down: the key, the graph, what the bars add up to (average week), then the links. */
+.card.wbw{display:flex;flex-direction:column}
+.card.wbw>*{order:4}
+.card.wbw>.sec-head,.card.wbw>.showing,.card.wbw>.seg{order:0}
+.card.wbw>.wbw-key{order:1;justify-content:flex-start;margin:14px 0 4px}
+.card.wbw>.wk-avg{order:4;margin:12px 0 4px}
+.card.wbw>.wk-nav{order:3;margin-top:10px}
+.card.wbw>svg.wk,.card.wbw>.empty-tag{order:3}
+.card.wbw>button{align-self:flex-start}
 .duty{margin:22px 0 12px}
 .duty:first-of-type{margin-top:4px}
 .duty-n{font:500 .68rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
@@ -649,7 +701,8 @@ body.noscroll{overflow:hidden}
 .sb-h h5{font-size:1.05rem;margin-top:2px}
 .sblock .card{margin-bottom:8px}
 .grp-h{font:500 .7rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);padding:8px 0 2px}
-.wg{grid-column:1/-1;margin-top:8px;font:500 .66rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
+/* Area headings: darker and semibold, so they stand apart from the grey line names under them. */
+.wg{grid-column:1/-1;margin-top:16px;font:700 .8rem var(--font-body);color:var(--ink)}
 .love-end{margin:28px 0 8px}
 .love{margin-top:14px;text-align:center;font:400 1rem var(--font-display);color:var(--gold-ink);letter-spacing:.04em}
 
@@ -667,6 +720,8 @@ body.noscroll{overflow:hidden}
 .yb.a1.on{background:var(--surface);border-color:var(--ink-2);color:var(--ink)}
 
 /* Tomorrow list, practice chips, lesson under its question. */
+.sl-name{flex:1;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 .95rem var(--font-body);color:var(--ink);padding:4px 0}
+.sl-name:focus{outline:none;border-bottom-color:var(--primary)}
 .sl-row{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line)}
 .sl-row:first-child{border-top:0}
 .sl-row label{flex:1;font:400 .95rem var(--font-body);color:var(--ink)}
@@ -695,12 +750,19 @@ body.noscroll{overflow:hidden}
 .mk{display:inline-block;margin-right:6px;font-size:.9em;line-height:1}
 .mk.must{color:var(--gold-ink)}
 .mk.imp{color:var(--primary);font-weight:700}
+.mk.add{color:var(--ink-2);opacity:.55;font-weight:600}
 /* Marked lines show only their ★ or ↑ icon, with no side bar. */
 .mk-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 10px}
 .mkb{font:500 .78rem var(--font-body);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
 .mkb.must[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 18%,var(--surface));border-color:var(--gold);color:var(--gold-ink)}
 .mkb.imp[aria-pressed="true"]{background:color-mix(in srgb,var(--primary) 14%,var(--surface));border-color:var(--primary);color:var(--primary)}
-.mk-msg{flex-basis:100%;margin:2px 0 0;font-size:.8rem;color:var(--warn)}
+.mk-msg{flex-basis:100%;margin:2px 0 0;font-size:.8rem;color:var(--ink-2)}
+.mk-msg p{margin:0}
+.mk-msg.mk-ok{color:var(--gold-ink)}
+.mk-flash{animation:mkflash 1.8s ease-out}
+@keyframes mkflash{0%,35%{background:color-mix(in srgb,var(--gold) 22%,transparent)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.mk-flash{animation:none}}
+.mk-sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .mk-key{margin:-6px 2px 14px;font-size:.82rem;color:var(--ink-2)}
 .mk-key b{font-weight:600;color:var(--ink)}
 .mk-set .row2{padding:6px 0}
@@ -713,18 +775,48 @@ body.noscroll{overflow:hidden}
 .wk-pick{cursor:pointer}
 .wk-pick:focus{outline:none}
 .wk-dim{opacity:.35}
+.wk-avg{margin:10px 0 2px}
+.ls-block{margin:0}
+.ls-block .rd-l{display:inline-block}
+.ls-block>.hint{margin:12px 0 0}
+.ls-now{margin:0 0 4px}
+.ls-block>.wk-ampm{margin:0}
+.ls-hist{list-style:none;margin:6px 0 4px;padding:0}
+.ls-hist li{display:grid;grid-template-columns:5.5em 1fr auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-2)}
+.ls-hist li b{color:var(--ink);font-weight:600}
+.wk-avg-h{margin:0 0 2px;font:700 .8rem var(--font-body);color:var(--ink)}
+.wk-avg-v{margin:0;display:flex;gap:18px;flex-wrap:wrap;color:var(--ink-2);font-size:.85rem}
+.wk-avg-v b{font:600 1.15rem var(--font-body);color:var(--ink);margin-right:2px}
+.wk-avg.wk-picked{display:inline-block;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,var(--surface))}
+.wk-avg.wk-picked .wk-avg-h{color:var(--gold-ink)}
 .wk-ampm.wk-picked{display:inline-block;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--gold-ink);font-weight:600}
 .wk-pick.on .wk-track{fill:color-mix(in srgb,var(--gold) 14%,var(--surface-2))}
 /* Highlighted lines first; kept counts on Journey; graduating an Improve to Non-negotiable. */
-.more-q{display:block;margin:-6px 0 14px;font-size:.84rem}
-.chart .more-q{margin:10px 0 0}
+.more-q{display:flex;align-items:center;gap:6px;width:100%;margin:-6px 0 14px;padding:11px 12px;border:0;border-radius:10px;background:var(--surface-2);color:var(--ink-2);font:500 .9rem var(--font-body);text-align:left;cursor:pointer}
+/* Outlined and spaced, so it never blends with a reflection box just above it. */
+.chart .more-q{margin:16px 0 0}
+.more-q[data-k]{background:transparent;border:1px solid var(--line)}
+.more-q[data-k][aria-expanded="true"]{background:var(--surface-2);border-color:transparent}
+.more-q[data-k="d2"]{margin:16px 0 14px}
+.more-q .mq-c{margin-left:auto}
+.more-q.mq-go{background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--ink);line-height:1.45}
+.more-q.mq-go b{color:var(--gold-ink)}
+.more-q.mq-all{margin:0 0 14px;padding:14px 16px}
+.rest-hint{margin:12px 2px 2px;font-size:.82rem;color:var(--ink-2)}
+.more-q.mq-go .mq-c{font-size:1.1rem;color:var(--gold-ink)}
+/* No divider under the last block of a card. */
+.rcard .r-chart:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
 .kp-sec{margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
-.kp-l{margin:0;font:500 .7rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+/* Same size and weight as the God contact / Body, mind and world headings. */
+.kp-l{margin:0;font:700 .8rem var(--font-body);color:var(--ink)}
+.kp-h{grid-column:1/-1;display:block;margin:4px 0 2px}
+.kp-rule{grid-column:1/-1;height:1px;background:var(--line);margin:2px 0}
+.kp-all{font-weight:600;color:var(--ink)}
 .kp-head{display:flex;align-items:baseline;gap:8px;margin:4px 0 2px;font-size:.9rem;color:var(--ink-2)}
 .kp-head b{font:400 1.9rem/1 var(--font-display);color:var(--gold-ink)}
-.kp{display:grid;grid-template-columns:minmax(6.5rem,1fr) repeat(7,minmax(14px,22px)) 2.6rem;gap:4px;align-items:center;margin-top:6px}
-.wk-card .wk{grid-template-columns:minmax(6.5rem,1fr) repeat(7,minmax(14px,22px)) 2.6rem}
-.kp-c{font:500 .68rem var(--font-mono);color:var(--ink-2);text-align:right}
+.kp{display:grid;grid-template-columns:minmax(7.5rem,1fr) repeat(7,minmax(14px,20px)) 0;gap:4px;align-items:center;margin-top:6px}
+.wk-card .wk{grid-template-columns:minmax(7.5rem,1fr) repeat(7,minmax(14px,20px)) 0;margin-top:26px}
+.kp-c{font:500 .8rem var(--font-body);color:var(--ink-2);text-align:right}
 .grad{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--primary) 40%,transparent);background:color-mix(in srgb,var(--primary) 7%,var(--surface))}
 .grad p{margin:0;font-size:.9rem}
 .yb,.mkb,.r,.pl,button{touch-action:manipulation}
@@ -741,17 +833,136 @@ body.noscroll{overflow:hidden}
 .restore-ok{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.88rem}
 .restore-ok p{margin:0 0 8px}
 /* First-time tips (shown once by the app, with Got it) sit in the same soft gold box; help opened later with ? stays plain. */
+/* While the first-evening setup is open, it is the only card on the page. */
+.ms-on section.card:not(.ms-card),.ms-on .more-q,.ms-on .th-out,.ms-on .mk-start{display:none!important}
+.jn-new{background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.jn-new h3{margin:0 0 6px;font:400 1.3rem var(--font-display)}
+.jn-new p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.5}
+.jn-act{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:14px}
+.why-ask{background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.why-ask h3{margin:0 0 6px;font:400 1.3rem var(--font-display)}
+.why-ask p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.5}
+.why-ask textarea{margin-top:8px}
+.why-splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;background:var(--bg);opacity:0;transition:opacity .45s ease}
+.why-splash.on{opacity:1}
+.ws-in{max-width:24rem;text-align:center}
+.ws-in .brand-mark{width:44px;height:44px;margin:0 auto 18px;display:block}
+.ws-l{margin:0 0 10px;font:600 .7rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.ws-t{margin:0;font:400 1.45rem/1.45 var(--font-display);color:var(--ink)}
+.q-bubble .mn-pts{margin:8px 0 4px}
+/* Key: each symbol in its circle with its meaning beside it, then the how-to points below a thin line. */
+.sc-head .qhelp{margin-left:8px;margin-right:auto}
+.q-bubble .mk-kl{display:inline-block;margin:2px 0 4px;font-size:.88rem}
+.q-bubble .mk-key{display:block;margin:10px 0 4px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.q-bubble .mk-key p{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;color:var(--ink);font-size:.92rem;line-height:1.45}
+.q-bubble .mk-key .ms-ic{margin-top:2px;background:var(--surface)}
+.q-bubble .mn-pts li{color:var(--ink)}
+.q-bubble .mn-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.q-bubble .mn-foot span{font-size:.84rem;color:var(--ink-2)}
+.rscale{list-style:none;margin:8px 0 10px;padding:0}
+.rscale li{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:.92rem}
+.rs-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);font:600 .8rem var(--font-body);color:var(--ink)}
+.rnote .rn-act{display:flex;align-items:center;gap:16px;margin-top:10px}
+.ws-by{margin:14px 0 0;font:600 .7rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.ws-tap{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));margin:0;font-size:.8rem;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.why-splash{transition:none}}
+.why-line{margin:4px 4px 16px;padding:2px 0 2px 14px;border-left:2px solid var(--gold)}
+.why-l{display:block;font:600 .66rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
+.why-line p{margin:4px 0 0;font:400 1.02rem/1.5 var(--font-display);color:var(--ink)}
+.set-card{padding:4px 16px}
+.set-row{display:flex;align-items:center;gap:10px;width:100%;padding:14px 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.set-t{font:400 1.15rem var(--font-display)}
+.set-s{margin-left:auto;font-size:.82rem;color:var(--ink-2);text-align:right}
+.set-c{color:var(--ink-2);font-size:1rem}
+.set-row:not(:has(.set-s)) .set-c{margin-left:auto}
+.set-body{padding:0 0 16px}
+.ex-card{padding:16px}
+.ex-card h3{margin:0 0 12px}
+.ex-row{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.ex-row .btn{flex:1}
+.ms-card{padding:18px 16px}
+.ms-card p{font-style:normal}
+.mk-p{display:block}
+.mk-start.mk-note{flex-direction:column;align-items:stretch}
+.mk-start.mk-note .btn{align-self:flex-end;margin-top:12px}
+.mk-p+.mk-p{margin-top:10px}
+.ms-on .ev-title>h2{display:none}
+.ms-intro p{margin:0 0 12px;color:var(--ink-2);font-size:.95rem;line-height:1.55}
+.ms-intro p b{color:var(--ink)}
+.ms-parts{list-style:none;margin:0 0 14px;padding:0}
+.ms-parts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.ms-parts li:last-child{border-bottom:1px solid var(--line)}
+.ms-parts span{color:var(--ink-2)}
+.ms-card h3{margin:2px 0 6px;font:400 1.35rem var(--font-display)}
+.ms-step{margin:0;color:var(--ink-2);font-size:.66rem;letter-spacing:.08em}
+.ms-def{margin:0 0 14px;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+.ms-def b{color:var(--ink)}
+.ms-g{margin:0 0 14px}
+.ms-def+.ms-g{margin-top:18px}
+.ms-card .ms-lead{display:flex;gap:10px;margin:4px 0 16px;font:400 1rem/1.45 var(--font-body);color:var(--ink-2)}
+.ms-lead b{color:var(--ink);font-weight:700}
+.ms-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;font-weight:700}
+.ms-ic.must{background:color-mix(in srgb,var(--gold) 22%,var(--surface));color:var(--gold-ink)}
+.ms-ic.imp{background:color-mix(in srgb,var(--primary) 14%,var(--surface));color:var(--primary)}
+.ms-pts{margin:0 0 18px;padding:0 0 0 38px;list-style:none}
+.ms-pts li{position:relative;margin:0 0 6px;font-size:.86rem;line-height:1.45;color:var(--ink-2)}
+.ms-pts li::before{content:'';position:absolute;left:-14px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--line)}
+.ms-pts b{color:var(--ink)}
+.ms-card h3.ms-h{display:flex;align-items:center;gap:10px;max-width:none}
+.ms-card .ms-ic.imp{font-size:1.05rem}
+.ms-card .ms-sub{margin:-2px 0 0 46px;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
+.ms-why{font-weight:600;color:var(--ink)}
+.ms-pts.ms-pts2{padding-left:18px;margin:12px 0 20px}
+.ms-pts.ms-pts2 li{font-size:.92rem;margin-bottom:10px}
+.ms-pts.ms-pts2 li::before{left:-16px;background:var(--gold)}
+/* Group names read as labels, like STEP 1 OF 2, never as chips. */
+.ms-card .ms-gh{margin:20px 0 10px;font:600 .7rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:baseline;gap:8px}
+.ms-cap{font-weight:400;color:var(--ink-2);text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:.8rem}
+.ms-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ms-chips .ms-chip{text-align:center}
+.ms-sh{margin:12px 0 6px;font-size:.82rem;color:var(--ink-2)}
+.ms-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .88rem var(--font-body);cursor:pointer}
+.ms-chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ms-chip.ms-star{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface));color:var(--gold-ink)}
+.ms-chip.ms-sug{border-color:var(--gold);border-style:dashed}
+.ms-hint{margin:6px 0 0;font-size:.8rem;color:var(--gold-ink)}
+.ms-card .ms-msg{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--ink);font-size:.86rem;line-height:1.4;animation:msin .25s ease-out}
+@keyframes msin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ms-card .ms-msg{animation:none}}
+.ms-act{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:6px}
+.ms-act .link{margin-right:auto}
+.ms-later{margin:10px 0 0;font-size:.8rem}
+.mk-tip{flex-basis:100%;margin:4px 0 8px}
+.mk-tip p{margin:0}
 .first-tip{background:color-mix(in srgb,var(--gold) 22%,var(--surface))!important;padding:12px 14px!important;border-radius:12px}
 .med-auto{margin:2px 0 0;font-size:.8rem}
 .grad-a{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:10px}
 .grad-ok{margin:0 0 12px;color:var(--gold-ink)}
 .sl-goal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px;font-size:.86rem}
 .sl-goal label{display:inline;margin:0;font-size:inherit;color:inherit}
+
+/* Speech bubble: the help card after setup points up at the ? beside "What did I do today?". --qx is set after each render. */
+.q-bubble{position:relative;margin:12px 0 4px;text-align:left;font-style:normal;flex-direction:column;align-items:stretch}
+.q-bubble p{font-style:normal}
+.q-bubble>div{justify-content:flex-end;margin-top:8px}
+.q-bubble::before{content:"";position:absolute;top:-9px;left:var(--qx,40px);width:18px;height:18px;transform:translateX(-50%) rotate(45deg);background:inherit;border-radius:3px 0 0 0}
+/* Check and cancel marks on every answer box (like a sheet: round X on the left, round check on the right).
+   The bar shows above a box while you write in it. Check keeps the text, X puts back what was there before. */
+.ab-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:2px 0 6px}
+.ab-bar .ab-t{flex:1;text-align:center;font:500 .62rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.ab-b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation}
+.ab-b svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ab-x{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ab-ok{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2)}
+.ab-bar.changed .ab-ok{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ab-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 .84rem var(--font-body);box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .2s}
+.ab-toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.ab-toast{transition:none}}
 </style>
 
 <div class="wrap">
   <div class="top">
-    <div class="brand-w"><div class="brand">SADHANA COMPASS</div><div class="goal-line"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 28.5 19.5 42 24 28.5 28.5 24 42 19.5 28.5 6 24 19.5 19.5Z" fill="currentColor"/></svg>The goal: Self-realization</div></div>
+    <div class="brand-w"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43.00" fill="none" stroke="var(--gold)" stroke-width="1.87"/><line x1="50.00" y1="8.50" x2="50.00" y2="14.50" stroke="var(--gold)" stroke-width="1.87"/><line x1="79.34" y1="20.66" x2="76.87" y2="23.13" stroke="var(--gold)" stroke-width="1.25"/><line x1="91.50" y1="50.00" x2="85.50" y2="50.00" stroke="var(--gold)" stroke-width="1.87"/><line x1="79.34" y1="79.34" x2="76.87" y2="76.87" stroke="var(--gold)" stroke-width="1.25"/><line x1="50.00" y1="91.50" x2="50.00" y2="85.50" stroke="var(--gold)" stroke-width="1.87"/><line x1="20.66" y1="79.34" x2="23.13" y2="76.87" stroke="var(--gold)" stroke-width="1.25"/><line x1="8.50" y1="50.00" x2="14.50" y2="50.00" stroke="var(--gold)" stroke-width="1.87"/><line x1="20.66" y1="20.66" x2="23.13" y2="23.13" stroke="var(--gold)" stroke-width="1.25"/><polygon points="50,50 50.00,15.00 44.34,44.34" fill="var(--gold)"/><polygon points="50,50 50.00,15.00 55.66,44.34" fill="var(--gold-ink)"/><polygon points="50,50 85.00,50.00 55.66,44.34" fill="var(--primary)"/><polygon points="50,50 85.00,50.00 55.66,55.66" fill="color-mix(in srgb,var(--primary) 65%,var(--ink))"/><polygon points="50,50 50.00,85.00 55.66,55.66" fill="var(--primary)"/><polygon points="50,50 50.00,85.00 44.34,55.66" fill="color-mix(in srgb,var(--primary) 65%,var(--ink))"/><polygon points="50,50 15.00,50.00 44.34,55.66" fill="var(--primary)"/><polygon points="50,50 15.00,50.00 44.34,44.34" fill="color-mix(in srgb,var(--primary) 65%,var(--ink))"/><circle cx="50" cy="50" r="9.50" fill="var(--gold)"/><circle cx="50" cy="50" r="7.75" fill="#0C1848"/><polygon points="50.00,44.00 51.48,47.96 55.71,48.15 52.40,50.78 53.53,54.85 50.00,52.52 46.47,54.85 47.60,50.78 44.29,48.15 48.52,47.96" fill="#fff"/></svg><div class="brand">SADHANA COMPASS</div></div>
     <div class="top-r"><div class="status" id="status" role="status"><span class="dot"></span><span>Opening…</span></div><button class="icon gear" data-act="tosettings" aria-label="Settings">&#9881;</button></div>
   </div>
 
@@ -800,16 +1011,16 @@ const INTRO=[
   {n:2,p:'god',s:'Remembrance',t:'Remembered God in free moments',q:'Did I inwardly remember and connect with God during free moments throughout the day?'},
   {n:3,p:'body',s:'Exercise',t:'Exercised enough for good health',q:'Did I exercise enough today to support good health?'},
   {n:4,p:'god',s:'Study',t:'Studied the YSS teachings',q:'Did I study the YSS teachings today?'},
-  {n:5,p:'god',s:'One thought applied',t:'Applied one thought from the teachings',q:'Was I able to focus on and apply one thought from the teachings for my improvement?'},
+  {n:5,p:'god',s:'Apply teachings',t:'Applied one thought from the teachings',q:'Was I able to focus on and apply one thought from the teachings for my improvement?'},
   {n:6,p:'world',s:'Work as seva',t:'Worked with sevabhav, focus and enthusiasm',q:'Did I perform my work or duties with an attitude of Sevabhav? With concentration? With enthusiasm?'},
   {n:7,p:'mind',s:'Mental attitude',t:'Peaceful, cheerful and positive',q:'How was my mental attitude during the day: peaceful? Cheerful and positive?'},
-  {n:8,p:'world',s:'Kind interactions',t:'Kind and harmonious with others',q:'Were my interactions with others kind and harmonious?'},
+  {n:8,p:'world',s:'Kindness',t:'Kind and harmonious with others',q:'Were my interactions with others kind and harmonious?'},
   {n:'+',p:'mind',opt:'Mind',s:'Learning',t:'Learned something new',q:'Did I learn something today that grows my mind?'},
   {n:'+',p:'world',opt:'Family',s:'Family',t:'Fulfilled my duties to family',q:'Did I fulfill my duties to my family?'},
   {n:'+',p:'world',opt:'Work',s:'Duties at work',t:'Fulfilled my duties at work',q:'Did I fulfill my duties at work?'},
   {n:'+',p:'body',s:'Moderate eating',t:'Ate in moderation',q:'Did I eat in moderation today, without overeating?'},
   {n:33,p:'body',s:'Posture',t:'Sat and stood in correct posture',q:'Sitting and standing in correct posture?'},
-  {n:34,p:'mind',s:'Free time',t:'Used my free time constructively',q:'Did I use my free time constructively?'},
+  {n:34,p:'mind',s:'Free time well used',t:'Used my free time constructively',q:'Did I use my free time constructively?'},
   {n:35,p:'god',s:'Love for God',t:'Deeper love for God',q:'Am I feeling deeper love for God?'},
   {n:36,p:'god',s:'Attunement',t:'Greater attunement with the Guru',q:'Am I feeling greater attunement with the Guru?'},
   {n:37,p:'world',s:'Understanding',t:'Greater understanding for all',q:'Am I feeling greater understanding for all?'},
@@ -829,6 +1040,8 @@ const on=i=>!INTRO[i].opt||!!(G&&G['opt'+INTRO[i].opt]);
 const OPT_LINK={mind:['Add an optional learning question','Hide the learning question'],world:['Add optional questions on family and work','Hide the family and work questions']};
 const ord=g=>INTRO_ORDER[g].filter(on);
 const ANS=['','No','Partly','Yes'];
+/* The meditation line counts sittings, so its answers are counts too. */
+const MED_ANS=['','None','Once','Twice'],ansOf=(i,v)=>(+i===MED_I?MED_ANS:ANS)[v]||'';
 const REMIND=[
   'Where is my attention right now, and is that where I want it?',
   'Before the next task, one slow breath and one honest question: what am I really after?',
@@ -844,15 +1057,15 @@ const PILLARS=[
   {k:'mind',n:'Nurturing the mind',sh:'Mind',duty:2,d:'Learning and a peaceful, positive attitude for yourself, and helping others learn and grow.'},
   {k:'world',n:'World',sh:'World',duty:2,d:'Your work and family duties and providing well, and sharing with others through seva and giving.'}
 ];
-const DUTIES={1:{n:'Duty 1',t:'God contact',d:'Meditation, study, remembering God'},2:{n:'Duty 2',t:'Body, mind and world',d:'Health, nurturing the mind, world'}};
+const DUTIES={1:{n:'Duty 1',t:'God contact',d:'Meditation, study, remembering God'},2:{n:'Duty 2',t:'Body, mind & world',d:'Health, nurturing the mind, world'}};
 const OLD_PILLAR={spirit:'god',duty:'world',kind:'world'};
 const EQ_HABIT='Which bad trait showed in my actions, motives or moods today, and what good one will I cultivate in its place?',EQ_HABIT_V2='Which bad habit or trait showed in my actions, motives or moods today, and what good one will I cultivate in its place?',EQ_HABIT_OLD='Looking at my actions, motives and moods, which bad habit should I overcome, and what opposite good habit will I cultivate in its place?',EQ_GOD='What helped or hindered my God contact today?',EQ_DUTY='What helped or hindered my duties to body, mind and world today?';
 /* Character: four questions from the YSS Introspection Chart (39 to 42). */
-const EQ_C39='What negative quality or bad habit is troubling me the most? What actions did I take today to overcome it?',EQ_C40='What good habit or quality am I trying to develop? What actions did I take today to strengthen it?',EQ_C41='What good desires are strongest in me today? What actions did I take today to fulfil them?',EQ_C42='What unworthy desires or attachments are troubling me most today? What actions did I take to overcome them?',EQ_CHAR=[EQ_C39,EQ_C40,EQ_C41,EQ_C42];
+const EQ_C39='What negative quality or bad habit is troubling me the most? What actions did I take today to overcome it?',EQ_C40='What good habit or quality am I trying to develop? What actions did I take today to strengthen it?',EQ_C41='What good desires are strongest in me today? What actions did I take today to fulfil them?',EQ_C42='What unworthy desires or attachments are troubling me most today? What actions did I take to overcome them?',EQ_CHAR=[EQ_C39,EQ_C40,EQ_C42,EQ_C41];
 const isCharQ=q=>q===EQ_HABIT||q===EQ_HABIT_OLD||q===EQ_HABIT_V2||EQ_CHAR.includes(q);
 const FALLBACK={
   morning:['What one thought from my Lessons will I apply today?'],
-  evening:['What helped or hindered my God contact today?','What helped or hindered my duties to body, mind and world today?',EQ_C39,EQ_C40,EQ_C41,EQ_C42],
+  evening:['What helped or hindered my God contact today?','What helped or hindered my duties to body, mind and world today?',EQ_C39,EQ_C40,EQ_C42,EQ_C41],
   week:['Which good habit grew stronger this week, and which bad one still holds me back?','Which days did my God contact feel alive, and what did they have in common?','Which of my duties to body, mind and world got the least from me this week, and why?']
 };
 
@@ -921,7 +1134,7 @@ const newDay=date=>normDay(null,date);
 /* Tomorrow's schedule beyond meditation: study, exercise, service, introspection. */
 const SCHED=[['study','Study'],['exercise','Exercise'],['service','Service'],['introspect','Introspect']];
 const normSched=o=>{const x={};SCHED.forEach(([k])=>{x[k]=o&&typeof o[k]==='string'?o[k]:''});return x};
-const normRef=r=>{r=r||{};return{style:r.style||'',free:r.free||'',stash:r.stash&&typeof r.stash==='object'?r.stash:{},prompts:Array.isArray(r.prompts)?r.prompts:[],answers:Array.isArray(r.answers)?r.answers:[],learned:r.learned||'',plan:r.plan||'',thoughtSet:!!r.thoughtSet,tstep:typeof r.tstep==='string'?r.tstep:'',thoughtFrom:typeof r.thoughtFrom==='string'?r.thoughtFrom:'',noPre:Array.isArray(r.noPre)?r.noPre.filter(x=>typeof x==='string'):[],medSet:!!r.medSet,medAm:typeof r.medAm==='string'?r.medAm:'',medPm:typeof r.medPm==='string'?r.medPm:'',sched:normSched(r.sched),schedSet:!!r.schedSet,planDone:Array.isArray(r.planDone)?r.planDone.filter(x=>typeof x==='string'):[],planLetGo:Array.isArray(r.planLetGo)?r.planLetGo.filter(x=>typeof x==='string'):[],reflect:r.reflect||null}};
+const normRef=r=>{r=r||{};return{style:r.style||'',free:r.free||'',stash:r.stash&&typeof r.stash==='object'?r.stash:{},prompts:Array.isArray(r.prompts)?r.prompts:[],answers:Array.isArray(r.answers)?r.answers:[],learned:r.learned||'',plan:r.plan||'',thoughtSet:!!r.thoughtSet,tstep:typeof r.tstep==='string'?r.tstep:'',thoughtFrom:typeof r.thoughtFrom==='string'?r.thoughtFrom:'',noPre:Array.isArray(r.noPre)?r.noPre.filter(x=>typeof x==='string'):[],medSet:!!r.medSet,medAm:typeof r.medAm==='string'?r.medAm:'',medPm:typeof r.medPm==='string'?r.medPm:'',sched:normSched(r.sched),schedSet:!!r.schedSet,schedOn:Array.isArray(r.schedOn)?r.schedOn.map(String):[],extra:Array.isArray(r.extra)?r.extra.filter(x=>x&&typeof x==='object').map(x=>({id:String(x.id||''),n:String(x.n||''),t:String(x.t||'')})):[],extraSet:!!r.extraSet,planDone:Array.isArray(r.planDone)?r.planDone.filter(x=>typeof x==='string'):[],planLetGo:Array.isArray(r.planLetGo)?r.planLetGo.filter(x=>typeof x==='string'):[],reflect:r.reflect||null}};
 const aN=(x,n)=>{const o=[];for(let i=0;i<n;i++)o.push(Array.isArray(x)?(+x[i]||0):0);return o};
 const a4=x=>aN(x,4);
 /* Days saved before v2 hold 4 technique ratings; move them into the 6 chart rows. */
@@ -961,7 +1174,7 @@ function normBell(b){b=b||{};const ev=[0,30,45,60,90,120].includes(+b.every)?+b.
   return{am:hhmm(b.am),pm:hhmm(b.pm),every:ev,from:hhmm(b.from)||'07:00',to:hhmm(b.to)||'21:00',dur:Math.min(10,Math.max(1,Math.round(+b.dur)||3)),focus:FOCI.some(f=>f.k===b.focus)?b.focus:'altar'}}
 /* Highlighted chart lines, by INTRO index: 'must' (non-negotiable, done no matter what) or 'imp' (working to improve: at most 1 in God contact and 2 in body, mind and world).
    Until someone chooses, remembering God, study and exercise start as non-negotiable. */
-const IMP_CAP={god:1,duty:2},IMP_MAX=3,MARK_DEFAULT={21:'must',0:'must',1:'must'};
+const IMP_CAP={god:1,duty:2},IMP_MAX=3,MARK_DEFAULT={};
 /* Improve limits follow the two evening cards: God contact, and body, mind and world (sleep included). */
 const cardOf=k=>k==='sleep'||k===undefined||!INTRO[+k]||INTRO[+k].p!=='god'?'duty':'god';
 function normMark(m){if(!m||typeof m!=='object')return Object.assign({},MARK_DEFAULT);const o={},n={god:0,duty:0};
@@ -974,11 +1187,44 @@ const markOf=i=>(G&&G.mark&&G.mark[i])||'';
 const impList=()=>markKeys('imp');
 const impIn=c=>impList().filter(k=>cardOf(k)===c);
 const mustList=()=>markKeys('must');
-let markMsg=-1,markMsgT=null;
+let markMsg=-1,markMsgT=null,swapMsg=null,swapT=null;
 const mkIcon=i=>{const m=markOf(i);return m==='must'?'<span class="mk must" aria-hidden="true">&#9733;</span>':m==='imp'?'<span class="mk imp" aria-hidden="true">&#8593;</span>':''};
 const mkSr=i=>{const m=markOf(i);return m==='must'?' (non-negotiable)':m==='imp'?' (working to improve)':''};
+let tipMarkAt=null,keyOpen=false;
+/* The marks card: the same three points everywhere, with the meaning of the symbols one tap away. */
+const marksBody=(link=true)=>`<ul class="ms-pts ms-pts2 mn-pts"><li>Your &#9733; and &#8593; lines come first.</li><li><b>Continue the chart</b> opens the rest of the chart, just as much a part of your introspection.</li><li>Tap a line&rsquo;s name to change its mark.</li></ul>${link?`<button class="link quiet mk-kl" data-act="mkkey" aria-expanded="${keyOpen}">What do &#9733; and &#8593; mean? ${keyOpen?'&#8963;':'&#8964;'}</button>`:''}${link&&keyOpen?`<div class="mk-key"><p><span class="ms-ic must" aria-hidden="true">&#9733;</span><span><b>Non-negotiable</b><br>Practices you keep every day, no matter what.</span></p><p><span class="ms-ic imp" aria-hidden="true">&#8593;</span><span><b>Improve</b><br>What you&rsquo;re working on now. One in God contact, up to two in body, mind &amp; world.</span></p></div>`:''}`;
+/* First evening: the new user chooses their own marks in two short steps, instead of default stars. */
+let msStep=-1,msSel={},msMsg='',msWas={};
+const msOn=()=>view==='reflect'&&rmode==='evening'&&viewDate===TODAY&&introStep<0&&!G.markSetup&&!G.markTouched;
+const MS_GROUPS=[['God contact',()=>ord('god'),'god'],['Body, mind & world',()=>['sleep'].concat(ord('body'),ord('mind'),ord('world')),'duty',[['Body',()=>['sleep'].concat(ord('body'))],['Mind',()=>ord('mind')],['World',()=>ord('world')]]]];
+function msHTML(){
+  if(msStep<0){const ng=ord('god').length,nd=1+ord('body').length+ord('mind').length+ord('world').length;
+    return `<section class="card ms-card ms-intro"><h3>Making the most of Reflect</h3>
+    <p>The questions here come from the introspection chart in <b>Lesson 69, <i>The Art of Introspection</i></b>.</p>
+    <p>The app shapes the chart around <b><i>your</i> journey, with two simple marks</b>. Let&rsquo;s choose them.</p>
+    <div class="ms-act"><button class="btn" data-act="msbegin">Begin</button></div></section>`}
+  const imp=msStep===1,cnt=c=>Object.keys(msSel).filter(k=>msSel[k]==='imp'&&cardOf(k==='sleep'?'sleep':+k)===c).length;
+  const chip=k=>{const on=msSel[k]===(imp?'imp':'must'),star=imp&&msSel[k]==='must';return `<button type="button" class="ms-chip${star?' ms-star':''}" data-act="mspick" data-k="${k}" aria-pressed="${on}"${star?` aria-label="${esc(markName(k))}, non-negotiable. Tap to make it improve."`:''}>${on?(imp?'&#8593; ':'&#9733; '):star?'&#9733; ':''}${esc(markName(k))}</button>`};
+  const groups=MS_GROUPS.map(([t,f,c,subs])=>{const L=f();if(!L.length)return '';
+    const keep=k=>true;
+    const chipsHTML=subs?subs.map(([st,sf])=>{const SL=sf().filter(keep);return SL.length?`<p class="ms-sh">${st}</p><div class="ms-chips">${SL.map(chip).join('')}</div>${msMsg&&msMsg.c===c&&msMsg.sub===st?`<p class="ms-msg" role="status">${msMsg.t}</p>`:''}`:''}).join(''):`<div class="ms-chips">${L.map(chip).join('')}</div>${msMsg&&msMsg.c===c&&!msMsg.sub?`<p class="ms-msg" role="status">${msMsg.t}</p>`:''}`;
+    const sugLine='';
+    return `<div class="ms-g"><p class="ms-gh">${t}${imp?`<span class="ms-cap">${c==='god'?'choose 1':'up to 2'}</span>`:''}</p>${chipsHTML}${sugLine}</div>`}).join('');
+  const any=Object.values(msSel).some(v=>v===(imp?'imp':'must'));
+  return `<section class="card ms-card"><p class="ms-step mono">STEP ${imp?2:1} OF 2</p>
+    ${imp?'<h3 class="ms-h"><span class="ms-ic imp" aria-hidden="true">&#8593;</span>Pick what to improve</h3>':'<h3 class="ms-h"><span class="ms-ic must" aria-hidden="true">&#9733;</span>Pick your non-negotiables</h3>'}
+    ${imp?`<ul class="ms-pts ms-pts2"><li>Choose a new goal, or a practice that isn&rsquo;t second nature yet.</li><li><b>One</b> in God contact, <b>up to two</b> in body, mind &amp; world. <span class="ms-why">Why?</span> A few goals have a far better chance of success than many.</li><li>If something else matters more, switch any time.</li></ul>`:`<ul class="ms-pts ms-pts2"><li>Choose practices you try your best to keep every day, no matter what.</li><li>Choose from both parts, as many as are true for you now.</li><li>Just starting out? It&rsquo;s fine to have none yet.</li><li>You can change these any time.</li></ul>`}
+    ${groups}
+    <div class="ms-act"><button class="link quiet" data-act="msback">Back</button><button class="btn" data-act="${imp?'msdone':'msnext'}">${imp?'Done':'Next'}</button></div>
+    </section>`;
+}
+/* lvl 0: skip all; 1: keep non-negotiables only; 2: keep both. */
+function msFinish(lvl){const keepImp=lvl>1;const m={};if(lvl)Object.keys(msSel).forEach(k=>{if(msSel[k]==='must'||(keepImp&&msSel[k]==='imp'))m[k]=msSel[k]});G.mark=m;G.markSetup=true;G.markTouched=true;G.tipTap=true;/* Setup used chips, so how to mark from a line is still worth showing once. */if(lvl)G.markNote=false;else G.markNote=true;msSel={};msWas={};msStep=-1;msMsg='';save('goals',G);render();window.scrollTo({top:0})}
+/* First time a line's marks are opened in Reflect: explain the two marks right there, once. */
+/* Retired: the marks card and its ? now explain ★ and ↑, so this tip only repeated them. */
+const markTipHTML=i=>false&&!G.tipMark&&view==='reflect'&&String(tipMarkAt)===String(i)?`<div class="hint first-tip mk-tip"><p><b>&#9733; Non-negotiable:</b> practices you keep no matter what.<br><b>&#8593; Improve:</b> what you&rsquo;re working on most right now.</p><p class="tip-ok"><span></span><button class="btn sm" data-act="tipok" data-k="tipMark">Got it</button></p></div>`:'';
 function markRowHTML(i){const m=markOf(i),c=cardOf(i),cur=impIn(c);
-  return `<div class="mk-row" role="group" aria-label="Highlight ${esc(markName(i))}"><button type="button" class="mkb must" data-act="mark" data-i="${i}" data-v="must" aria-pressed="${m==='must'}">&#9733; Non-negotiable</button><button type="button" class="mkb imp" data-act="mark" data-i="${i}" data-v="imp" aria-pressed="${m==='imp'}">&#8593; Improve</button>${markMsg===i?`<p class="mk-msg" role="status">${c==='god'?`You can improve one God contact practice at a time. You're improving ${esc(markName(cur[0]))} now, so unmark it first.`:`You can improve two in body, mind and world at a time. You're improving ${cur.map(j=>esc(markName(j))).join(' and ')} now, so unmark one first.`}</p>`:''}</div>`}
+  return markTipHTML(i)+`<div class="mk-row" role="group" aria-label="Highlight ${esc(markName(i))}"><button type="button" class="mkb must" data-act="mark" data-i="${i}" data-v="must" aria-pressed="${m==='must'}">&#9733; Non-negotiable</button><button type="button" class="mkb imp" data-act="mark" data-i="${i}" data-v="imp" aria-pressed="${m==='imp'}">&#8593; Improve</button>${markMsg===i?`<div class="mk-msg" role="status"><p>${c==='god'?`One Improve in God contact at a time: a few goals are easier to keep than many. You\u2019re improving ${esc(markName(cur[0]))} now.`:`Two Improves in body, mind &amp; world at a time: a few goals are easier to keep than many. You\u2019re improving ${cur.map(j=>esc(markName(j))).join(' and ')} now.`}</p><div class="mk-sw">${c==='god'?`<button type="button" class="btn sm ghost" data-act="impswap" data-i="${i}" data-o="${cur[0]}">Switch to ${esc(markName(i))}</button>`:cur.map(j=>`<button type="button" class="btn sm ghost" data-act="impswap" data-i="${i}" data-o="${j}">Replace ${esc(markName(j))}</button>`).join('')}</div></div>`:''}${swapMsg&&String(swapMsg.i)===String(i)?`<div class="mk-msg mk-ok" role="status"><p>Now improving ${esc(markName(swapMsg.i))}. ${esc(markName(swapMsg.o))} is unmarked.</p></div>`:''}</div>`}
 function markKeyHTML(){
   /* The list of marks no longer shows here (the lines carry their own ★/↑ and bars; Journey has the summary).
      Only the one-time note for new users stays. */
@@ -987,16 +1233,16 @@ function markKeyHTML(){
 /* One practice per area (Habit, God contact, Duty), held daily until it is second nature. */
 const PAREAS=['God contact','Duty','Habit'];
 /* Shown names for areas; stored keys stay the same. */
-const ALBL=a=>a==='Habit'?'Character':a;
+const ALBL=a=>a==='Habit'?'Habits & desires':a;
 function normPrac(o){const out={};const src=o.practices&&typeof o.practices==='object'?o.practices:{};
   PAREAS.forEach(a=>{const x=src[a];out[a]=x&&x.t?{t:String(x.t),since:String(x.since||'')}:null});
   if(!o.practices&&o.ongoing&&o.ongoing.t&&PAREAS.includes(o.ongoing.l))out[o.ongoing.l]={t:String(o.ongoing.t),since:String(o.ongoing.since||'')};
   return out}
-function normGoals(o){o=o||{};return{kind:'goals',practices:normPrac(o),established:Array.isArray(o.established)?o.established.filter(x=>x&&x.t).map(x=>({l:String(x.l||''),t:String(x.t),since:String(x.since||''),until:String(x.until||'')})):[],ongoing:o.ongoing&&typeof o.ongoing==='object'&&o.ongoing.t?{l:String(o.ongoing.l||'Habit'),t:String(o.ongoing.t),since:String(o.ongoing.since||'')}:null,introDone:!!o.introDone,planTipDone:!!o.planTipDone,why:o.why||'',schedTimes:normSched(o.schedTimes),medTimes:o.medTimes&&typeof o.medTimes==='object'?{am:typeof o.medTimes.am==='string'?o.medTimes.am:'',pm:typeof o.medTimes.pm==='string'?o.medTimes.pm:''}:{},optWorld:!!o.optWorld,optMind:!!o.optMind,optFamily:o.optFamily!=null?!!o.optFamily:!!o.optWorld,optWork:o.optWork!=null?!!o.optWork:!!o.optWorld,fullQ:!!o.fullQ,mark:(()=>{const m=normMark(o.mark);/* Once, for people who chose marks before the meditation line existed: star it. Unmarking it later sticks. */if(!o.medMarkDone&&o.mark&&typeof o.mark==='object'&&!m[MED_I])m[MED_I]='must';return m})(),medMarkDone:true,markTouched:o.markTouched!=null?!!o.markTouched:!!o.mark,gradSnooze:o.gradSnooze&&typeof o.gradSnooze==='object'?Object.assign({},o.gradSnooze):{},sleepGoal:+o.sleepGoal>=3&&+o.sleepGoal<=14?+o.sleepGoal:0,lessons:Array.isArray(o.lessons)?o.lessons.filter(x=>x&&x.at&&+x.n>0).map(x=>({at:x.at,n:+x.n})):[],routine:normRoutine(o.routine),legendDone:!!o.legendDone,lastBackup:typeof o.lastBackup==='string'?o.lastBackup:'',backupSnooze:typeof o.backupSnooze==='string'?o.backupSnooze:'',tipTap:!!o.tipTap,tipPrac:!!o.tipPrac,routineSet:o.routineSet!=null?!!o.routineSet:(Array.isArray(o.routine)&&o.routine.length>0),reviewDay:[0,1,2,3,4,5,6].includes(+o.reviewDay)?+o.reviewDay:0,bell:normBell(o.bell),photos:Object.assign({},o.photos||{}),techniques:DEFAULT_TECH.slice(),goals:Array.isArray(o.goals)?o.goals.map(g=>Object.assign({},g,{pillar:validPillar(g.pillar)})):[]}}
+function normGoals(o){o=o||{};return{kind:'goals',practices:normPrac(o),established:Array.isArray(o.established)?o.established.filter(x=>x&&x.t).map(x=>({l:String(x.l||''),t:String(x.t),since:String(x.since||''),until:String(x.until||'')})):[],ongoing:o.ongoing&&typeof o.ongoing==='object'&&o.ongoing.t?{l:String(o.ongoing.l||'Habit'),t:String(o.ongoing.t),since:String(o.ongoing.since||'')}:null,introDone:!!o.introDone,wkRev:String(o.wkRev||''),installSeen:!!o.installSeen,planTipDone:!!o.planTipDone,why:o.why||'',schedTimes:normSched(o.schedTimes),medTimes:o.medTimes&&typeof o.medTimes==='object'?{am:typeof o.medTimes.am==='string'?o.medTimes.am:'',pm:typeof o.medTimes.pm==='string'?o.medTimes.pm:''}:{},optWorld:!!o.optWorld,optMind:!!o.optMind,optFamily:o.optFamily!=null?!!o.optFamily:!!o.optWorld,optWork:o.optWork!=null?!!o.optWork:!!o.optWorld,fullQ:!!o.fullQ,mark:(()=>{const m=normMark(o.mark);/* Once, for people who chose marks before the meditation line existed: star it. Unmarking it later sticks. */if(!o.medMarkDone&&o.mark&&typeof o.mark==='object'&&!m[MED_I])m[MED_I]='must';return m})(),medMarkDone:true,markTouched:o.markTouched!=null?!!o.markTouched:!!o.mark,gradSnooze:o.gradSnooze&&typeof o.gradSnooze==='object'?Object.assign({},o.gradSnooze):{},sleepGoal:+o.sleepGoal>=3&&+o.sleepGoal<=14?+o.sleepGoal:0,lessons:Array.isArray(o.lessons)?o.lessons.filter(x=>x&&x.at&&+x.n>0).map(x=>({at:x.at,n:+x.n})):[],routine:normRoutine(o.routine),legendDone:!!o.legendDone,lastBackup:typeof o.lastBackup==='string'?o.lastBackup:'',backupSnooze:typeof o.backupSnooze==='string'?o.backupSnooze:'',tipTap:!!o.tipTap,tipMark:!!o.tipMark,markSetup:!!o.markSetup,markNote:!!o.markNote,whyDay:typeof o.whyDay==='string'?o.whyDay:'',whyAsked:!!o.whyAsked,tipPrac:!!o.tipPrac,routineSet:o.routineSet!=null?!!o.routineSet:(Array.isArray(o.routine)&&o.routine.length>0),reviewDay:[0,1,2,3,4,5,6].includes(+o.reviewDay)?+o.reviewDay:0,bell:normBell(o.bell),photos:Object.assign({},o.photos||{}),techniques:DEFAULT_TECH.slice(),goals:Array.isArray(o.goals)?o.goals.map(g=>Object.assign({},g,{pillar:validPillar(g.pillar)})):[]}}
 
 /* ---------- storage ---------- */
 const base=()=>'data/users/'+uid;
-const timers={},inflight={},dirty={};
+const timers={},inflight={},dirty={},pend={};
 async function load(key){
   if(PREVIEW)return null;
   if(db&&uid){try{const s=await db.collection(base()).doc(key).get();return s.exists?clone(s.data()):null}catch(e){return null}}
@@ -1007,7 +1253,8 @@ function save(key,obj){
   if(!(db&&uid))lsSet(key,obj);
   setStatus('saving');
   clearTimeout(timers[key]);
-  timers[key]=setTimeout(()=>flush(key,obj),700);
+  pend[key]=obj;
+  timers[key]=setTimeout(()=>{delete pend[key];flush(key,obj)},700);
 }
 async function flush(key,obj){
   if(!(db&&uid)){setStatus('local');return}
@@ -1023,6 +1270,8 @@ function setStatus(s){
   const t={demo:'Sample data · not saved',opening:'Opening…',saving:'Saving…',saved:'Saved',local:'Saved on this device',readonly:'View-only, not saved',error:'Could not save'}[s]||'';
   el.className='status '+(s==='saved'||s==='local'?'saved':s==='demo'?'saving':s);
   el.innerHTML='<span class="dot"></span><span>'+t+'</span>';
+  /* Quiet when all is well: the status shows only when something needs attention (not saved, view-only, sample). */
+  el.hidden=!(s==='error'||s==='readonly'||s==='demo');
 }
 async function ensureDay(k){if(D[k])return;if(DEMO){D[k]=newDay(k);return}D[k]=normDay(await load('day-'+k),k)}
 async function ensureWeek(k){if(W[k])return;if(DEMO){W[k]=normWeek(null,k);return}W[k]=normWeek(await load('week-'+k),k)}
@@ -1184,10 +1433,14 @@ function carryHTML(c,opt){opt=opt||{};
 /* ---------- rendering ---------- */
 let routineNoteShown=0,legendShown=0;
 const RLAB=['','mind elsewhere','struggled','steady','deep','absorbed'];
+/* The rating key as a short list, each number in a circle like the rating buttons. */
+/* One rating card for both moments: first-time (Got it) and from the ? (Close). */
+const rateCard=(first,top)=>`<div class="rnote lnote first-tip${top?' rate-top':' q-bubble'}" role="note"><p><b>How to rate each technique</b></p>${scaleList()}<ul class="ms-pts ms-pts2 mn-pts"><li>Tap again to clear.</li><li>Didn&rsquo;t practise it? Leave it blank. It counts as 0 in your average.</li></ul><div class="mn-foot">${first?`<span>To see this again, tap the <b>?</b>${top?' beside either meditation':''}</span>`+'<button class="btn sm" data-act="legenddone">Got it</button>':'<span></span><button class="btn sm" data-act="legend">Close</button>'}</div></div>`;
+const scaleList=()=>`<ul class="rscale">${[1,2,3,4,5].map(v=>`<li><span class="rs-n">${v}</span>${RLAB[v]}</li>`).join('')}</ul>`;
 /* First-time users see the rating scale until they have rated meditation on 3 days, or tap Got it. */
 function needLegend(){if(G.legendDone)return false;let n=0;for(const k in D){if(dayLogged(D[k]))n++;if(n>=3)return false}return true}
 function todayHTML(){
-  routineNoteShown=0;legendShown=0;
+  routineNoteShown=0;legendShown=0;restHintShown=0;
   if(uiDate!==viewDate)resetTodayUI();
   const d=D[viewDate],isToday=viewDate===TODAY;
   const doy=Math.floor((pdate(TODAY)-new Date(pdate(TODAY).getFullYear(),0,0))/864e5);
@@ -1197,13 +1450,12 @@ function todayHTML(){
     <div><div class="date-main">${isToday?'Today':pdate(viewDate).toLocaleDateString(undefined,{weekday:'long'})}</div><div class="mono mute">${esc(fmtFull(viewDate))}</div></div>
     <button class="icon" data-act="dnext" aria-label="Next day" ${isToday?'disabled':''}>&rsaquo;</button>
   </div>
-  ${isToday&&introStep<0?backupNudgeHTML():''}
   ${isToday?'':`<p class="hint">Logging an earlier day. <button class="link" data-act="dtoday">Back to today</button></p>`}
 
-  ${sessionHTML('am')}${sessionHTML('pm')}
-  <div class="today-end">
-    <button class="btn" data-act="toreflect" data-m="${isToday&&curSess()==='am'?'morning':'evening'}">${isToday&&curSess()==='am'?'Set the course for today':'Reflect on the day'}</button>
-  </div>
+  ${/* First visit: rating help sits above both sittings, so it reads first at any time of day. */introStep<0&&needLegend()&&!showLegend?rateCard(true,true):''}
+  ${(()=>{/* The next step sits right under the sitting it follows: Set the course after the morning card, Reflect after the evening card. */
+    const am=isToday&&curSess()==='am',btn=`<div class="today-end"><button class="btn" data-act="toreflect" data-m="${am?'morning':'evening'}">${am?'Set the course for today':'Reflect on the day'}</button></div>`;
+    return sessionHTML('am')+(am?btn:'')+sessionHTML('pm')+(am?'':btn)})()}
   <p class="love love-end">God &amp; Guru Love Me</p>`;
 }
 /* A quiet line of what is done today: no score, just what is logged and what remains. */
@@ -1232,10 +1484,9 @@ function sessionHTML(s){
   const row=i=>`<div class="tech"><div class="tname">${esc(techName(i))}${G.routine.includes(i)?'':'<small>Extra</small>'}</div><div class="scale-w"><div class="scale" role="group" aria-label="Quality of ${esc(techName(i))}">${[1,2,3,4,5].map(v=>`<button class="r${d[s][i]===v?' on':''}" data-act="rate" data-s="${s}" data-i="${i}" data-v="${v}" aria-pressed="${d[s][i]===v}" aria-label="${esc(techName(i))}, quality ${v} of 5, ${RLAB[v]}" title="${RLAB[v]}">${v}</button>`).join('')}</div>${d[s][i]>0?`<div class="rword" aria-hidden="true"><span style="grid-column:${d[s][i]};justify-self:${d[s][i]===1?'start':d[s][i]===5?'end':'center'}">${RLAB[d[s][i]]}</span></div>`:''}</div>${false?`<label class="mins" for="min-${s}-${i}"><input id="min-${s}-${i}" type="number" min="0" max="600" inputmode="numeric" data-bind="min" data-s="${s}" data-i="${i}" value="${d.min[s][i]||''}" placeholder="0"> minutes</label>`:''}</div>`;
   const noteOpen=showNote[s]||!!d[s+'Note'];
   return `<section class="card" aria-labelledby="h-${s}">
-    <div class="sec-head"><h3 id="h-${s}">${title}</h3><span class="mono mute">${stat||(fmtT(plannedTimes(viewDate)[s])?'Planned '+fmtT(plannedTimes(viewDate)[s]):'')}</span>${viewDate===TODAY?`<button class="link sf-close" data-act="sclose" data-s="${s}">Fold</button>`:''}</div>
-    ${introStep<0&&!G.routineSet&&!needLegend()&&!routineNoteShown++?`<div class="rnote"><p><b>Showing all six techniques.</b> Practise only some of them?</p><div><button class="link" data-act="rchoose">Choose yours</button><button class="link mute-l" data-act="rdismiss">Dismiss</button></div></div>`:''}
-    ${introStep<0&&needLegend()&&!showLegend&&!legendShown++?`<div class="rnote lnote first-tip"><p><b>How to rate each technique</b></p><p class="lscale">1 mind elsewhere &middot; 2 struggled &middot; 3 steady &middot; 4 deep &middot; 5 absorbed</p><p>Tap again to clear. Leave it blank if you didn't practise it.</p><div><button class="btn sm" data-act="legenddone">Got it</button></div></div>`:''}
-    ${showLegend?`<p class="legend mono" style="margin:0 0 8px">Quality: 1 mind elsewhere &middot; 2 struggled &middot; 3 steady &middot; 4 deep &middot; 5 absorbed. Tap again to clear. A technique in your routine left blank counts as 0 in the average.</p>`:''}
+    <div class="sec-head"><h3 id="h-${s}">${title} <button class="qhelp" data-act="legend" data-s="${s}" aria-expanded="${showLegend===s}" aria-label="How to rate each technique">?</button></h3><span class="mono mute">${stat||(fmtT(plannedTimes(viewDate)[s])?'Planned '+fmtT(plannedTimes(viewDate)[s]):'')}</span>${viewDate===TODAY?`<button class="link sf-close" data-act="sclose" data-s="${s}">Fold</button>`:''}</div>
+    ${introStep<0&&!G.routineSet&&!needLegend()&&!routineNoteShown++?`<div class="rnote"><p><b>Showing all six techniques.</b> Practise only some of them?</p><div class="rn-act"><button class="btn sm" data-act="rchoose">Choose yours</button><button class="link quiet" data-act="rdismiss">Keep all six</button></div></div>`:''}
+    ${showLegend===s?rateCard(false):''}
     ${G.routine.map(row).join('')}${shownEx.map(row).join('')}
     ${noteOpen?`<div class="m-note"><label class="sr" for="note-${s}">Note on ${title.toLowerCase()}</label>${ta('note-'+s,'note',d[s+'Note']||'','Anything you noticed in this sitting\u2026','data-s="'+s+'"')}</div>`:`<button class="link quiet m-note-add" data-act="snote" data-s="${s}">+ Add a note</button>`}
   </section>`;
@@ -1247,15 +1498,25 @@ function dutyHead(n){
 }
 const curLesson=()=>{const l=G.lessons;return l.length?l[l.length-1].n:''};
 function lessonLine(){
-  const l=G.lessons;if(!l.length)return `<p class="wk-ampm mono">ADD THE LESSON YOU ARE ON UNDER "STUDIED THE YSS TEACHINGS" ON TODAY</p>`;
-  /* Only the current lesson: a count of lessons studied can't be trusted from these entries (typos, corrections on later days). */
-  return `<p class="wk-ampm mono">NOW ON LESSON ${l[l.length-1].n}</p>`;
+  const l=G.lessons;if(!l.length)return `<p class="hint" style="margin:0">Add the lesson you're on under \u201cStudied the YSS teachings\u201d in Reflect, and your lesson history will build up here.</p>`;
+  /* Each change of lesson number starts a new period; it ends the day before the next one starts. */
+  const nd=(a,b)=>Math.round((pdate(b)-pdate(a))/864e5)+1;
+  const sd=k=>pdate(k).toLocaleDateString(undefined,{day:'numeric',month:'short'})+(k.slice(0,4)!==TODAY.slice(0,4)?' '+k.slice(0,4):'');
+  const rows=l.map((x,i)=>{const end=i<l.length-1?addDays(l[i+1].at,-1):TODAY;return {n:x.n,from:x.at,to:end<x.at?x.at:end,cur:i===l.length-1}}).reverse();
+  const dd=d=>d+(d===1?' day':' days');
+  const hist=lessHist?`<ol class="ls-hist">${rows.map(r=>`<li><b>Lesson ${r.n}</b><span>${sd(r.from)} \u2013 ${r.cur?'now':sd(r.to)}</span><span class="mute">${dd(nd(r.from,r.to))}</span></li>`).join('')}</ol>`:'';
+  return `<button class="link quiet rd-l" data-act="lhist" aria-expanded="${lessHist}">Lesson history ${lessHist?'&#8963;':'&#8964;'}</button>${hist}`;
 }
+let lessHist=false;
 /* The thought chosen in this morning's reflection, shown beside "One thought applied". */
 /* Planned meditation times: set with the evening plan (for tomorrow) or, failing that, the morning plan (for today). */
 const fmtT=t=>{if(!/^\d\d:\d\d$/.test(t||''))return '';let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap};
+/* Custom plan items for the shown day: in the morning, last night's list until changed today. */
+function extraList(r,n){return r.extraSet||rmode!=='morning'?r.extra:((n&&n.extra)||[]).map(x=>Object.assign({},x))}
+function extraOwn(){const r=refObj();if(!r.extraSet){const n=rmode==='morning'&&D[addDays(viewDate,-1)]&&D[addDays(viewDate,-1)].evening;r.extra=extraList(r,n);r.extraSet=true}return r}
 function daySched(k){const n=D[addDays(k,-1)]&&D[addDays(k,-1)].evening,m=D[k]&&D[k].morning;const f=x=>(m&&m[x])||(n&&n[x])||'',g=x=>(m&&m.sched&&m.sched[x])||(n&&n.sched&&n.sched[x])||'';
-  return [[f('medAm'),'Meditation'],[f('medPm'),'Meditation']].concat(SCHED.map(([x,nm])=>[g(x),nm])).filter(x=>x[0]).sort((a,b)=>a[0].localeCompare(b[0]))}
+  const ex=(m&&m.extraSet?m.extra:(n&&n.extra))||[];
+  return [[f('medAm'),'Meditation'],[f('medPm'),'Meditation']].concat(SCHED.map(([x,nm])=>[g(x),nm]),ex.filter(e=>e.n).map(e=>[e.t,esc(e.n)])).filter(x=>x[0]).sort((a,b)=>a[0].localeCompare(b[0]))}
 function plannedTimes(k){const n0=D[addDays(k,-1)]&&D[addDays(k,-1)].evening,m0=D[k]&&D[k].morning;return{am:(m0&&m0.medAm)||(n0&&n0.medAm)||'',pm:(m0&&m0.medPm)||(n0&&n0.medPm)||''}}
 function plannedTimesOld(k){const n=D[addDays(k,-1)]&&D[addDays(k,-1)].evening,m=D[k]&&D[k].morning;return{am:(n&&n.medAm)||(m&&m.medAm)||'',pm:(n&&n.medPm)||(m&&m.medPm)||''}}
 const sessDone=(k,s)=>!!(D[k]&&D[k][s].some(v=>v>0));
@@ -1325,7 +1586,7 @@ function iptBase(i){
   const d=D[viewDate],p=INTRO[i];
   const full=!!openQ[i];
   const m=markOf(i);
-  return `<div class="row2${m?' m-'+m:''}"><button class="rq${full?' full':''}" data-act="qtoggle" data-i="${i}" aria-expanded="${!!full}" title="${esc(p.q)}">${mkIcon(i)}${esc(full?p.q:p.t)}<span class="sr">${mkSr(i)}</span></button><div class="yn2" role="group" aria-label="${esc(p.q)}">${[3,2,1].map(v=>`<button class="yb a${v}${d.intro[i]===v?' on':''}" data-act="rate" data-s="intro" data-i="${i}" data-v="${v}" aria-pressed="${d.intro[i]===v}" aria-label="${esc(p.s)}: ${ANS[v]}">${ANS[v]}</button>`).join('')}</div></div>`+(full&&view==='reflect'?markRowHTML(i):'');
+  return `<div class="row2${m?' m-'+m:''}"><button class="rq${full?' full':''}" data-act="qtoggle" data-i="${i}" aria-expanded="${!!full}" title="${esc(p.q)}">${mkIcon(i)}${esc(full?p.q:p.t)}<span class="sr">${mkSr(i)}</span></button><div class="yn2" role="group" aria-label="${esc(p.q)}">${[3,2,1].map(v=>`<button class="yb a${v}${d.intro[i]===v?' on':''}" data-act="rate" data-s="intro" data-i="${i}" data-v="${v}" aria-pressed="${d.intro[i]===v}" aria-label="${esc(p.s)}: ${ansOf(i,v)}">${ansOf(i,v)}</button>`).join('')}</div></div>`+(full&&view==='reflect'?markRowHTML(i):'');
 }
 /* Highlighted lines first (star, then arrow). Unmarked lines wait under "More questions". */
 let moreQ={},gradMsg='',gradT=null,charOpen={};
@@ -1339,13 +1600,25 @@ function sleepAns(d){
 function markAns(d,k){if(!d)return 0;if(k==='sleep')return sleepAns(d);return d.intro[k]||0}
 const byMark=L=>L.filter(i=>markOf(i)==='must').concat(L.filter(i=>markOf(i)==='imp'));
 const lineHTML=i=>i==='sleep'?sleepHTML()+gradAt(i):iptHTML(i);
-function moreBtn(k,rest,d){const a=rest.filter(i=>markAns(d,i)>0).length,o=!!moreQ[k];return `<button class="link quiet more-q" data-act="moreq" data-k="${k}" aria-expanded="${o}">${o?'Fewer questions':'More questions ('+rest.length+')'}${a?` &middot; ${a} answered`:''} <span aria-hidden="true">${o?'&#8963;':'&#8964;'}</span></button>`}
-function foldHTML(idx,d){const mk=byMark(idx),rest=idx.filter(i=>!markOf(i));if(!mk.length)return idx.map(iptHTML).join('');return mk.map(iptHTML).join('')+gradGoneMsg('god')+(rest.length?moreBtn('god',rest,d)+(moreQ.god?rest.map(iptHTML).join(''):''):'')}
+/* The rest of the chart follows the priorities. Once every marked line is answered, the bar invites you on. */
+let restHintShown=0;
+const restHint=()=>!G.markNote&&!G.markSetup&&!G.tipMark&&tipMarkAt==null&&!restHintShown++?'<p class="rest-hint">Tap a line&rsquo;s name to mark it &#9733; or &#8593;.</p>':'';
+function moreBtn(k,rest,d,mk){const a=rest.filter(i=>markAns(d,i)>0).length,o=!!moreQ[k],n=rest.length;
+  return `<button class="more-q" data-act="moreq" data-k="${k}" aria-expanded="${o}"><span>${o?'Fold the rest of the chart':`Continue the chart (${n})`}${!o&&a?` &middot; ${a} answered`:''}</span><span class="mq-c" aria-hidden="true">${o?'&#8963;':'&#8964;'}</span></button>`}
+function foldHTML(idx,d){const mk=byMark(idx),rest=idx.filter(i=>!markOf(i));if(!mk.length)return idx.map(iptHTML).join('');return mk.map(iptHTML).join('')+gradGoneMsg('god')+(rest.length?moreBtn('god',rest,d,mk)+(moreQ.god?restHint()+rest.map(iptHTML).join(''):''):'')}
+/* One gold invitation once every marked line in both parts is answered. */
+function prioInvite(d){
+  const dl=['body','mind','world'].reduce((a,g)=>a.concat(g==='body'?['sleep']:[],ord(g)),[]),gl=ord('god');
+  const mk=byMark(gl).concat(byMark(dl)),restG=gl.filter(i=>!markOf(i)),restD=dl.filter(i=>!markOf(i));
+  if(!mk.length||!mk.every(i=>markAns(d,i)>0))return '';
+  if((!restG.length||moreQ.god)&&(!restD.length||moreQ.d2))return '';
+  return `<button class="more-q mq-go mq-all" data-act="restall"><span>Continue with the rest of the chart</span><span class="mq-c" aria-hidden="true">&rarr;</span></button>`;
+}
 function d2Marked(d){
   const groups=['body','mind','world'],lines=g=>(g==='body'?['sleep']:[]).concat(ord(g));
   const mk=byMark(groups.reduce((a,g)=>a.concat(lines(g)),[])),rest=groups.reduce((a,g)=>a.concat(lines(g).filter(i=>!markOf(i))),[]);
   const card=(g,L)=>L.length?`<section class="card chart" aria-label="${esc(PILLARS.find(x=>x.k===g).n)}">${L.map(lineHTML).join('')}</section>`:'';
-  return `<section class="card chart" aria-label="Highlighted practices">${mk.map(lineHTML).join('')}${gradGoneMsg('duty')}</section>`+(rest.length?moreBtn('d2',rest,d)+(moreQ.d2?groups.map(g=>card(g,lines(g).filter(i=>!markOf(i)))).join(''):''):'');
+  return `<section class="card chart" aria-label="Highlighted practices">${mk.map(lineHTML).join('')}${gradGoneMsg('duty')}</section>`+(rest.length?moreBtn('d2',rest,d,mk)+(moreQ.d2?restHint()+groups.map(g=>card(g,lines(g).filter(i=>!markOf(i)))).join(''):''):'');
 }
 /* An Improve line answered Yes (or deep sleep) on 6 of the last 7 days is offered a move to Non-negotiable. "Keep improving" hides the offer for a week. */
 function steadyImp(){const sn=G.gradSnooze||{};return impList().filter(k=>!(sn[k]&&sn[k]>TODAY)).map(k=>{let y=0;for(let i=0;i<28;i++)if(markAns(D[addDays(TODAY,-i)],k)===3)y++;return{k,y}}).filter(x=>x.y>=24)}
@@ -1367,9 +1640,13 @@ function keptHTML(mk){
   const kept=past.filter(k=>ms.every(x=>markAns(D[k],x)===3)).length;
   const head='<span></span>'+wk.map(k=>`<span class="wd${k===TODAY?' now':''}">${'MTWTFSS'[(pdate(k).getDay()+6)%7]}</span>`).join('')+'<span></span>';
   const lab=(x,v)=>ANS[v]||'not answered';
-  const row=x=>`<span class="wn">${mkIcon(x)}${esc(markName(x))}</span>`+wk.map(k=>k>TODAY?'<span class="wc fut"></span>':`<span class="wc v${markAns(D[k],x)}" title="${esc(k)} &middot; ${esc(markName(x))} &middot; ${lab(x,markAns(D[k],x))}"></span>`).join('')+`<span class="kp-c">${past.filter(k=>markAns(D[k],x)===3).length}/${past.length}</span>`;
+  /* The ★ / ↑ is on the section heading, so the rows don't repeat it. */
+  const row=x=>`<span class="wn">${esc(markName(x))}</span>`+wk.map(k=>k>TODAY?'<span class="wc fut"></span>':`<span class="wc v${markAns(D[k],x)}" title="${esc(k)} &middot; ${esc(markName(x))} &middot; ${lab(x,markAns(D[k],x))}"></span>`).join('')+'<span></span>';
+  /* Total row: gold when every ★ was Yes that day, pale gold when at least one was. */
+  const allV=k=>{const v=ms.map(x=>markAns(D[k],x));return v.every(a=>a===3)?3:v.some(a=>a===3)?2:0};
+  const allRow=`<span class="kp-rule"></span><span class="wn kp-all">All &#9733; kept</span>`+wk.map(k=>k>TODAY?'<span class="wc fut"></span>':`<span class="wc v${allV(k)}" title="${esc(k)} &middot; ${allV(k)===3?'every star kept':allV(k)===2?'some stars kept':'none kept'}"></span>`).join('')+`<span class="kp-c kp-all">${kept}/${past.length}</span>`;
   const g=chartOff===0?gradHTML():'';
-  return `<div class="kp-sec">${ms.length?`<p class="kp-l">Non-negotiables kept</p>${past.length?`<div class="kp-head"><b>${kept}</b><span>of ${past.length} day${past.length===1?'':'s'} with every &#9733; kept</span></div>`:'<p class="hint" style="margin:4px 0 0">Nothing answered yet this week.</p>'}<div class="kp">${head}${ms.map(row).join('')}</div>`:''}${im.length?`<p class="kp-l" style="margin-top:14px">Improving</p><div class="kp">${ms.length?'':head}${im.map(row).join('')}</div>`:''}${g?`<div style="margin-top:12px">${g}</div>`:''}</div>`;
+  return `<div class="kp-sec">${ms.length?`${past.length?'':'<p class="hint" style="margin:4px 0 0">Nothing answered yet this week.</p>'}<div class="kp">${head}<span class="kp-l kp-h">&#9733; Non-negotiable</span>${ms.map(row).join('')}</div>`:''}${im.length?`<div class="kp">${ms.length?'':head}<span class="kp-l kp-h" style="margin-top:12px">&#8593; Improving</span>${im.map(row).join('')}</div>`:''}${g?`<div style="margin-top:12px">${g}</div>`:''}</div>`;
 }
 function introCard(key,title,idx){
   const d=D[viewDate];
@@ -1393,21 +1670,23 @@ function weekCardHTML(){
   const lab=chartOff===0?'This week':chartOff===1?'Last week':`${dd.getDate()} ${MON[dd.getMonth()]} &ndash; ${de.getDate()} ${MON[de.getMonth()]}`;
   for(let i=0;i<7;i++){const k=addDays(mk,i);if(k>TODAY)break;of++;const d=D[k];if(d&&d.intro.some(v=>v>0))n++}
   return `<section class="card wk-card" aria-label="The week on the chart">
-    <div class="wk-nav"><button class="icon sm wk-arr" data-act="wkprev" aria-label="Previous week"${canBack?'':' disabled'}>&#8249;</button><span class="wk-lab"><b>${lab}</b><span class="mono">${n} of ${of} ${of===1?'day':'days'} answered</span></span><button class="icon sm wk-arr" data-act="wknext" aria-label="Next week"${chartOff>0?'':' disabled'}>&#8250;</button></div>${keptHTML(mk)}${weekChartHTML()}</section>`;
+    <div class="wk-nav"><button class="icon sm wk-arr" data-act="wkprev" aria-label="Previous week"${canBack?'':' disabled'}>&#8249;</button><span class="wk-lab"><b>${lab}</b><span class="mono">${n} of ${of} ${of===1?'day':'days'} answered</span></span><button class="icon sm wk-arr" data-act="wknext" aria-label="Next week"${chartOff>0?'':' disabled'}>&#8250;</button></div><div class="wk-key" aria-hidden="true"><span><i class="wc v3"></i>Yes</span><span><i class="wc v2"></i>Partly</span><span><i class="wc v1"></i>No</span><span><i class="wc v0"></i>Blank</span></div>${keptHTML(mk)}${weekChartHTML()}</section>`;
 }
 function weekChartHTML(){
   const mk=wkMonday(),days=[];for(let i=0;i<7;i++)days.push(addDays(mk,i));
   const cell=(k,v,label)=>k>TODAY?'<span class="wc fut"></span>':`<span class="wc v${v}" title="${esc(k)} · ${esc(label)} · ${v?ANS[v]:'not answered'}"></span>`;
   /* Same columns as the marked lines above (an empty last column stands in for their counts), so the days line up. */
-  let h='<span></span>'+days.map(k=>`<span class="wd${k===TODAY?' now':''}">${'MTWTFSS'[(pdate(k).getDay()+6)%7]}</span>`).join('')+'<span></span>';
+  const dayRow='<span></span>'+days.map(k=>`<span class="wd${k===TODAY?' now':''}">${'MTWTFSS'[(pdate(k).getDay()+6)%7]}</span>`).join('')+'<span></span>';
   /* Marked lines already show above (keptHTML), so this table holds only the other lines. Meditation is a chart line now (MED_I). */
   const rest=g=>ord(g).filter(i=>!markOf(i)),god=rest('god'),duty=['body','mind','world'].reduce((a,g)=>a.concat(rest(g)),[]);
   if(!god.length&&!duty.length)return '';
   const rows=L=>L.map(i=>{const p=INTRO[i];return `<span class="wn">${esc(p.s)}</span>`+days.map(k=>cell(k,(D[k]&&D[k].intro[i])||0,p.s)).join('')+'<span></span>'}).join('');
-  if(god.length)h+=`<span class="wg">${DUTIES[1].t}</span>`+rows(god);
-  if(duty.length)h+=`<span class="wg">${DUTIES[2].t}</span>`+rows(duty);
+  /* The day letters sit above the first heading, as they do above ★ Non-negotiable. */
+  let h='',first=true;const grp=(t,L)=>{h+=(first?dayRow:'')+`<span class="wg">${t}</span>`+rows(L);first=false};
+  if(god.length)grp(DUTIES[1].t,god);
+  if(duty.length)grp(DUTIES[2].t,duty);
   const marked=mustList().length||impList().length;
-  return `${marked?'<p class="kp-l" style="margin-top:16px">Other lines</p>':''}<div class="wk">${h}</div><div class="swatches mono mute"><span class="wc v3"></span><span>Yes</span><span class="wc v2"></span><span>Partly</span><span class="wc v1"></span><span>No</span><span class="wc v0"></span><span>Blank</span></div>`;
+  return `<div class="wk">${h}</div>`;
 }
 function balanceCardHTML(){
   const d=D[viewDate],vals=d.bal.filter(v=>v>0);
@@ -1555,26 +1834,31 @@ function reflectHTML(){
       const stepBox=rmode==='morning'&&q===FALLBACK.morning[0]?((r.tstep||tstepOpen)?`<div class="tstep"><label class="mono mute tstep-l" for="tstep">TODAY\u2019S STEP</label>${ta('tstep','tstep',r.tstep,'e.g. Three slow breaths before each phone call')}</div>`:`<button class="link th-add" data-act="tstepopen">+ How will I apply it today?</button>`):'';
       const dig=rmode==='evening'&&DIG[q];
       /* The Introspection Chart questions sit just above the reflection question for the same duty. */
-      const chart=rmode==='evening'&&D[viewDate]?(q===EQ_GOD?`<div class="r-chart"><p class="r-chart-h">God contact</p>${introCard('god','',ord('god'))}</div>`:q===EQ_DUTY?`</section><section class="card rcard"><div class="r-chart"><p class="r-chart-h">Body, mind and world</p>${introCard('d2','',[])}</div>`:(isCharQ(q)&&!(i>0&&isCharQ(r.prompts[i-1])))?`</section><section class="card rcard"><p class="r-chart-h">Character</p>`:''):'';
+      let chart=rmode==='evening'&&D[viewDate]?(q===EQ_GOD?`<div class="r-chart"><p class="r-chart-h">God contact</p>${introCard('god','',ord('god'))}</div>`:q===EQ_DUTY?`</section><section class="card rcard"><div class="r-chart"><p class="r-chart-h">Body, mind &amp; world</p>${introCard('d2','',[])}</div>`:(isCharQ(q)&&!(i>0&&isCharQ(r.prompts[i-1])))?`</section><section class="card rcard char-card"><p class="r-chart-h">Habits &amp; qualities</p>`:''):'';
+      /* Habits & qualities and Desires are two cards; the second opens at the first desires question. */
+      const isDes=x=>x===EQ_C41||x===EQ_C42;
+      const sub=rmode==='evening'&&(q===EQ_C39?'Habits &amp; qualities':isDes(q)&&!(i>0&&isDes(r.prompts[i-1]))?'Desires':'');
+      if(sub==='Desires')chart+=`</section><section class="card rcard char-card"><p class="r-chart-h">Desires</p>`;
       if(rmode==='evening'&&(q===EQ_GOD||q===EQ_DUTY)&&!(r.answers[i]||'').trim())return chart;
       /* Character questions show without a box until tapped; "+ Answer" opens the box with the cursor in it. Answered ones stay open. */
       if(rmode==='evening'&&isCharQ(q)&&!(r.answers[i]||'').trim()&&!charOpen[viewDate+':'+i])return `${chart}<div class="q-block"><label class="q q-tap" data-act="charopen" data-i="${i}">${esc(q)}</label><button class="link quiet note-add" data-act="charopen" data-i="${i}">+ Answer</button></div>`;
       return `${chart}<div class="q-block"><label class="q" for="rans-${i}">${esc(q)}</label>${dig&&digAny(q)?`<button class="link dig-l" data-act="dig" data-q="${i}" aria-expanded="${digOpen===i}">Think deeper <span aria-hidden="true">${digOpen===i?'&#8963;':'&#8964;'}</span></button>${digOpen===i?digFor(q):''}`:''}${keptTip}${traitTip?`<p class="hint q-tip">Last night you noted: \u201c${esc(lastTrait)}\u201d</p>`:''}${wheelTip?`<p class="hint q-tip">Hint: <button class="link" data-act="towheel">Balance wheel</button> and <button class="link" data-act="toweekchart">This week’s chart</button></p>`:''}${ta('rans-'+i,'rans',pre?nightT:r.answers[i],(ANS_PH[q]||''),'data-i="'+i+'"'+(area?' data-area="'+area+'"':''))}${stepBox}</div>`}).join('');
   }
-  if(rmode==='evening'&&cur==='simple'){pr+=(r.free||thoughtsOpen)?`<div class="q-block"><label class="q" for="rfree">Thoughts about today <span class="mute q-opt">(optional)</span></label>${ta('rfree','rfree',r.free,'Anything else on your mind\u2026')}</div>`:`<button class="link th-add" data-act="rthoughts">+ Thoughts about today</button>`}
+  /* Thoughts about today stand on their own after Character (they need not be about character): a quiet link between cards, a card of its own once opened. */
+  if(rmode==='evening'&&cur==='simple'){pr+=(r.free||thoughtsOpen)?`</section><section class="card rcard th-card"><div class="q-block"><label class="r-chart-h" for="rfree" style="display:block">Thoughts about today</label>${ta('rfree','rfree',r.free,'Anything else on your mind\u2026')}</div>`:`</section><section class="th-out"><button class="link th-add" data-act="rthoughts">+ Thoughts about today</button>`}
   const showLearn=(rmode==='week'&&(cur==='free'||!!r.learned))||(rmode==='evening'&&cur==='free'&&!!r.learned);
   return `
   <div class="seg" role="group" aria-label="Reflection type">${modes.map(m=>{const due=m[0]==='week'&&weekDue();return `<button data-act="rmode" data-m="${m[0]}" aria-pressed="${rmode===m[0]}"${due?' class="due" aria-label="Week, review due today"':''}>${m[1]}</button>`}).join('')}</div>
   ${viewDate===TODAY?'':`<p class="mono mute r-date">${esc(sub).toUpperCase()}</p>`}
   ${viewDate!==TODAY?`<p class="hint" style="margin:-4px 0 12px">Reading an earlier reflection. <button class="link" data-act="rtoday">Back to today</button></p>`:''}
   ${c&&rmode==='week'?carryHTML(c):''}${(()=>{const w=weekCarry();return w?carryHTML(w):''})()}${rmode==='week'?yourWeekHTML():''}
-  ${rmode==='evening'?`<div class="ev-title"><h2>What did I do today? <button class="qhelp" data-act="taphelp" aria-expanded="${showTap||(!G.tipTap&&introStep<0)}" aria-label="How does this work?">?</button></h2>${showTap||(!G.tipTap&&introStep<0)?`<div class="hint stat-help ch-help${G.tipTap?'':' first-tip'}"><p>Tap a line to mark it:<br><b>&#9733; Non-negotiable:</b> practices you keep no matter what.<br><b>&#8593; Improve:</b> what you&rsquo;re working on most right now. Up to one in God contact and two in body, mind and world.</p><p>Marked lines come first. The rest wait under <b>More questions</b>.</p>${G.tipTap?'':'<p class="tip-ok"><span>Tap ? beside the title to see this again.</span><button class="btn sm" data-act="tipok" data-k="tipTap">Got it</button></p>'}</div>`:''}</div>${markKeyHTML()}`:''}
-  <section class="card rcard">
+  ${rmode==='evening'?`<div class="ev-title"><h2>What did I do today? <button class="qhelp" data-act="taphelp" aria-expanded="${showTap||(!G.tipTap&&introStep<0)}" aria-label="How does this work?">?</button></h2>${msOn()?msHTML():''}${!msOn()&&!showTap&&G.markSetup&&!G.markNote&&(mustList().length||impList().length)?'<div class="rnote lnote first-tip q-bubble" role="note"><p><b>How your marks work</b></p>'+marksBody(false)+'<div class="mn-foot"><span>To see this again, tap the <b>?</b></span><button class="btn sm" data-act="tipok" data-k="markNote">Got it</button></div></div>':''}${showTap||(!G.tipTap&&introStep<0&&!msOn())?`<div class="rnote lnote first-tip q-bubble ch-help" role="note"><p><b>How your marks work</b></p>${marksBody()}<div class="mn-foot">${G.tipTap?'<span></span><button class="btn sm" data-act="taphelp">Close</button>':'<span>To see this again, tap the <b>?</b></span><button class="btn sm" data-act="tipok" data-k="tipTap">Got it</button>'}</div></div>`:''}</div>${markKeyHTML()}`:''}
+  <section class="card rcard"${msOn()?' hidden':''}>
     ${pr}
     ${showLearn?`<div class="q-block"><label class="q" for="rlearn">${learnLabel}</label>${ta('rlearn','rlearn',r.learned)}</div>`:''}
     <div class="row-actions">${rmode==='week'?`<button class="btn" data-act="rsave" ${hasText?'':'disabled'}>Save</button><span class="mono mute" id="rsaved" role="status">${rsaved?'Saved &#10003;':''}</span>`:''}</div>
   </section>
-  <section class="card tm-card"${rmode==='week'?' hidden':''}>
+  <section class="card tm-card"${rmode==='week'||msOn()?' hidden':''}>
     ${''}
     ${rmode==='evening'&&c?carryHTML(c,{steps:true}):''}
     ${(()=>{if(rmode==='week')return '';
@@ -1590,13 +1874,19 @@ function reflectHTML(){
       /* Tomorrow as a simple list: set times as rows (in time order), the rest as + chips. */
       const rows=[['medAm','Morning meditation'],['medPm','Evening meditation']].concat(SCHED);
       const get=k=>k==='medAm'||k==='medPm'?val(k):sv(k),own=k=>k==='medAm'||k==='medPm'?r[k]:r.sched[k];
-      const set=rows.filter(([k])=>get(k)||schedAdd===k).sort((a,b)=>(get(a[0])||'99').localeCompare(get(b[0])||'99'));
-      const unset=rows.filter(([k])=>!get(k)&&schedAdd!==k);
+      /* A step stays once added, with or without a time, until × removes it. */
+      const on=k=>(r.schedOn||[]).includes(k)||(!!n&&(n.schedOn||[]).includes(k)&&rmode==='morning');
+      const set=rows.filter(([k])=>get(k)||schedAdd===k||on(k)).sort((a,b)=>(get(a[0])||'99').localeCompare(get(b[0])||'99'));
+      const unset=rows.filter(([k])=>!get(k)&&schedAdd!==k&&!on(k));
       const row=([k,nm])=>{const id=k==='medAm'?'rmedam':k==='medPm'?'rmedpm':'rs-'+k,bind=k==='medAm'?'data-bind="rmedam"':k==='medPm'?'data-bind="rmedpm"':`data-bind="rsched" data-k="${k}"`;
         return `<div class="sl-row"><label for="${id}">${nm}</label><span class="sl-tw"><input type="time" class="sl-t" id="${id}" ${bind} value="${esc(get(k))}" required><span class="sl-ph" aria-hidden="true">--:--</span></span>${rmode==='evening'||own(k)?`<button class="sl-x" data-act="schedclr" data-k="${k}" aria-label="Remove ${nm}">&times;</button>`:'<span class="sl-x" aria-hidden="true"></span>'}</div>`};
-      return `<div class="q-block med-times"><p class="q sc-head"><span class="tm-h">${rmode==='evening'?'Plan for tomorrow':'Plan for today'}</span></p>${rmode==='morning'&&c?carryHTML(c,{inToday:true}):''}${set.length?`<div class="sl">${set.map(row).join('')}</div>`:''}${unset.length?`<div class="sl-add">${unset.map(([k,nm])=>`<button class="chip-add" data-act="schedadd" data-k="${k}">+ ${nm}</button>`).join('')}</div>`:''}</div>`})()}
-    ${rmode==='morning'&&hadNight&&!parseSteps(r.plan).length&&!mAddOpen?`<div class="q-block"><button class="link quiet" data-act="maddopen">+ Anything else for today</button></div>`:`<div class="q-block plan-b">${rmode!=='week'?'':`<p class="q">${planLabel} <button class="qhelp" data-act="planhelp" aria-expanded="${planHelp}" aria-label="How to add steps">?</button></p>`}${rmode==='week'&&planHelp?`${rmode==='evening'?`<p class="hint plan-h">Your practices above come with you every day until you mark one &#127795; established. Add anything else here: a one-off task or errand for tomorrow.</p>`:`<p class="hint plan-h">Tap an area to add a step for it. Tap again for another step; &times; removes one.</p><p class="hint plan-h">Tip: Two steps you’ll keep are better than six you won’t.</p>`}`:''}${planChipsHTML(r.plan)}${parseSteps(r.plan).length>=3?`<p class="hint plan-h full-h">That\u2019s a full day already. Keep the list light so your practices stay in view.</p>`:''}${planStepsHTML(r.plan)}</div>`}
-    <div class="done-row">${rsaved?`<p class="done-msg">${rmode==='evening'?'All saved. Rest well. God &amp; Guru love you.':'All saved. Have a blessed day.'}</p>`:`<button class="btn" data-act="rsave">${rmode==='evening'?'Done for today &#10003;':'Ready for the day &#10003;'}</button>`}</div>
+      /* Other: activities the user names, each with a time, listed with the rest in time order. */
+      const ex=extraList(r,n);
+      const exRow=e=>`<div class="sl-row" data-t="${esc(e.t||'99')}"><input class="sl-name" id="rx-${e.id}" data-bind="rxname" data-id="${e.id}" value="${esc(e.n)}" placeholder="Activity" aria-label="Activity name" autocomplete="off"><span class="sl-tw"><input type="time" class="sl-t" id="rxt-${e.id}" data-bind="rxtime" data-id="${e.id}" value="${esc(e.t)}" required aria-label="Time"><span class="sl-ph" aria-hidden="true">--:--</span></span><button class="sl-x" data-act="xclr" data-id="${e.id}" aria-label="Remove ${esc(e.n||'activity')}">&times;</button></div>`;
+      const all=set.map(x=>({t:get(x[0])||'99',h:row(x)})).concat(ex.map(e=>({t:e.t||'99',h:exRow(e)}))).sort((a,b)=>a.t.localeCompare(b.t));
+      return `<div class="q-block med-times"><p class="q sc-head"><span class="tm-h">${rmode==='evening'?'Plan for tomorrow':'Plan for today'}</span> <button class="qhelp" data-act="planhelp" aria-expanded="${planHelp}" aria-label="How planning works">?</button></p>${planHelp?`<div class="rnote lnote first-tip q-bubble" role="note"><p><b>How planning works</b></p><ul class="ms-pts ms-pts2 mn-pts"><li>Tap an area to add it to ${rmode==='evening'?'tomorrow':'today'}. Add a time if you like.</li><li><b>+ Other</b> for anything else; &times; removes a step.</li></ul><div class="mn-foot"><span></span><button class="btn sm" data-act="planhelp">Close</button></div></div>`:''}${rmode==='morning'&&c?carryHTML(c,{inToday:true}):''}${all.length?`<div class="sl">${all.map(x=>x.h).join('')}</div>`:''}<div class="sl-add">${unset.map(([k,nm])=>`<button class="chip-add" data-act="schedadd" data-k="${k}">+ ${nm}</button>`).join('')}<button class="chip-add" data-act="xadd">+ Other</button></div></div>`})()}
+    ${rmode!=='week'&&!parseSteps(r.plan).length?'':rmode==='morning'&&hadNight&&!parseSteps(r.plan).length&&!mAddOpen?`<div class="q-block"><button class="link quiet" data-act="maddopen">+ Anything else for today</button></div>`:`<div class="q-block plan-b">${planChipsHTML(r.plan)}${parseSteps(r.plan).length>=3?`<p class="hint plan-h full-h">That\u2019s a full day already. Keep the list light so your practices stay in view.</p>`:''}${planStepsHTML(r.plan)}</div>`}
+    <div class="done-row">${rsaved?`<p class="done-msg">${rmode==='evening'?'All saved. Rest well. God &amp; Guru love you.':'All saved. Have a blessed day.'}</p>`:`<button class="btn" data-act="rsave">${rmode==='evening'?'Done for today &#10003;':'Ready for the day &#10003;'}</button>`}</div>${wkRevHTML()}
   </section>`;
 }
 
@@ -1618,6 +1908,8 @@ function refBlock(title,r,mode){
   let h=`<h3>${title}</h3>`;
   if(r.style==='free'||(!r.prompts.length&&r.free)){if(r.free)h+=`<p>${H(r.free)}</p>`}
   r.prompts.forEach((q,i)=>{if(r.answers[i])h+=`<p class="q">${esc(q)}</p><p>${H(r.answers[i])}</p>`});
+  /* Guided evenings keep their free note too. */
+  if(r.free&&!(r.style==='free'||!r.prompts.length))h+=`<p class="q">Thoughts about today</p><p>${H(r.free)}</p>`;
   if(r.learned)h+=`<p class="q">${mode==='week'?'What I learned this week':'What I learned'}</p><p>${H(r.learned)}</p>`;
   if(r.plan)h+=`<p class="q">${mode==='morning'?'Plan for today':mode==='evening'?'Plan for tomorrow':'Plan for next week'}</p><p>${H(r.plan)}</p>`;
   if(r.reflect&&r.reflect.note)h+=`<blockquote><span>Reflection</span>${H(r.reflect.note)}</blockquote>`;
@@ -1626,10 +1918,10 @@ function refBlock(title,r,mode){
 function practiceLine(d){
   const parts=[];
   [['am','Morning'],['pm','Evening']].forEach(([s,n])=>{const v=G.techniques.map((t,i)=>d[s][i]>0?techName(i)+' '+d[s][i]:'').filter(Boolean);if(v.length)parts.push(`<p><b>${n} meditation:</b> ${esc(v.join(', '))}</p>`);if(d[s+'Note'])parts.push(`<p class="note">${H(d[s+'Note'])}</p>`)});
-  const ch=INTRO.map((p,i)=>d.intro[i]>0&&on(i)?p.s+': '+ANS[d.intro[i]]:'').filter(Boolean);
+  const ch=INTRO.map((p,i)=>d.intro[i]>0&&on(i)?p.s+': '+ansOf(i,d.intro[i]):'').filter(Boolean);
   if(d.sleepH||d.sleepQ)parts.push(`<p><b>Sleep:</b> ${esc([d.sleepH?d.sleepH+' hours':'',d.sleepQ==='deep'?'deep':d.sleepQ==='restless'?'restless':''].filter(Boolean).join(', '))}</p>`);
   if(ch.length)parts.push(`<p><b>Chart:</b> ${esc(ch.join(' · '))}</p>`);
-  const nt=INTRO.map((p,i)=>(d.notes||{})[i]&&d.notes[i].trim()?`<p class="note">${esc(p.s)} \u00b7 ${esc(ANS[d.intro[i]]||'')}: ${H(d.notes[i].trim())}</p>`:'').join('');if(nt)parts.push(nt);
+  const nt=INTRO.map((p,i)=>(d.notes||{})[i]&&d.notes[i].trim()?`<p class="note">${esc(p.s)} \u00b7 ${esc(ansOf(i,d.intro[i]))}: ${H(d.notes[i].trim())}</p>`:'').join('');if(nt)parts.push(nt);
   return parts.length?`<div class="log">${parts.join('')}</div>`:'';
 }
 function journalHTML(){
@@ -1708,9 +2000,14 @@ const hq=k=>`<button class="qhelp" data-act="sethelp" data-k="${k}" aria-expande
 const ht=(k,t,st)=>setHelp[k]?`<p class="hint" style="${st||'margin:4px 0 8px'}">${t}</p>`:'';
 function exportCardHTML(){
   const n=exportEntries().length;
-  return `<section class="card"><h3>Preview as a new user</h3><p class="hint" style="margin:8px 0 10px">See the app exactly as someone opening it for the first time: welcome cards, first-time help and empty charts. Your own journal is untouched, and nothing you do in the preview is saved.</p><button class="btn" data-act="pvstart">Start preview</button></section><section class="card"><h3>Try with sample data</h3><p class="hint" style="margin:8px 0 10px">A month of sample entries: meditation logs, evening chart answers, reflections and notes, with a few lines marked. Self-control has been Yes on 23 of the last 27 days; answer Yes today to see the one-month check-in. Your own journal is untouched, and nothing here is saved.</p><button class="btn" data-act="smpstart">Open sample journal</button></section>
-  <section class="card" id="exportset">
-    <h3>Your journal ${hq('j')}</h3>
+  return `<section class="card set-card ex-card"><h3>Explore the app</h3>
+    ${canInstall()?`<div class="ex-row"><button class="btn ghost" data-act="instopen">Add to home screen</button>${hq('ih')}</div>${ht('ih','Opens like an app, full screen and one tap away.','margin:2px 0 10px')}`:''}
+    <div class="ex-row"><button class="btn ghost" data-act="pvstart">Preview as a new user</button>${hq('pv')}</div>${ht('pv','See the app as someone opening it for the first time: welcome cards, first-time help and empty charts. Your own journal is untouched, and nothing in the preview is saved.','margin:2px 0 10px')}
+    <div class="ex-row"><button class="btn ghost" data-act="smpstart">Try sample data</button>${hq('sd')}</div>${ht('sd','Explore a month of sample entries to see how the charts and reflections work. Your own journal is untouched, and nothing here is saved.','margin:2px 0 0')}
+  </section>
+  <section class="card set-card" id="exportset">
+    ${setHead('jr','Your journal',G.lastBackup?'Last backup: '+esc(dLong(G.lastBackup)):'No backup yet')}${setBody('jr')}
+    <div class="lbl" style="margin-top:10px">Download ${hq('j')}</div>
     ${ht('j','Download your reflections to read and keep. The journal opens in any browser and can be printed or saved as a PDF.','margin:8px 0 6px')}
     <div class="lbl" style="margin-top:0">Period</div>
     <div class="chips">${[['all','All'],['year','This year'],['30','Last 30 days']].map(([v,l])=>`<button type="button" class="chip" data-act="exprange" data-v="${v}" aria-pressed="${expRange===v}">${l}</button>`).join('')}</div>
@@ -1723,7 +2020,7 @@ function exportCardHTML(){
     ${restorePending?`<div class="restore-ok"><p>Backup from <b>${esc(dLong((restorePending.exported||'').slice(0,10)||TODAY))}</b> with <b>${restorePending.days.length}</b> day${restorePending.days.length===1?'':'s'}. Restoring adds these to this ${STANDALONE?'phone':'journal'}; days in both will use the backup&rsquo;s version.</p><div class="row-actions"><button class="btn sm" data-act="restorego">Restore</button><button class="link quiet" data-act="restorecancel">Cancel</button></div></div>`:''}
     ${restoreMsg?`<p class="hint" role="status" style="margin:8px 0 0">${esc(restoreMsg)}</p>`:''}</div>
     ${expMsg?`<p class="hint" style="margin:8px 0 0" role="status">${esc(expMsg)}</p>`:''}
-  </section>`;
+  </div></section>`;
 }
 
 /* ---------- past reflections ---------- */
@@ -1768,6 +2065,9 @@ function pastItems(list,lab){
   if(!list.length)return '<p class="hint" style="margin:10px 0 0">Nothing matches.</p>';
   return list.slice(0,pastN).map(x=>pastItem(x,lab)).join('')+(list.length>pastN?`<button class="link" data-act="rmore">Show more</button>`:'');
 }
+function qBubble(){document.querySelectorAll('.q-bubble').forEach(b=>{const sec=b.closest('section.card'),q=(sec&&sec.querySelector('.sec-head .qhelp'))||document.querySelector('.ev-title h2 .qhelp');if(!q)return;
+  const br=b.getBoundingClientRect(),qr=q.getBoundingClientRect();if(!br.width)return;const x=Math.min(br.width-18,Math.max(18,qr.left+qr.width/2-br.left));b.style.setProperty('--qx',x+'px')})}
+window.addEventListener('resize',()=>qBubble());
 function growAll(){document.querySelectorAll('textarea.grow').forEach(grow)}
 function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 
@@ -1788,7 +2088,8 @@ function heatHTML(){
 /* Consistency by week: one bar per week (Monday to Sunday) for the last 12 weeks.
    Routine: morning and evening each count half a day if any part of the routine was practised.
    One technique: morning and evening each count half a day. */
-let wkSel='routine',wkMode='days';
+/* Default: the God contact line "Meditation" (meditated morning and evening). */
+let wkSel='q21',wkMode='days';
 const isQ=sel=>String(sel)[0]==='q';
 const selIdx=sel=>sel==='routine'?G.routine:isQ(sel)?[]:[+sel];
 function weekVal(mk,sel){
@@ -1835,13 +2136,15 @@ function periodVal(pp,sel,q){
   return v;
 }
 function pickGroups(){
-  const g=[['Meditation',[['routine','Meditation routine']].concat(G.techniques.map((t,i)=>[String(i),techName(i)]))]];
-  [['god','God contact'],['body','Health'],['mind','Nurturing the mind'],['world','World']].forEach(([k,n])=>{const l=ord(k).map(i=>['q'+i,INTRO[i].s]);if(l.length)g.push([n,l])});
+  /* The two meditation views sit together at the top: regularity (the God contact line) and quality (the routine's ratings). */
+  const g=[['Meditation',[['q21','Meditation regularity'],['routine','Meditation quality']].concat(G.techniques.map((t,i)=>[String(i),techName(i)]))]];
+  [['god','God contact'],['body','Health'],['mind','Nurturing the mind'],['world','World']].forEach(([k,n])=>{const l=ord(k).filter(i=>i!==21).map(i=>['q'+i,INTRO[i].s]);if(l.length)g.push([n,l])});
   return g;
 }
 function weeksChartHTML(){
   if(isQ(wkSel)&&!on(+wkSel.slice(1)))wkSel='routine';
-  const ps=periodsFor(),qs=isQ(wkSel),q=wkMode==='quality'&&!qs,max=q?5:7,f=firstLogged();
+  /* The routine option now shows quality only; days practised live in the "Meditation" line. */
+  const ps=periodsFor(),qs=isQ(wkSel),/* Meditation regularity counts sittings: its labels are Twice and Once. */yn=qs&&wkSel!=='q21',q=wkSel==='routine'||(wkMode==='quality'&&!qs),max=q?5:7,f=firstLogged();
   const W0=360,H=170,top=22,bot=28,left=q?20:8,bw=(W0-left-8)/12,ch=H-top-bot;
   const vals=ps.map(pp=>periodVal(pp,wkSel,q));
   const fmt=v=>q?v.toFixed(1):half(Math.round(v*2)/2);
@@ -1853,7 +2156,7 @@ function weeksChartHTML(){
     const txt=`<text class="wk-x" x="${x+w/2}" y="${H-10}" text-anchor="middle">${showLab?esc(pp.lab):''}</text>`;
     if(v==null)return track+txt;
     if(!q){const hy=pp.yes/7*ch,hp=pp.part/7*ch,yy=top+ch-hy,yp=yy-hp,c='';
-      return `${track}<g><title>${esc(pp.lab)}: ${qs?`Yes ${pp.yes}, Partly ${pp.part}`:`twice ${pp.yes} days, once ${pp.part} days`}</title>${hy?`<rect class="wk-bar wk-yes${c}" x="${x}" y="${yy.toFixed(1)}" width="${w}" height="${hy.toFixed(1)}" rx="3"/>`:''}${hp?`<rect class="wk-bar wk-part${c}" x="${x}" y="${yp.toFixed(1)}" width="${w}" height="${hp.toFixed(1)}" rx="3"/>`:''}</g><text class="wk-v" x="${x+w/2}" y="${(yp-5).toFixed(1)}" text-anchor="middle">${pp.part?pp.yes+'+'+pp.part:pp.yes}</text>${txt}`}
+      return `${track}<g><title>${esc(pp.lab)}: ${yn?`Yes ${pp.yes}, Partly ${pp.part}`:`twice ${pp.yes} days, once ${pp.part} days`}</title>${hy?`<rect class="wk-bar wk-yes${c}" x="${x}" y="${yy.toFixed(1)}" width="${w}" height="${hy.toFixed(1)}" rx="3"/>`:''}${hp?`<rect class="wk-bar wk-part${c}" x="${x}" y="${yp.toFixed(1)}" width="${w}" height="${hp.toFixed(1)}" rx="3"/>`:''}</g><text class="wk-v" x="${x+w/2}" y="${(yp-5).toFixed(1)}" text-anchor="middle">${pp.part?pp.yes+'+'+pp.part:pp.yes}</text>${txt}`}
     if(q){const am=qualAvg(pp.from,pp.to,wkSel,'am'),pm=qualAvg(pp.from,pp.to,wkSel,'pm'),hw=(w-2)/2,c='';
       const b=(val,cls,xx,nm)=>val?`<rect class="wk-bar ${cls}${c}" x="${xx.toFixed(1)}" y="${(top+ch-val/5*ch).toFixed(1)}" width="${hw.toFixed(1)}" height="${(val/5*ch).toFixed(1)}" rx="2"><title>${esc(pp.lab)}: ${nm} average ${val.toFixed(1)}</title></rect>`:'';
       if(qPick===i)picked={lab:pp.lab,am,pm};
@@ -1869,31 +2172,33 @@ function weeksChartHTML(){
   const canBack=!!f&&f<ps[0].from,canFwd=wkOff>0;
   const range=wkScale==='weeks'?ps[0].lab+' – '+pdate(ps[11].to).getDate()+' '+MON[pdate(ps[11].to).getMonth()]:ps[0].lab+' '+ps[0].yr+' – '+ps[11].lab+' '+ps[11].yr;
   const qopts=['god','body','mind','world'].reduce((a,g)=>a.concat(ord(g)),[]).map(i=>['q'+i,INTRO[i].s]);
-  const opts=[['routine','Meditation routine']].concat(G.techniques.map((t,i)=>[String(i),techName(i)]),[['|','']],qopts);
+  const opts=[['routine','Meditation quality']].concat(G.techniques.map((t,i)=>[String(i),techName(i)]),[['|','']],qopts);
   const pFrom=ps[0].from,pTo=ps[11].to,am=qs?0:qualAvg(pFrom,pTo,wkSel,'am'),pm=qs?0:qualAvg(pFrom,pTo,wkSel,'pm');
   const amD=qs||q?0:sessAvg('am'),pmD=qs||q?0:sessAvg('pm');
   const unit=wkScale==='weeks'?'weeks':'months';
   const note=q?'Average rating (1 to 5) on the days practised. Empty bars had no practice.'
-    :(wkScale==='months'?'Days practised in each month; a full bar is every day of that month. ':'Days out of 7. ')+(qs?'Dark gold: Yes. Light gold: Partly.':wkSel==='routine'?'Morning and evening each count as half a day, if you practised any part of your routine.':'Morning and evening each count as half a day.');
+    :(wkScale==='months'?'Days practised in each month; a full bar is every day of that month. ':'Days out of 7. ')+(yn?'Dark gold: Yes. Light gold: Partly.':wkSel==='q21'?'Dark gold: twice. Light gold: once.':wkSel==='routine'?'Morning and evening each count as half a day, if you practised any part of your routine.':'Morning and evening each count as half a day.');
   let shHTML='';
-  return `<section class="card"><div class="sec-head"><h3>Week by week</h3></div>
+  return `<section class="card wbw"><div class="sec-head"><h3>Week by week</h3></div>
     <label class="showing"><select data-bind="wksel" aria-label="What the chart shows">${pickGroups().map(([g,list])=>`<optgroup label="${esc(g)}">${list.map(([v,l])=>`<option value="${v}"${wkSel===v?' selected':''}>${esc(l)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-    ${qs?'':`<div class="seg seg-sm" role="group" aria-label="Show"><button data-act="wkmode" data-v="days" aria-pressed="${!q}">Days practised</button><button data-act="wkmode" data-v="quality" aria-pressed="${q}">Quality</button></div>`}
-    <div class="wk-nav"><button class="icon sm" data-act="wkoff" data-v="1" aria-label="Earlier 12 ${unit}" ${canBack?'':'hidden'}>&lsaquo;</button><span class="mono mute">${esc(range)}</span><button class="icon sm" data-act="wkoff" data-v="-1" aria-label="Later 12 ${unit}" ${canFwd?'':'hidden'}>&rsaquo;</button></div>
+    ${qs||wkSel==='routine'?'':`<div class="seg seg-sm" role="group" aria-label="Show"><button data-act="wkmode" data-v="days" aria-pressed="${!q}">Days practised</button><button data-act="wkmode" data-v="quality" aria-pressed="${q}">Quality</button></div>`}
+    <div class="wk-nav"><button class="icon sm" data-act="wkoff" data-v="1" aria-label="Earlier 12 ${unit}" ${canBack?'':'hidden'}>&lsaquo;</button><span class="mono mute">${vals.every(v=>v==null)?'':esc(range)}</span><button class="icon sm" data-act="wkoff" data-v="-1" aria-label="Later 12 ${unit}" ${canFwd?'':'hidden'}>&rsaquo;</button></div>
     ${vals.every(v=>v==null)?'<p class="empty-tag">Your weeks will appear here as you practise.</p>':''}<svg class="wk" viewBox="0 0 ${W0} ${H}" role="img" aria-label="${q?'Average quality':'Days practised'} for 12 ${unit}, ${esc(range)}">${bars}${q?[1,2,3,4,5].map(v=>{const y=(top+ch-v/5*ch).toFixed(1);return `<line class="wk-grid" x1="${left}" x2="${W0-8}" y1="${y}" y2="${y}"/><text class="wk-x" x="${left-6}" y="${(+y+3).toFixed(1)}" text-anchor="end">${v}</text>`}).join(''):''}</svg>
-    ${qs&&wkSel==='q2'?lessonLine():''}
-    <div class="swatches mono mute"><span class="wc v3"></span><span>${q?'Morning':qs?'Yes':'Twice a day'}</span><span class="wc v2"></span><span>${q?'Evening':qs?'Partly':'Once'}</span></div>
-    ${(()=>{const W0=wkScale==='weeks',parts=[];if(!q){const dn=ps.filter((pp,i)=>vals[i]!=null&&!pp.cur&&!pp.partial);if(dn.length){const ay=dn.reduce((a,pp)=>a+pp.yes,0)/dn.length,ap=dn.reduce((a,pp)=>a+pp.part,0)/dn.length;parts.push('USUAL WEEK '+ay.toFixed(1)+(qs?' YES · ':' TWICE · ')+ap.toFixed(1)+(qs?' PARTLY':' ONCE'))}}else if(q&&picked)parts.push('WEEK OF '+picked.lab.toUpperCase(),'MORNING '+(picked.am?picked.am.toFixed(1):'–'),'EVENING '+(picked.pm?picked.pm.toFixed(1):'–'));else if(q&&(am||pm))parts.push('USUAL WEEK','MORNING '+(am?am.toFixed(1):'–'),'EVENING '+(pm?pm.toFixed(1):'–'));
+    <div class="wk-key wbw-key" aria-hidden="true"><span><i class="wc v3"></i>${q?'Morning':yn?'Yes':'Twice'}</span><span><i class="wc v2"></i>${q?'Evening':yn?'Partly':'Once'}</span></div>
+    ${(()=>{const W0=wkScale==='weeks',parts=[];if(!q){const dn=ps.filter((pp,i)=>vals[i]!=null&&!pp.cur&&!pp.partial);if(dn.length){const ay=dn.reduce((a,pp)=>a+pp.yes,0)/dn.length,ap=dn.reduce((a,pp)=>a+pp.part,0)/dn.length;parts.push('Average week',[ay.toFixed(1),yn?'days Yes':'days twice'],[ap.toFixed(1),yn?'days Partly':'days once'])}}else if(q&&picked)parts.push('Week of '+picked.lab,[picked.am?picked.am.toFixed(1):'–','morning'],[picked.pm?picked.pm.toFixed(1):'–','evening']);else if(q&&(am||pm))parts.push('Average week',[am?am.toFixed(1):'–','morning'],[pm?pm.toFixed(1):'–','evening']);
       const amPmNow=!q&&!qs&&doneP.length?(()=>{const r=v=>W0?v.toFixed(1):Math.round(v);return `Morning avg ${r(amD)} &middot; evening avg ${r(pmD)}. `})():'';
       const W=wkScale==='weeks',per=W?'week':'month',nm=wkSel==='routine'?'your routine':isQ(wkSel)?'':techName(+wkSel);
       /* Lean help: only what the chart itself doesn't already show. */
       const rt=wkSel==='routine';
-      const usual=q?`<b>Usual</b>: averages across completed weeks.`:`<b>Usual week</b>: your average across completed weeks.`;
-      const bars=q?'Height is the average rating (1 to 5)'+(rt?' of all the techniques in your routine':'')+'. Tap a week to see its numbers; tap again for the usual week.'+(rt?'</p><p>Within a session you practised, a skipped technique counts as 0.':'')+'</p><p class="rt-b">Quality looks only at the sessions you practised'+(rt?'':' '+esc(techName(+wkSel)))+'. Missed ones show in Days practised.'
-        :qs?'Dark gold is the days you answered Yes; light gold on top is the days you answered Partly. 3+2 means Yes on 3 days and Partly on 2.'
+      const usual=q?`<b>Average week</b>: across your completed weeks.`:`<b>Average week</b>: across your completed weeks.`;
+      const bars=q?'Height is the average rating (1 to 5)'+(rt?' of all the techniques in your routine':'')+'. Tap a week to see its numbers; tap again for the average week.'+(rt?'</p><p>Within a session you practised, a skipped technique counts as 0.':'')+'</p><p class="rt-b">Quality looks only at the sessions you practised'+(rt?'':' '+esc(techName(+wkSel)))+'. Missed ones show in Days practised.'
+        :yn?'Dark gold is the days you answered Yes; light gold on top is the days you answered Partly. 3+2 means Yes on 3 days and Partly on 2.'
         :'Dark gold is the days you sat twice (morning and evening); light gold on top is the days you sat once. 3+2 means twice on 3 days and once on 2.'+(rt?'</p><p class="rt-b">Any part of your routine counts as a sitting.':'');
       const ampm='';
-      return `<p class="wk-ampm mono${q&&picked?' wk-picked':''}">${parts.join(' &middot; ')}</p><button class="link quiet rd-l" data-act="shelp" aria-expanded="${statHelp}">How to read this chart ${statHelp?'&#8963;':'&#8964;'}</button>`+((shHTML=statHelp?`<div class="hint stat-help"><p>${q?'Each pair is one week, Monday to Sunday: dark gold morning, light gold evening.':'Each bar is one week, Monday to Sunday.'}</p><p>${bars}</p>${ampm&&parts.length?`<p>${ampm}</p>`:''}</div>`:''),'')})()}
+      /* A small heading with its two figures beneath, so the numbers carry the weight. */
+      const avgH=parts.length?`<div class="wk-avg${q&&picked?' wk-picked':''}"><p class="wk-avg-h">${esc(parts[0])}</p><p class="wk-avg-v">${parts.slice(1).map(([n,l])=>`<span><b>${n}</b> ${l}</span>`).join('')}</p></div>`:'';
+      /* Lesson history sits above the chart help: their own record first, the help last. */
+      return `${avgH}${qs&&wkSel==='q2'?`<div class="ls-block">${lessonLine()}</div>`:''}<button class="link quiet rd-l" data-act="shelp" aria-expanded="${statHelp}">How to read this chart ${statHelp?'&#8963;':'&#8964;'}</button>`+((shHTML=statHelp?`<div class="hint stat-help"><p>${q?'Each pair is one week, Monday to Sunday: dark gold morning, light gold evening.':'Each bar is one week, Monday to Sunday.'}</p><p>${bars}</p>${ampm&&parts.length?`<p>${ampm}</p>`:''}</div>`:''),'')})()}
   ${shHTML}</section>`;
 }
 /* By technique: how often (days practised, counted from the first day anything was logged, up to 14) and how deep (average quality on the days practised). */
@@ -1933,11 +2238,11 @@ function learnList(){
       if(guided){const a=pr.map((_,i)=>(e.answers[i]||'').trim());
         const TAG={[EQ_C39]:'Habit',[EQ_C40]:'Habit',[EQ_C41]:'Habit',[EQ_C42]:'Habit',[EQ_HABIT]:'Habit',[EQ_HABIT_OLD]:'Habit',[EQ_HABIT_V2]:'Habit',[EQ_GOD]:'God contact',[EQ_DUTY]:'Duties'},known=pr.some(q=>TAG[q]);
         /* Current questions are matched by their text; the oldest entries by position. */
-        const CL={[EQ_C39]:'Overcoming',[EQ_C40]:'Developing',[EQ_C41]:'Good desires',[EQ_C42]:'Unworthy desires'},hl=[];
-        pr.forEach((q,i)=>{const tag=known?TAG[q]:i===1?'God contact':i===2?'Duties':'';if(!tag||!a[i])return;if(CL[q]){hl.push((/^[^\n]{1,24}:/.test(a[i])?'':CL[q]+': ')+a[i]);return}L.push({k,m:'evening',t:a[i],tag})});
-        if(hl.length)L.push({k,m:'evening',t:hl.join('\n\n'),tag:'Habit'});}
+        const CL={[EQ_C39]:'Overcoming',[EQ_C40]:'Developing',[EQ_C41]:'Good desires',[EQ_C42]:'Unworthy desires'},hl=[],dl=[];
+        pr.forEach((q,i)=>{const tag=known?TAG[q]:i===1?'God contact':i===2?'Duties':'';if(!tag||!a[i])return;if(CL[q]){(q===EQ_C41||q===EQ_C42?dl:hl).push((/^[^\n]{1,24}:/.test(a[i])?'':CL[q]+': ')+a[i]);return}L.push({k,m:'evening',t:a[i],tag})});
+        if(hl.length)L.push({k,m:'evening',t:hl.join('\n\n'),tag:'Habit'});if(dl.length)L.push({k,m:'evening',t:dl.join('\n\n'),tag:'Desire'});}
       const fr=[e.free||'',e.learned||''].map(x=>x.trim()).filter(Boolean).join('\n');if(fr)L.push({k,m:'evening',t:fr,tag:'Notes'});}
-    const N=D[k].notes||{},nl=g=>g.reduce((a,x)=>a.concat(INTRO_ORDER[x]),[]).filter(i=>(N[i]||'').trim()).map(i=>INTRO[i].s+' \u00b7 '+(ANS[D[k].intro[i]]||'')+': '+N[i].trim()).join('\n');
+    const N=D[k].notes||{},nl=g=>g.reduce((a,x)=>a.concat(INTRO_ORDER[x]),[]).filter(i=>(N[i]||'').trim()).map(i=>INTRO[i].s+' \u00b7 '+ansOf(i,D[k].intro[i])+': '+N[i].trim()).join('\n');
     const ng=nl(['god']),nd=nl(['body','mind','world']);if(ng)L.push({k,m:'evening',t:ng,tag:'God contact'});if(nd)L.push({k,m:'evening',t:nd,tag:'Duties'});
     if(m&&m.style!=='free'){const j=m.prompts.indexOf(FALLBACK.morning[0]);const t=j>=0?(m.answers[j]||'').trim():'';if(t)L.push({k,m:'morning',t:t+((m.tstep||'').trim()?'\n\u2192 '+m.tstep.trim():''),tag:'Thought'})}
   });
@@ -1945,12 +2250,14 @@ function learnList(){
   return L.sort((a,b)=>b.k.localeCompare(a.k));
 }
 const learnShort=x=>{const d=pdate(x.k),y=d.getFullYear();return (x.m==='week'?'Week ':'')+d.getDate()+' '+MON[d.getMonth()]+(y!==pdate(TODAY).getFullYear()?' '+y:'')};
-function learnItem(x){return `<button class="pitem" data-act="lopen" data-k="${x.k}" data-m="${x.m}"><span class="mono mute">${esc(learnShort(x))}</span><span class="psn"><span class="ltx lfull">${esc(x.t)}</span></span></button>`}
+/* While searching, results come from every tab, so each shows which tab it belongs to. */
+const lAreaName=t=>(LROW.find(([a])=>a===t)||[,''])[1];
+function learnItem(x){return `<button class="pitem" data-act="lopen" data-k="${x.k}" data-m="${x.m}"><span class="mono mute">${esc(learnShort(x))}${learnQ.trim()?' &middot; '+esc(lAreaName(x.tag)):''}</span><span class="psn"><span class="ltx lfull">${esc(x.t)}</span></span></button>`}
 function learnItems(list){
   if(!list.length)return '<p class="hint" style="margin:10px 0 0">Nothing matches.</p>';
   return list.slice(0,learnN).map(learnItem).join('')+(list.length>learnN?`<button class="link" data-act="lmore">Show more</button>`:'');
 }
-const learnFiltered=()=>{const q=learnQ.trim().toLowerCase(),from=learnPer==='all'?'':addDays(TODAY,-(+learnPer-1));const L=learnList().filter(x=>x.tag===learnArea&&(!from||x.k>=from));return q?L.filter(x=>x.t.toLowerCase().includes(q)||(' '+searchDate(x.k)).includes(' '+q)):L};
+const learnFiltered=()=>{const q=learnQ.trim().toLowerCase(),from=learnPer==='all'?'':addDays(TODAY,-(+learnPer-1));const L=learnList().filter(x=>(q||x.tag===learnArea)&&(!from||x.k>=from));return q?L.filter(x=>x.t.toLowerCase().includes(q)||(' '+searchDate(x.k)).includes(' '+q)):L};
 /* Search also matches dates: "14 Nov", "14 November", "Nov", "2026". */
 const MONFULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const searchDate=k=>{const d=pdate(k),n=d.getDate(),m=d.getMonth(),y=d.getFullYear();return `${n} ${MON[m]} ${y} | ${n} ${MONFULL[m]} ${y}`.toLowerCase()};
@@ -1959,21 +2266,30 @@ function estList(){const L=G.established||[];if(!L.length)return '';
     return `<div class="est"><span class="est-ic" aria-hidden="true">&#127795;</span><div><p><span class="ltag pl-tag">${esc(ALBL(x.l))}</span>${esc(x.t)}</p><p class="mono mute est-d">${a?`${a.getDate()} ${MON[a.getMonth()]}`:''}${b?` &ndash; ${b.getDate()} ${MON[b.getMonth()]}`:''}${n?` &middot; ${n} day${n>1?'s':''}`:''}</p></div></div>`}).join('')}</div>`}
 /* Past reflections: what you applied each morning, what you reflected on each evening, and what took root. */
 /* Past reflections: one row of questions — the morning Lessons thought, then the three evening questions. */
-const LROW=[['Thought','Lessons'],['God contact','God contact'],['Duties','Duties'],['Habit','Character'],['Notes','Thoughts']];
+const LROW=[['Thought','Lessons'],['God contact','God contact'],['Duties','Duties'],['Habit','Habits'],['Desire','Desires'],['Notes','Thoughts']];
 function learnHTML(){
   const all=learnList();
   const areas=LROW.filter(([a])=>a!=='Notes'||all.some(x=>x.tag==='Notes'));if(!areas.some(([a])=>a===learnArea))learnArea='God contact';
   const list=learnFiltered();
-  return `<section class="card past-r learn-r"><div class="sec-head"><h3>Past reflections</h3>${learnOpen?`<button class="link" data-act="lclose">Close search</button>`:`<button class="link" data-act="lopenall">&#128269; Search</button>`}</div>
-    <div class="seg seg-sm lrow" role="group" aria-label="Question">${areas.map(([a,n])=>`<button data-act="larea" data-v="${a}" aria-pressed="${learnArea===a}">${n}</button>`).join('')}</div>
-    ${learnOpen?`<label class="sr" for="learnq">Search my reflections</label><input id="learnq" type="search" data-bind="learnq" value="${esc(learnQ)}" placeholder="Words or a date, e.g. 14 Nov">`:''}
+  /* An always-visible search box: typing searches every tab at once; clearing it brings the tabs back. */
+  const q=learnQ.trim();
+  return `<section class="card past-r learn-r"><div class="sec-head"><h3>Past reflections</h3></div>
+    <div class="lqw"><label class="sr" for="learnq">Search my reflections</label><input id="learnq" type="search" data-bind="learnq" value="${esc(learnQ)}" placeholder="Search words or a date" autocomplete="off"><button class="lq-x" id="lqclr" data-act="lqclear" aria-label="Clear search"${q?'':' hidden'}>&times;</button></div>
+    <div class="seg seg-sm lrow" role="group" aria-label="Question"${q?' hidden':''}>${areas.map(([a,n])=>`<button data-act="larea" data-v="${a}" aria-pressed="${learnArea===a}">${n}</button>`).join('')}</div>
     <div id="learnlist">${list.length?learnItems(list):'<p class="hint lq-empty">Nothing here yet.</p>'}</div></section>`;
 }
 /* Established practices card removed from Journey; the saved list is kept. */
 function estHTML(){return '';const l=estList();return l?`<section class="card past-r est-card"><div class="sec-head"><h3>Established practices</h3></div>${l}</section>`:''}
+/* New here (fewer than 3 days recorded): offer the sample journal, which never touches real entries. */
+function journeyNewHTML(){
+  if(SAMPLE)return '';
+  const used=k=>{const d=D[k];return !!d&&((d.intro||[]).some(v=>v>0)||[].concat(d.am||[],d.pm||[]).some(v=>v>0))};
+  if(Object.keys(D).filter(k=>k<TODAY&&used(k)).length>=3)return '';
+  return `<section class="card jn-new"><h3>Looks like you&rsquo;re new here</h3><p>Try sample data to see how this space works. It&rsquo;s only a sample: it won&rsquo;t mix with your entries, so it&rsquo;s safe to explore.</p><div class="jn-act"><button class="btn" data-act="smpstart" data-v="journey">Try sample data</button></div></section>`;
+}
 function journeyHTML(){
   return `
-  
+  ${journeyNewHTML()}
   ${weekCardHTML()}
   ${weeksChartHTML()}
   ${estHTML()}
@@ -1981,30 +2297,83 @@ function journeyHTML(){
 }
 /* First-day explainer: three short cards about the daily loop, shown once (and from Settings any time). */
 /* Each welcome card opens the tab it describes. */
-const INTRO_TABS=['today','reflect','journey'];
+const INTRO_TABS=['today','today','reflect','journey'];
 const INTRO_CARDS=[
+  ['Jai Guru!','This is a quiet space for your daily sadhana: record your meditations, introspect, and watch your practice grow over time.'],
   ['Meditate','On <b>Meditate</b>, rate each meditation technique. Set your meditation routine in <b>Settings &#9881;</b>.'],
-  ['Reflect','In the <b>morning</b>, choose a thought from your Lessons and plan your day.</p><p>In the <b>evening</b>, answer the Introspection Chart, reflect on your God contact, duties and character, then plan tomorrow.</p><p>Answer any or all.'],
-  ['Your journey','<b>Journey</b> shows your week on the chart, your practice week by week and your past reflections.']];
+  ['Reflect','In the <b>morning</b>, choose a thought from your Lessons and plan your day.</p><p>In the <b>evening</b>, reflect on your God contact, duties, habits and desires, then plan tomorrow.</p><p>Answer any or all.'],
+  ['Your journey','<b>Journey</b> shows this week at a glance, how your practice grows over time, and your past reflections.']];
+/* Home-screen install card: first open in a phone browser, before the welcome (on iPhone the home-screen app starts with its own empty storage). */
+const UA=navigator.userAgent||'';
+const IS_IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),IS_AND=/Android/.test(UA),IOS_CHROME=IS_IOS&&/CriOS/.test(UA);
+const HOME_APP=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+/* Only on the website in a phone browser: never inside Claude, never once it's on the home screen. */
+/* In-app browsers (Instagram, Facebook, other apps' built-in viewers) can't add to the home screen; only then is "open in Safari/Chrome" shown. */
+const IN_APP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|LinkedInApp|Twitter|Snapchat/i.test(UA)||(IS_IOS&&!/Safari\//.test(UA))||(IS_AND&&/; wv\)/.test(UA));
+const canInstall=()=>STANDALONE&&!HOME_APP&&(IS_IOS||IS_AND);
+let installShow=false,installFrom='',bipEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bipEvt=e;if(installShow)render()});
+window.addEventListener('appinstalled',()=>{installShow=false;G.installSeen=true;save('goals',G);render()});
+const SHARE_IC='<svg class="inst-ic" viewBox="0 0 20 20" aria-label="Share" role="img"><path d="M10 2.5v10M6.5 6 10 2.5 13.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 9H5.5v8.5h9V9H13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+/* Weekly review invite: Sunday evening, or Monday if missed, once the week has 3+ days filled in. Gone once tapped. */
+const wkRevWeek=()=>{const dow=pdate(TODAY).getDay();return dow===0?mondayOf(TODAY):dow===1?mondayOf(addDays(TODAY,-1)):''};
+function wkRevHTML(){
+  if((PREVIEW&&!SAMPLE)||viewDate!==TODAY)return '';
+  const dow=pdate(TODAY).getDay();if(dow===0&&rmode!=='evening')return '';
+  const mon=wkRevWeek();if(!mon||G.wkRev===mon)return '';
+  const used=k=>{const d=D[k];return !!d&&((d.intro||[]).some(v=>v>0)||[].concat(d.am||[],d.pm||[]).some(v=>v>0))};
+  let n=0;for(let i=0;i<7;i++)if(used(addDays(mon,i)))n++;if(n<3)return '';
+  return `<div class="wkrev"><p><b>${dow===0?'Your week is complete.':'Last week is complete.'}</b> See how it went.</p><button class="link" data-act="wkrev">Review your week &rarr;</button></div>`;
+}
+function installHTML(){
+  const set=installFrom==='set';
+  const body=IS_IOS?`<ol class="inst-steps">${IN_APP?'<li>Open this link in <b>Safari</b> or <b>Chrome</b>.</li>':''}<li>Tap the <b>Share</b> button ${SHARE_IC} ${IOS_CHROME?'in the address bar':'at the bottom of the screen'}.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>If you see <b>Open as Web App</b>, leave it on.</li><li>Tap <b>Add</b>, then open the app from your home screen.</li></ol>${set?`<p class="inst-warn"><b>Your entries stay here in the browser.</b> To bring them along, first save a backup in Settings &rarr; Your journal, then restore it in the home-screen app.</p>`:`<p class="inst-warn">Do this before you begin: entries written here in ${IOS_CHROME?'Chrome':'Safari'} won&rsquo;t move to the home-screen app.</p>`}`
+    :`${IN_APP?'<p class="inst-app">Open this link in <b>Chrome</b>.</p>':''}${bipEvt?'<button class="btn inst-go" data-act="instgo">Install app</button>':''}<p class="inst-alt">${bipEvt?'If no box appears, tap':'Tap'} <b>&#8942;</b> in Chrome, then <b>Install app</b> or <b>Add to Home screen</b>.</p>`;
+  return `<div class="intro-bg"><div class="intro inst" role="dialog" aria-modal="true" aria-labelledby="inst-t"><h2 id="inst-t">Add it to your home screen</h2><p>It opens like an app: full screen, one tap away.</p>${body}<div class="intro-a inst-a">${set?'<span></span><button class="btn ghost" data-act="instskip">Close</button>':'<button class="link quiet" data-act="instskip">Continue in the browser</button><span></span>'}</div></div></div>`;
+}
 function introHTML(){
+  if(installShow)return installHTML();
   if(introStep<0)return '';const [t,b]=INTRO_CARDS[introStep];
-  return `<div class="intro-bg"><div class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-t">
-    <p class="mono mute intro-n">${introStep+1} OF 3</p><h2 id="intro-t">${t}</h2><p>${b}</p>
-    <div class="intro-dots" aria-hidden="true">${INTRO_CARDS.map((x,i)=>`<span class="${i===introStep?'on':''}"></span>`).join('')}</div>
-    <div class="intro-a">${introStep?'<button class="link" data-act="introback">Back</button>':'<button class="link quiet" data-act="introskip">Skip</button>'}<button class="btn" data-act="intronext">${introStep===2?'Begin':'Next'}</button></div>
+  return `<div class="intro-bg${introStep>0?' intro-bub':''}"><div class="intro${introStep>0?' q-bubble':''}" role="dialog" aria-modal="true" aria-labelledby="intro-t">
+    ${introStep?`<p class="mono mute intro-n">${introStep} OF ${INTRO_CARDS.length-1}</p>`:''}<h2 id="intro-t">${t}</h2><p>${b}</p>
+    ${introStep?`<div class="intro-dots" aria-hidden="true">${INTRO_CARDS.slice(1).map((x,i)=>`<span class="${i+1===introStep?'on':''}"></span>`).join('')}</div>`:'<div class="intro-gap"></div>'}
+    <div class="intro-a">${introStep?'<button class="link" data-act="introback">Back</button>':'<button class="link quiet" data-act="introskip">Skip</button>'}<button class="btn" data-act="intronext">${introStep===INTRO_CARDS.length-1?'Begin':'Next'}</button></div>
   </div></div>`;
+}
+/* Settings is a short menu: each section folds into one row that shows its status. */
+let setOpen={};
+const setHead=(k,t,sum)=>`<button class="set-row" data-act="setfold" data-k="${k}" aria-expanded="${!!setOpen[k]}"><span class="set-t">${t}</span>${sum?`<span class="set-s">${sum}</span>`:''}<span class="set-c" aria-hidden="true">${setOpen[k]?'&#8963;':'&#8964;'}</span></button>`;
+const setBody=k=>`<div class="set-body"${setOpen[k]?'':' hidden'}>`;
+/* After about a week of use, invite the user once to write their own why. */
+let whyOpen=false;
+const usedDays=()=>Object.keys(D).filter(k=>{const d=D[k];return k<=TODAY&&d&&((d.intro||[]).some(v=>v>0)||[].concat(d.am||[],d.pm||[]).some(v=>v>0))}).length;
+function whyAskHTML(){
+  if(PREVIEW||introStep>=0)return '';
+  if(!whyOpen&&(G.whyAsked||(G.why||'').trim()||usedDays()<5))return '';
+  return `<section class="card why-ask"><h3>Why does Self-realization matter to you?</h3>${whyOpen?`<label class="sr" for="why-a">My why</label><textarea id="why-a" rows="3" data-bind="why" placeholder="One or two sentences in your own words">${esc(G.why||'')}</textarea><div class="jn-act"><button class="btn" data-act="whydone">Save</button></div>`:`<p>Write your answer in one or two sentences. It will greet you each morning in place of Master&rsquo;s words.</p><div class="jn-act"><button class="link quiet" data-act="whyno">Not now</button><button class="btn" data-act="whywrite">Write my why</button></div>`}</section>`;
+}
+/* Once a day, on the first open: the user's own why, for a couple of seconds. Tap to go straight in. */
+function showWhy(){
+  /* Their own why if written; otherwise a line from Paramahansa Yogananda. */
+  if(PREVIEW||DEMO||introStep>=0||G.whyDay===TODAY)return;
+  G.whyDay=TODAY;save('goals',G);
+  const mk=$('.brand-mark'),o=document.createElement('div');o.className='why-splash';o.setAttribute('role','dialog');o.setAttribute('aria-label','A thought for today');
+  o.innerHTML=`<div class="ws-in">${mk?mk.outerHTML:''}<p class="ws-t">Man has come on earth solely to learn to know God.</p><p class="ws-by">Paramahansa Yogananda</p></div><p class="ws-tap">Tap to continue</p>`;
+  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
+  let done=false;const close=()=>{if(done)return;done=true;o.classList.remove('on');setTimeout(()=>o.remove(),500)};
+  o.addEventListener('click',close);setTimeout(close,2800);
 }
 function settingsHTML(){
   return `<div class="set-head"><button class="link" data-act="setback">&larr; Back</button><h2>Settings</h2></div>
   <p class="intro-link"><button class="link" data-act="introgo">How Sadhana Compass works</button></p>
-  <section class="card" id="settings">
-    <h3>Meditation</h3>
+  <section class="card set-card" id="settings">
+    ${setHead('rt','My meditation routine',G.routine.length+(G.routine.length===1?' technique':' techniques'))}${setBody('rt')}
     <div class="lbl" style="margin-top:10px">Techniques I practise daily ${hq('rt')}</div>
     ${ht('rt','Choose the techniques you have received and intend to practise every day. Missing one lowers that day\'s score. Add a new technique here when you receive it. Stillness is part of every practice, so it is always included.')}
     <div class="chips">${G.techniques.map((t,i)=>`<button type="button" class="chip" id="rt-${i}" data-act="routine" data-i="${i}" aria-pressed="${G.routine.includes(i)}" ${ALWAYS.includes(i)?'aria-disabled="true" title="Always included"':''}>${esc(techName(i))}</button>`).join('')}</div>${alwaysMsg?'<p class="hint" role="status" style="margin:6px 0 0">Stillness is always part of your routine.</p>':''}
-  </section>
-  <section class="card">
-    <h3>Introspection Chart</h3>
+  </div></section>
+  <section class="card set-card">
+    ${setHead('ic','My introspection chart',(()=>{const a=mustList().length,b=impList().length;return a||b?`${a} &#9733; &middot; ${b} &#8593;`:'Nothing marked'})())}${setBody('ic')}
     <div class="lbl" style="margin-top:10px">Highlighted practices ${hq('mk')}</div>
     ${ht('mk','<b>&#9733; Non-negotiable:</b> practices you keep no matter what.<span style="display:block;height:8px"></span><b>&#8593; Improve:</b> what you&rsquo;re working on most right now. Up to one in God contact and two in body, mind and world. When it&rsquo;s steady, make it &#9733; Non-negotiable. If something else matters more, unmark it and choose a new focus.<span style="display:block;height:8px"></span>After about a month of steady Yes, the app will ask once whether to keep improving it, make it non-negotiable or choose something else.')}
     <div class="mk-set">${['god','body','mind','world'].map(g=>`<div class="grp-h">${esc(pillarName(g))}</div>`+(g==='body'?['sleep']:[]).concat(ord(g)).map(i=>`<div class="row2"><span class="rq">${esc(markName(i))}</span>${markRowHTML(i).replace('class="mk-row"','class="mk-row" style="margin:0"')}</div>`).join('')).join('')}</div>
@@ -2014,12 +2383,8 @@ function settingsHTML(){
     <div class="lbl" style="margin-top:16px">Optional questions ${hq('oq')}</div>
     ${ht('oq','Tick the questions you want on Today. Choose only the ones that fit your life.')}
     <div class="optq">${INTRO.map((q,i)=>q.opt?`<label class="oq"><input type="checkbox" data-bind="optq" data-g="${q.opt}" ${G['opt'+q.opt]?'checked':''}><span><b>${esc(q.q)}</b><small>${esc(pillarName(q.p))}</small></span></label>`:'').join('')}</div>
-  </section>
-  <section class="card">
-    <h3>About me</h3>
-    <label for="why" style="margin-top:10px">Why Self-realization matters to me</label>
-    <textarea id="why" rows="2" data-bind="why" placeholder="One or two sentences in your own words">${esc(G.why)}</textarea>
-  </section>
+  </div></section>
+
   ${exportCardHTML()}
   <p class="hint" style="margin:4px 2px 0">${hq('st')} Where my entries are kept</p>
     ${ht('st',db&&uid?'Your entries are stored privately in your account. Only you can read them.':'Your entries are stored in this browser only.','margin:0')}
@@ -2032,21 +2397,23 @@ function render(){
     if(a.id){keep='#'+a.id;if(a.selectionStart!=null)sel=[a.selectionStart,a.selectionEnd]}
     else if(a.dataset&&a.dataset.act==='rate')keep='[data-act="rate"][data-s="'+a.dataset.s+'"][data-i="'+a.dataset.i+'"][data-v="'+a.dataset.v+'"]';
   }
-  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.tab===view)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');t.classList.toggle('intro-hl',introStep>=0&&t.dataset.tab===view)});
+  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.tab===view)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');t.classList.toggle('intro-hl',introStep>0&&t.dataset.tab===view)});
   const tb=document.querySelector('.tabs');if(tb)tb.classList.toggle('intro-on',introStep>=0);
   $('#cp-rows').innerHTML='';$('#cp-rows').hidden=true;
   const why=$('#cp-why');
-  if(ready&&G.why){why.hidden=false;why.textContent=G.why}else why.hidden=true;
+  /* The why now lives on Meditate, under the date, instead of the top bar. */
+  why.hidden=true;
   const m=$('#main');
   if(!ready){m.innerHTML='<p class="loading">Opening your journal&hellip;</p>'}
   else{
-    try{m.innerHTML=(PREVIEW?`<div class="pv-bar"><span><b>${SAMPLE?'Sample journal.':'Preview as a new user.'}</b> Nothing here is saved.</span><button class="btn sm" data-act="pvexit">Exit preview</button></div>`:'')+({today:todayHTML,reflect:reflectHTML,journey:journeyHTML,settings:settingsHTML})[view]()}
+    try{m.innerHTML=(PREVIEW?`<div class="pv-bar"><span><b>${SAMPLE?'Sample journal.':'Preview as a new user.'}</b> Nothing here is saved.</span><button class="btn sm" data-act="pvexit">Exit preview</button></div>`:'')+({today:todayHTML,reflect:reflectHTML,journey:journeyHTML,settings:settingsHTML})[view]();m.classList.toggle('ms-on',msOn())}
     catch(e){console.error(e);m.innerHTML='<section class="card"><h3>This page hit a problem</h3><p class="hint" style="margin-top:8px">Your entries are safe. Try another tab, or send Claude this message:</p><p class="mono">'+esc((e&&e.message)||e)+'</p></section>'}
   }
   growAll();
+  qBubble();
   document.querySelectorAll('.wk-chips').forEach(c=>{const sel=c.querySelector('[aria-pressed="true"]');if(sel)c.scrollLeft=Math.max(0,sel.offsetLeft-c.offsetLeft-40)});
   if(keep){const n=document.querySelector(keep);if(n){n.focus({preventScroll:true});if(sel&&n.setSelectionRange){try{n.setSelectionRange(sel[0],sel[1])}catch(e){}}}}
-  {let h=document.getElementById('intro-mount');if(!h){h=document.createElement('div');h.id='intro-mount';document.body.appendChild(h)}h.innerHTML=introHTML();if(introStep>=0){const b=h.querySelector('.btn');if(b&&!h.contains(document.activeElement))b.focus()}}
+  {let h=document.getElementById('intro-mount');if(!h){h=document.createElement('div');h.id='intro-mount';document.body.appendChild(h)}h.innerHTML=introHTML();if(introStep>0){/* The card speaks from its tab: sit just under the tabs, arrow at the tab's centre. */const bg=h.querySelector('.intro-bg'),c=h.querySelector('.intro'),tb=document.querySelector('.tabs'),hl=document.querySelector('.tab.intro-hl');if(bg&&c&&tb&&hl){const tr=tb.getBoundingClientRect();bg.style.setProperty('--ibt',Math.round(tr.bottom+14)+'px');const cr=c.getBoundingClientRect(),r=hl.getBoundingClientRect();c.style.setProperty('--qx',Math.max(24,Math.min(cr.width-24,r.left+r.width/2-cr.left))+'px')}}if(introStep>=0){const b=h.querySelector('.btn');if(b&&!h.contains(document.activeElement))b.focus()}}
 }
 
 /* ---------- events ---------- */
@@ -2073,6 +2440,7 @@ function act(a,ds){
     case 'wper':wheelPer=ds.v;render();break;
     case 'chelp':consHelp=!consHelp;render();break;
     case 'shelp':statHelp=!statHelp;render();break;
+    case 'lhist':lessHist=!lessHist;render();break;
     case 'wkmode':wkMode=ds.v;qPick=-1;render();break;
     case 'qpick':qPick=qPick===+ds.i?-1:+ds.i;render();break;
     case 'wkscale':wkScale=ds.v;wkOff=0;render();break;
@@ -2085,7 +2453,7 @@ function act(a,ds){
     case 'sethelp':setHelp[ds.k]=!setHelp[ds.k];render();break;
     case 'taphelp':if(!G.tipTap){G.tipTap=true;save('goals',G);showTap=false}else showTap=!showTap;render();break;
     case 'tipok':G[ds.k]=true;save('goals',G);render();break;
-    case 'qtoggle':openQ[ds.i]=!openQ[ds.i];render();break;
+    case 'qtoggle':openQ[ds.i]=!openQ[ds.i];if(openQ[ds.i]&&!G.tipMark){tipMarkAt=ds.i;/* The line tip takes over from the top tip, so the same words never show twice. */if(!G.tipTap){G.tipTap=true;showTap=false;save('goals',G)}}render();break;
     case 'moreq':moreQ[ds.k]=!moreQ[ds.k];render();break;
     case 'sleepgoalok':render();break;
     case 'grad':{const k=ds.i==='sleep'?'sleep':+ds.i;G.mark=G.mark||{};G.markTouched=true;G.mark[k]='must';gradMsgK=k;gradMsg='&#9733; '+esc(markName(k))+' is now non-negotiable. One &#8593; Improve slot is free.';save('goals',G);render();clearTimeout(gradT);gradT=setTimeout(()=>{gradMsg='';render()},7000);break}
@@ -2093,10 +2461,34 @@ function act(a,ds){
     case 'gradfree':{const k=ds.i==='sleep'?'sleep':+ds.i;G.mark=G.mark||{};G.markTouched=true;delete G.mark[k];gradMsgK=k;gradMsg=esc(markName(k))+' is unmarked. Tap a line to choose a new focus.';save('goals',G);render();clearTimeout(gradT);gradT=setTimeout(()=>{gradMsg='';render()},7000);break}
     case 'mark':{const i=ds.i==='sleep'?'sleep':+ds.i,v=ds.v,cur=markOf(i);G.mark=G.mark||{};G.markTouched=true;
       if(cur===v)delete G.mark[i];
-      else if(v==='imp'&&impIn(cardOf(i)).length>=IMP_CAP[cardOf(i)]){markMsg=i;render();clearTimeout(markMsgT);markMsgT=setTimeout(()=>{markMsg=-1;render()},6000);break}
+      else if(v==='imp'&&impIn(cardOf(i)).length>=IMP_CAP[cardOf(i)]){markMsg=i;swapMsg=null;render();clearTimeout(markMsgT);markMsgT=setTimeout(()=>{markMsg=-1;render()},15000);break}
       else G.mark[i]=v;
       markMsg=-1;save('goals',G);render();break}
-    case 'legend':showLegend=!showLegend;render();break;
+    /* Switch the Improve slot to a new line in one tap; then offer to keep the old one as non-negotiable. */
+    case 'impswap':{const i=ds.i==='sleep'?'sleep':+ds.i,o=ds.o==='sleep'?'sleep':+ds.o;G.mark=G.mark||{};G.markTouched=true;delete G.mark[o];G.mark[i]='imp';save('goals',G);
+      markMsg=-1;clearTimeout(markMsgT);swapMsg={i,o};clearTimeout(swapT);swapT=setTimeout(()=>{swapMsg=null;render()},4000);render();
+      /* The line moves up to the marked lines, so follow it there and flash it once. */
+      {const ok=$('.mk-ok'),row=ok&&ok.closest('.row2,.line,.q-block')||ok;if(row){row.classList.add('mk-flash');ok.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>row.classList.remove('mk-flash'),1800)}}break}
+    /* The question stays until answered: both answers close it. */
+    case 'mspick':{const k=ds.k,want=msStep===1?'imp':'must';msMsg='';
+      if(msSel[k]===want){if(want==='imp'&&msWas[k]){msSel[k]='must';delete msWas[k]}else delete msSel[k];render();break}
+      if(want==='imp'){const c=cardOf(k==='sleep'?'sleep':+k),n=Object.keys(msSel).filter(j=>msSel[j]==='imp'&&cardOf(j==='sleep'?'sleep':+j)===c).length;
+        if(n>=IMP_CAP[c]){msMsg={c,sub:(c==='duty'?(MS_GROUPS[1][3].find(([,sf])=>sf().map(String).includes(String(k)))||[])[0]:null),t:(()=>{const ch=Object.keys(msSel).filter(j=>msSel[j]==='imp'&&cardOf(j==='sleep'?'sleep':+j)===c).map(j=>'<b>'+esc(markName(j==='sleep'?'sleep':+j))+'</b>').join(' and ');return c==='god'?`Only one in God contact. You&rsquo;ve chosen ${ch}; unselect it to choose another.`:`Up to two in body, mind &amp; world. You&rsquo;ve chosen ${ch}; unselect one to choose another.`})()};render();break}}
+      if(want==='imp'&&msSel[k]==='must')msWas[k]=true;msSel[k]=want;render();break}
+    case 'msnext':msStep=1;msMsg='';render();window.scrollTo({top:0});break;
+    case 'msbegin':msStep=0;msMsg='';render();window.scrollTo({top:0});break;
+    case 'msback':msStep--;msMsg='';Object.keys(msSel).forEach(k=>{if(msSel[k]==='imp'){if(msWas[k])msSel[k]='must';else delete msSel[k]}});msWas={};render();break;
+    case 'msskip':msFinish(msStep===1?1:0);break;
+    case 'msdone':msFinish(2);break;
+    case 'restall':{moreQ.god=true;moreQ.d2=true;render();const b=$('[data-act=moreq][data-k=god]')||$('[data-act=moreq][data-k=d2]');if(b)window.scrollTo({top:b.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});break}
+    case 'setfold':setOpen[ds.k]=!setOpen[ds.k];render();break;
+    case 'whywrite':whyOpen=true;render();{const t=$('#why-a');if(t)t.focus()}break;
+    case 'whyno':G.whyAsked=true;save('goals',G);render();break;
+    case 'whydone':whyOpen=false;G.whyAsked=true;save('goals',G);render();break;
+    case 'mkkey':keyOpen=!keyOpen;render();break;
+    case 'swapno':swapMsg=null;clearTimeout(swapT);render();break;
+    case 'swapmust':{if(!swapMsg)break;G.mark[swapMsg.o]='must';save('goals',G);swapMsg.done=true;clearTimeout(swapT);swapT=setTimeout(()=>{swapMsg=null;render()},4000);render();break}
+    case 'legend':showLegend=showLegend===ds.s||!ds.s?false:ds.s;render();break;
     case 'toexport':prevView=view;setView('settings');setTimeout(()=>{const e=$('#exportset');if(e)e.scrollIntoView({block:'start'})},30);break;
     case 'exprange':expRange=ds.v;expMsg='';render();break;
     case 'export':doExport(ds.k);break;
@@ -2111,10 +2503,12 @@ function act(a,ds){
     case 'routine':{const i=+ds.i,r=G.routine;if(ALWAYS.includes(i)){alwaysMsg=true;render();clearTimeout(alwaysT);alwaysT=setTimeout(()=>{alwaysMsg=false;render()},4000);break}G.routineSet=true;if(r.includes(i)){if(r.length>1)G.routine=r.filter(x=>x!==i)}else G.routine=normRoutine(r.concat(i));save('goals',G);render();break}
     case 'dig':digOpen=digOpen===+ds.q?-1:+ds.q;render();break;
     case 'schedopen':schedOpen=!schedOpen;render();break;
-    case 'schedadd':schedAdd=ds.k;render();setTimeout(()=>{const k=ds.k,i=document.getElementById(k==='medAm'?'rmedam':k==='medPm'?'rmedpm':'rs-'+k);if(i){i.focus();try{i.showPicker()}catch(e){}}},30);break;
-    case 'schedclr':{const r=refObj(),k=ds.k;if(k==='medAm'||k==='medPm'){r[k]='';r.medSet=true}else{r.sched[k]='';r.schedSet=true}if(schedAdd===k)schedAdd='';saveRef();render();break}
-    case 'tstepopen':tstepOpen=true;render();setTimeout(()=>{const t=$('#tstep');if(t)t.focus()},30);break;
-    case 'rthoughts':thoughtsOpen=true;render();setTimeout(()=>{const t=$('#rfree');if(t)t.focus()},30);break;
+    case 'schedadd':{const r=refObj();r.schedOn=(r.schedOn||[]).filter(x=>x!==ds.k).concat(ds.k);saveRef()}schedAdd=ds.k;render();setTimeout(()=>{const k=ds.k,i=document.getElementById(k==='medAm'?'rmedam':k==='medPm'?'rmedpm':'rs-'+k);if(i){i.focus();try{i.showPicker()}catch(e){}}},30);break;
+    case 'xadd':{const r=extraOwn(),id=String(Date.now());r.extra.push({id,n:'',t:''});saveRef();render();const i=document.getElementById('rx-'+id);if(i)i.focus();break}
+    case 'xclr':{const r=extraOwn();r.extra=r.extra.filter(x=>x.id!==ds.id);saveRef();render();break}
+    case 'schedclr':{const r=refObj(),k=ds.k;r.schedOn=(r.schedOn||[]).filter(x=>x!==k);if(k==='medAm'||k==='medPm'){r[k]='';r.medSet=true}else{r.sched[k]='';r.schedSet=true}if(schedAdd===k)schedAdd='';saveRef();render();break}
+    case 'tstepopen':{tstepOpen=true;render();const t=$('#tstep');if(t)t.focus();break}
+    case 'rthoughts':{thoughtsOpen=true;render();const t=$('#rfree');if(t)t.focus();break}
     case 'rmode':rmode=ds.m;schedOpen=false;digOpen=-1;thoughtsOpen=false;tstepOpen=false;rsaved=false;medEdit=false;render();break;
     case 'rstyle':{
       const r=refObj(),m=ds.m,cur=styleOf(r);
@@ -2133,11 +2527,12 @@ function act(a,ds){
     case 'pastclear':pastDate='';pastN=10;render();break;
     case 'rmore':pastN+=10;render();break;
     case 'towheel':wheelPer='7';setView('journey');break;
+    case 'wkrev':{const dow=pdate(TODAY).getDay();G.wkRev=wkRevWeek();save('goals',G);chartOff=dow===1?1:0;setView('journey');setTimeout(()=>{const d=$('.wk-card');if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},60);break}
     case 'toweekchart':chartOff=0;setView('journey');setTimeout(()=>{const d=$('.wk-card');if(d){d.scrollIntoView({block:'start',behavior:'smooth'})}},60);break;
     case 'thought':thoughtOpen=!thoughtOpen;render();break;
     case 'cstep':{const i=+ds.i,r=refObj(),st=parseSteps(r.plan),l=INTRO[i].p==='god'?'God contact':'Duty';st.push({l,t:''});stepHints[st.length-1]='A small step for: '+INTRO[i].s;chartUsed[viewDate+':'+i]=true;r.plan=serializeSteps(st);saveRef();render();setTimeout(()=>{const a=document.querySelectorAll('.pin');const t=a[a.length-1];if(t)t.focus()},30);break}
     case 'sleepq':{const d=D[viewDate];if(!d)break;d.sleepQ=d.sleepQ===ds.v?'':ds.v;save('day-'+viewDate,d);render();break}
-    case 'noteadd':noteOpen[ds.i]=true;render();setTimeout(()=>{const t=document.getElementById('note-'+ds.i);if(t)t.focus()},30);break;
+    case 'noteadd':{noteOpen[ds.i]=true;render();const t=document.getElementById('note-'+ds.i);if(t)t.focus();break}
     case 'qstep':
     case 'pchip':{const r=refObj(),st=parseSteps(r.plan);st.push({l:ds.l,t:''});r.plan=serializeSteps(st);saveRef();render();setTimeout(()=>{const a=document.querySelectorAll('.pin');const t=a[a.length-1];if(t)t.focus()},30);break}
     case 'pdel':{stepHints={};const r=refObj(),st=parseSteps(r.plan);st.splice(+ds.i,1);r.plan=serializeSteps(st);saveRef();render();break}
@@ -2148,20 +2543,23 @@ function act(a,ds){
     case 'planhelp':planHelp=!planHelp;render();break;
     case 'medchange':medEdit=true;render();setTimeout(()=>{const t=$('#rmedam');if(t)t.focus()},30);break;
     case 'introgo':introStep=0;setView('today');break;
-    case 'intronext':introStep++;if(introStep>2){introStep=-1;G.introDone=true;save('goals',G);setView('today');break}setView(INTRO_TABS[introStep]);break;
+    case 'intronext':introStep++;if(introStep>=INTRO_CARDS.length){introStep=-1;G.introDone=true;save('goals',G);setView('today');break}setView(INTRO_TABS[introStep]);break;
     case 'introback':introStep=Math.max(0,introStep-1);setView(INTRO_TABS[introStep]);break;
     case 'pvstart':PREVIEW=true;for(const k in D)delete D[k];for(const k in W)delete W[k];G=normGoals(null);showTap=false;digOpen=-1;chartOff=0;qPick=-1;learnArea='God contact';learnOpen=false;learnQ='';viewDate=TODAY;D[TODAY]=newDay(TODAY);rmode=curSess()==='am'?'morning':'evening';introStep=0;setStatus('local');setView('today');break;
     case 'smpstart':{PREVIEW=true;SAMPLE=true;for(const k in D)delete D[k];for(const k in W)delete W[k];
-      G=normGoals({introDone:true,tipTap:true,tipPrac:true,legendDone:true,routineSet:true,sleepGoal:7,markTouched:true,mark:{21:'must',0:'must',2:'must',1:'must',3:'imp',18:'imp',6:'imp'}});
+      G=normGoals({introDone:true,tipTap:true,tipPrac:true,legendDone:true,routineSet:true,sleepGoal:7,markTouched:true,lessons:[{at:addDays(TODAY,-61),n:53},{at:addDays(TODAY,-47),n:54},{at:addDays(TODAY,-33),n:55},{at:addDays(TODAY,-19),n:56},{at:addDays(TODAY,-5),n:57}],mark:{21:'must',0:'must',2:'must',1:'must',3:'imp',18:'imp',6:'imp'}});
       Object.assign(D,sampleJournal());D[TODAY]=newDay(TODAY);
-      showTap=false;digOpen=-1;chartOff=0;qPick=-1;learnArea='God contact';learnOpen=false;learnQ='';viewDate=TODAY;rmode='evening';introStep=-1;setStatus('local');setView('reflect');break}
+      showTap=false;digOpen=-1;chartOff=0;qPick=-1;learnArea='God contact';learnOpen=false;learnQ='';viewDate=TODAY;rmode='evening';introStep=-1;setStatus('local');/* Early in the week the sample's current week is nearly empty, so open on last full week. */{const wd=pdate(TODAY).getDay();if(wd===1||wd===2)chartOff=1}setView(ds.v==='journey'?'journey':'reflect');window.scrollTo({top:0});break}
     case 'charopen':{charOpen[viewDate+':'+ds.i]=true;render();/* Focus inside the same tap, so the phone keyboard opens straight away. */const t=document.getElementById('rans-'+ds.i);if(t){t.focus({preventScroll:false})}break}
     case 'pvexit':location.reload();break;
+    case 'instskip':installShow=false;if(installFrom!=='set'){G.installSeen=true;save('goals',G)}installFrom='';render();break;
+    case 'instopen':installShow=true;installFrom='set';render();break;
+    case 'instgo':if(bipEvt){const e=bipEvt;bipEvt=null;e.prompt();(e.userChoice||Promise.resolve({})).then(c=>{if(c&&c.outcome==='accepted'){installShow=false;G.installSeen=true;save('goals',G)}render()})}break;
     case 'introskip':introStep=-1;G.introDone=true;save('goals',G);setView('today');break;
     case 'maddopen':mAddOpen=true;render();break;
     case 'medsame':{const r=refObj(),lt=G.medTimes||{};r.medAm=lt.am||'';r.medPm=lt.pm||'';saveRef();render();break}
     case 'lopenall':learnOpen=true;render();focusSoon('#learnq');break;
-    case 'lclose':learnOpen=false;learnQ='';learnN=5;render();break;
+    case 'lclose':case 'lqclear':learnQ='';learnN=5;render();break;
     case 'larea':learnArea=ds.v;learnN=5;render();break;
     case 'lper':learnPer=ds.v;learnN=5;render();break;
     case 'lmore':learnN+=10;render();break;
@@ -2193,11 +2591,12 @@ function bind(b,el){
     case 'wksel':wkSel=v;qPick=-1;render();break;
     case 'optq':G['opt'+el.dataset.g]=el.checked;save('goals',G);break;
     case 'explog':expLog=el.checked;expMsg='';render();break;
-    case 'learnq':{learnQ=v;learnN=5;const box=$('#learnlist');if(box)box.innerHTML=learnItems(learnFiltered());break}
+    case 'learnq':{learnQ=v;learnN=5;const box=$('#learnlist');if(box)box.innerHTML=learnItems(learnFiltered());const lr=$('.lrow');if(lr)lr.hidden=!!v.trim();const cx=$('#lqclr');if(cx)cx.hidden=!v;break}
     case 'pastq':{pastQ=v;pastN=10;const box=$('#pastlist');if(box)box.innerHTML=pastItems(pastFiltered(),pastLab);break}
     case 'pastd':pastDate=v||'';pastN=10;render();break;
     case 'rlearn':refObj().learned=v;saveRef();break;
     case 'pstep':refObj().plan=serializeSteps(stepsFromDOM());saveRef();break;
+    case 'rxname':case 'rxtime':{const r=extraOwn(),e=r.extra.find(x=>x.id===el.dataset.id);if(e){if(b==='rxname')e.n=v;else e.t=v;saveRef()}break}
     case 'rsched':{const r=refObj(),k=el.dataset.k;r.sched[k]=v;r.schedSet=true;saveRef();G.schedTimes=Object.assign({},G.schedTimes,{[k]:v});save('goals',G);break}
     case 'rmedam':case 'rmedpm':{const r=refObj(),f=b==='rmedam'?'medAm':'medPm';r[f]=v;r.medSet=true;saveRef();G.medTimes=Object.assign({},G.medTimes,{[f==='medAm'?'am':'pm']:v});save('goals',G);break}
     case 'why':G.why=v;save('goals',G);break;
@@ -2209,6 +2608,18 @@ document.addEventListener('click',e=>{
   if(el&&!el.disabled)act(el.dataset.act,el.dataset);
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('wkplan'))wkPlanOpen=t.open;if(t&&t.classList&&t.classList.contains('yweek'))yweekOpen=t.open},true);
+/* An answer box opened by tap but left empty folds away again when you move on, back to its "+ Answer" / "+ Note" link. */
+document.addEventListener('focusout',e=>{
+  const t=e.target;if(!t||t.tagName!=='TEXTAREA'||t.value.trim())return;
+  const id=t.id||'';let changed=false;
+  if(id.startsWith('rans-')){const k=viewDate+':'+id.slice(5);if(charOpen[k]){delete charOpen[k];changed=true}}
+  else if(id==='note-am'||id==='note-pm'){const k=id.slice(5);if(showNote[k]){showNote[k]=false;changed=true}}
+  else if(id.startsWith('note-')){const k=id.slice(5);if(noteOpen[k]){delete noteOpen[k];changed=true}}
+  else if(id==='rfree'&&thoughtsOpen){thoughtsOpen=false;changed=true}
+  else if(id==='tstep'&&tstepOpen){tstepOpen=false;changed=true}
+  /* Wait for any tap that caused the blur to finish, and don't fold while the user is typing somewhere else. */
+  if(changed)setTimeout(()=>{const a=document.activeElement;if(!(a&&/^(TEXTAREA|INPUT)$/.test(a.tagName)))render()},350);
+});
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.act==='restorefile'&&t.files&&t.files[0]){restorePick(t.files[0]);t.value=''}});
 document.addEventListener('input',e=>{
   const el=e.target;
@@ -2254,12 +2665,58 @@ async function init(){
   try{await loadView()}catch(e){console.error(e);if(!D[viewDate])D[viewDate]=newDay(viewDate)}
   ready=true;
   setStatus(db&&uid?'saved':'local');
-  if(!G.introDone&&!DEMO){introStep=0;view='today'}
+  if(!G.introDone&&!DEMO){introStep=0;view='today';if(canInstall()&&!G.installSeen)installShow=true}
   render();
   try{if(!DEMO)await loadRecent();else{const keep=D;}}catch(e){console.error(e)}
   render();
 }
 init().catch(e=>{console.error(e);const m=document.getElementById('main');if(m)m.innerHTML='<p class="err">Could not open the journal: '+esc((e&&e.message)||e)+'</p>'});
+/* ---------- check and cancel marks on answer boxes ----------
+   While you write in any answer box, a small bar sits above it: X on the left, check on the right.
+   Check: keeps what you wrote, saves it at once and closes the keyboard.
+   X (or Esc): puts back the text the box had when you started writing, and closes the keyboard.
+   Typing is still saved as you go, so leaving a box without either keeps your words, as before. */
+const abSnapW=new WeakMap(),abSnapI={},abSnap={has:t=>t.id?(t.id in abSnapI):abSnapW.has(t),get:t=>t.id?abSnapI[t.id]:abSnapW.get(t),set:(t,v)=>{if(t.id)abSnapI[t.id]=v;else abSnapW.set(t,v)},del:t=>{if(t.id)delete abSnapI[t.id];else abSnapW.delete(t)}};let abBox=null,abBar=null,abHide=null,abToastT=null;
+const AB_X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',AB_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
+function abSync(){if(abBar&&abBox)abBar.classList.toggle('changed',abBox.value!==abSnap.get(abBox))}
+function abRemove(keep){clearTimeout(abHide);abHide=null;if(abBox&&!keep)abSnap.del(abBox);if(abBar&&abBar.parentNode)abBar.parentNode.removeChild(abBar);abBar=null;abBox=null}
+function abShow(t){
+  clearTimeout(abHide);abHide=null;
+  if(abBox===t&&abBar&&abBar.isConnected){abSync();return}
+  abRemove(!!(abBox&&t.id&&abBox.id===t.id&&!abBox.isConnected));
+  if(!abSnap.has(t))abSnap.set(t,t.value);
+  const b=document.createElement('div');b.className='ab-bar';b.setAttribute('role','group');b.setAttribute('aria-label','Done writing');
+  /* One mark only: the check saves what is written and leaves the box (an empty box simply folds away). */
+  b.innerHTML='<button type="button" class="ab-b ab-ok" data-ab="ok" aria-label="Done">'+AB_OK+'</button>';
+  /* In a row of buttons (like plan steps), the bar goes above the whole row. */
+  const par=t.parentNode,flex=par&&par!==document.body&&/flex|grid/.test(getComputedStyle(par).display),at=flex?par:t;
+  at.parentNode.insertBefore(b,at);
+  abBox=t;abBar=b;abSync();
+}
+function abToast(msg){let el=$('.ab-toast');if(!el){el=document.createElement('div');el.className='ab-toast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.textContent=msg;el.classList.add('on');clearTimeout(abToastT);abToastT=setTimeout(()=>el.classList.remove('on'),1600)}
+async function abOk(t){
+  abSnap.set(t,t.value);
+  if(view==='reflect')commitPre();
+  abRemove();t.blur();
+  if(DEMO||PREVIEW||SAMPLE){abToast('Kept for now · preview, not saved');return}
+  const jobs=Object.keys(pend).map(k=>{clearTimeout(timers[k]);const o=pend[k];delete pend[k];return flush(k,o)});
+  await Promise.all(jobs);
+  abToast(status==='error'?'Could not save':status==='readonly'?'View-only, not saved':status==='local'?'Saved on this device':'Saved');
+}
+function abCancel(t){
+  const was=abSnap.has(t)?abSnap.get(t):t.value;
+  if(t.value!==was){t.value=was;t.dispatchEvent(new Event('input',{bubbles:true}))}
+  abRemove();t.blur();
+}
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.tagName==='TEXTAREA'&&!t.readOnly&&!t.disabled)abShow(t)});
+document.addEventListener('focusout',e=>{const t=e.target;if(t&&t===abBox){clearTimeout(abHide);abHide=setTimeout(()=>{if(document.activeElement!==abBox)abRemove()},300)}});
+document.addEventListener('input',e=>{if(e.target===abBox)abSync()});
+/* Tapping the marks must not take focus from the box first. */
+['pointerdown','mousedown'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('[data-ab]'))e.preventDefault()},true));
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ab]');if(!b||!abBox)return;e.preventDefault();e.stopPropagation();const t=abBox;if(b.dataset.ab==='ok')abOk(t);else abCancel(t)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&abBox&&e.target===abBox){e.preventDefault();abOk(abBox)}});
+
 })();
 </script>
 
