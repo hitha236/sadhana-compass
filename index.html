@@ -1105,7 +1105,8 @@ const FALLBACK={
 /* ---------- state ---------- */
 let db=null,user=null,uid=null,assets=null,downloads=null,prevView='today';
 let ready=false,status='opening';
-let view=(()=>{const v=lsGet('view');return ['today','reflect','journey','settings'].includes(v)?v:'today'})();
+/* The app always opens on Meditate: the day begins with meditation. */
+let view='today';
 let viewDate=TODAY;
 const DEMO=false;
 /* STANDALONE: running on its own (installed web app), not inside Claude. Entries then live only on this device. */
@@ -2451,7 +2452,16 @@ function render(){
 }
 
 /* ---------- events ---------- */
-function setView(v){view=v;lsSet('view',v);render();window.scrollTo({top:0})}
+function setView(v){view=v;render();window.scrollTo({top:0})}
+/* Coming back to the app. A phone often resumes it without reloading, so:
+   a new day (after 3 am) reloads it, so TODAY is right; after 10 minutes away it returns to Meditate. */
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){hiddenAt=Date.now();return}
+  if(!hiddenAt)return;const away=Date.now()-hiddenAt;hiddenAt=0;
+  if(dkey(new Date(Date.now()-DAY_START*3600e3))!==TODAY){location.reload();return}
+  if(away>=10*60e3&&view!=='today'&&introStep<0&&!msOn()){viewDate=TODAY;loadView().then(()=>setView('today'))}
+});
 async function gotoDate(k){if(k>TODAY)return;viewDate=k;await loadView();render()}
 const focusSoon=sel=>setTimeout(()=>{const e=$(sel);if(e)e.focus()},0);
 
