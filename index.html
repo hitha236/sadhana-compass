@@ -2185,7 +2185,8 @@ function periodVal(pp,sel,q){
 }
 function pickGroups(){
   /* The two meditation views sit together at the top: regularity (the God contact line) and quality (the routine's ratings). */
-  const g=[['Meditation',[['q21','Meditation regularity'],['routine','Meditation quality']].concat(G.techniques.map((t,i)=>[String(i),techName(i)]))]];
+  /* One 'Meditation' option; its Days practised / Quality switch moves between regularity (q21) and routine quality. */
+  const g=[['Meditation',[['q21','Meditation']].concat(G.techniques.map((t,i)=>[String(i),techName(i)]))]];
   [['god','God contact'],['body','Health'],['mind','Nurturing the mind'],['world','World']].forEach(([k,n])=>{const l=ord(k).filter(i=>i!==21).map(i=>['q'+i,INTRO[i].s]);if(l.length)g.push([n,l])});
   return g;
 }
@@ -2228,8 +2229,8 @@ function weeksChartHTML(){
     :(wkScale==='months'?'Days practised in each month; a full bar is every day of that month. ':'Days out of 7. ')+(yn?'Dark gold: Yes. Light gold: Partly.':wkSel==='q21'?'Dark gold: twice. Light gold: once.':wkSel==='routine'?'Morning and evening each count as half a day, if you practised any part of your routine.':'Morning and evening each count as half a day.');
   let shHTML='';
   return `<section class="card wbw"><div class="sec-head"><h3>Week by week</h3></div>
-    <label class="showing"><select data-bind="wksel" aria-label="What the chart shows">${pickGroups().map(([g,list])=>`<optgroup label="${esc(g)}">${list.map(([v,l])=>`<option value="${v}"${wkSel===v?' selected':''}>${esc(l)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-    ${qs||wkSel==='routine'?'':`<div class="seg seg-sm" role="group" aria-label="Show"><button data-act="wkmode" data-v="days" aria-pressed="${!q}">Days practised</button><button data-act="wkmode" data-v="quality" aria-pressed="${q}">Quality</button></div>`}
+    <label class="showing"><select data-bind="wksel" aria-label="What the chart shows">${pickGroups().map(([g,list])=>`<optgroup label="${esc(g)}">${list.map(([v,l])=>`<option value="${v}"${(wkSel==='routine'?'q21':wkSel)===v?' selected':''}>${esc(l)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    ${wkSel==='q21'||wkSel==='routine'?`<div class="seg seg-sm" role="group" aria-label="Show"><button data-act="wksel" data-v="q21" aria-pressed="${wkSel==='q21'}">Regularity</button><button data-act="wksel" data-v="routine" aria-pressed="${wkSel==='routine'}">Quality</button></div>`:''}${qs||wkSel==='routine'?'':`<div class="seg seg-sm" role="group" aria-label="Show"><button data-act="wkmode" data-v="days" aria-pressed="${!q}">Regularity</button><button data-act="wkmode" data-v="quality" aria-pressed="${q}">Quality</button></div>`}
     <div class="wk-nav"><button class="icon sm" data-act="wkoff" data-v="1" aria-label="Earlier 12 ${unit}" ${canBack?'':'hidden'}>&lsaquo;</button><span class="mono mute">${vals.every(v=>v==null)?'':esc(range)}</span><button class="icon sm" data-act="wkoff" data-v="-1" aria-label="Later 12 ${unit}" ${canFwd?'':'hidden'}>&rsaquo;</button></div>
     ${vals.every(v=>v==null)?'<p class="empty-tag">Your weeks will appear here as you practise.</p>':''}<svg class="wk" viewBox="0 0 ${W0} ${H}" role="img" aria-label="${q?'Average quality':'Days practised'} for 12 ${unit}, ${esc(range)}">${bars}${q?[1,2,3,4,5].map(v=>{const y=(top+ch-v/5*ch).toFixed(1);return `<line class="wk-grid" x1="${left}" x2="${W0-8}" y1="${y}" y2="${y}"/><text class="wk-x" x="${left-6}" y="${(+y+3).toFixed(1)}" text-anchor="end">${v}</text>`}).join(''):''}</svg>
     <div class="wk-key wbw-key" aria-hidden="true"><span><i class="wc v3"></i>${q?'Morning':yn?'Yes':'Twice'}</span><span><i class="wc v2"></i>${q?'Evening':yn?'Partly':'Once'}</span></div>
@@ -2239,7 +2240,7 @@ function weeksChartHTML(){
       /* Lean help: only what the chart itself doesn't already show. */
       const rt=wkSel==='routine';
       const usual=q?`<b>Average week</b>: across your completed weeks.`:`<b>Average week</b>: across your completed weeks.`;
-      const bars=q?'Height is the average rating (1 to 5)'+(rt?' of all the techniques in your routine':'')+'. Tap a week to see its numbers; tap again for the average week.'+(rt?'</p><p>Within a session you practised, a skipped technique counts as 0.':'')+'</p><p class="rt-b">Quality looks only at the sessions you practised'+(rt?'':' '+esc(techName(+wkSel)))+'. Missed ones show in Days practised.'
+      const bars=q?'Height is the average rating (1 to 5)'+(rt?' of all the techniques in your routine':'')+'. Tap a week to see its numbers; tap again for the average week.'+(rt?'</p><p>Within a session you practised, a skipped technique counts as 0.':'')+'</p><p class="rt-b">Quality looks only at the sessions you practised'+(rt?'':' '+esc(techName(+wkSel)))+'. Missed ones show in Regularity.'
         :yn?'Dark gold is the days you answered Yes; light gold on top is the days you answered Partly. 3+2 means Yes on 3 days and Partly on 2.'
         :'Dark gold is the days you sat twice (morning and evening); light gold on top is the days you sat once. 3+2 means twice on 3 days and once on 2.'+(rt?'</p><p class="rt-b">Any part of your routine counts as a sitting.':'');
       const ampm='';
@@ -2248,20 +2249,6 @@ function weeksChartHTML(){
       /* Lesson history sits above the chart help: their own record first, the help last. */
       return `${avgH}${qs&&wkSel==='q2'?`<div class="ls-block">${lessonLine()}</div>`:''}<button class="link quiet rd-l" data-act="shelp" aria-expanded="${statHelp}">How to read this chart ${statHelp?'&#8963;':'&#8964;'}</button>`+((shHTML=statHelp?`<div class="hint stat-help"><p>${q?'Each pair is one week, Monday to Sunday: dark gold morning, light gold evening.':'Each bar is one week, Monday to Sunday.'}</p><p>${bars}</p>${ampm&&parts.length?`<p>${ampm}</p>`:''}</div>`:''),'')})()}
   ${shHTML}</section>`;
-}
-/* By technique: how often (days practised, counted from the first day anything was logged, up to 14) and how deep (average quality on the days practised). */
-function techStatsHTML(){
-  const f=firstLogged(),lo=addDays(TODAY,-13),from=f&&f>lo?f:lo;
-  let n=0;for(let k=from;k<=TODAY;k=addDays(k,1))n++;
-  const days=(i,s)=>{let c=0;for(let k=from;k<=TODAY;k=addDays(k,1)){const d=D[k];if(d&&d[s][i]>0)c++}return c};
-  const ord=G.techniques.map((t,i)=>i).sort((x,y)=>(G.routine.includes(y)?1:0)-(G.routine.includes(x)?1:0)||x-y);
-  return `<section class="card"><div class="sec-head"><h3>By technique</h3><span class="mono mute">Last ${n} day${n===1?'':'s'} &middot; Gold: morning &middot; Blue: evening</span></div>
-    <p class="hint" style="margin:0 0 4px">Days practised, and average quality on those days.</p>
-    ${ord.map(i=>{const a=avgFor(i,'am',14),p=avgFor(i,'pm',14),da=days(i,'am'),dp=days(i,'pm');
-      return `<div class="ts-row"><div class="ts-h"><b>${esc(techName(i))}</b>${G.routine.includes(i)?'':'<span class="mono mute">extra</span>'}</div>
-        <div class="ts-l"><span class="ts-k">Morning</span><span class="mono">${da} of ${n}</span><div class="bars"><i style="width:${a/5*100}%"></i></div><span class="mono">avg ${a?a.toFixed(1):'–'}</span></div>
-        <div class="ts-l"><span class="ts-k">Evening</span><span class="mono">${dp} of ${n}</span><div class="bars"><i class="pm" style="width:${p/5*100}%"></i></div><span class="mono">avg ${p?p.toFixed(1):'–'}</span></div></div>`}).join('')}
-  </section>`;
 }
 function summaryLine(){
   const f=firstLogged();if(!f)return 'Your journey begins with your first entry on Today.';
@@ -2606,7 +2593,7 @@ function act(a,ds){
     case 'smpstart':{PREVIEW=true;SAMPLE=true;for(const k in D)delete D[k];for(const k in W)delete W[k];
       G=normGoals({introDone:true,tipTap:true,tipPrac:true,legendDone:true,routineSet:true,sleepGoal:7,markTouched:true,lessons:[{at:addDays(TODAY,-61),n:53},{at:addDays(TODAY,-47),n:54},{at:addDays(TODAY,-33),n:55},{at:addDays(TODAY,-19),n:56},{at:addDays(TODAY,-5),n:57}],mark:{21:'must',0:'must',2:'must',1:'must',3:'imp',18:'imp',6:'imp'}});
       Object.assign(D,sampleJournal());D[TODAY]=newDay(TODAY);
-      showTap=false;digOpen=-1;chartOff=0;qPick=-1;learnArea='God contact';learnOpen=false;learnQ='';viewDate=TODAY;rmode='evening';introStep=-1;setStatus('local');/* Early in the week the sample's current week is nearly empty, so open on last full week. */{const wd=pdate(TODAY).getDay();if(wd===1||wd===2)chartOff=1}setView(ds.v==='journey'?'journey':'reflect');window.scrollTo({top:0});break}
+      showTap=false;digOpen=-1;chartOff=0;qPick=-1;learnArea='God contact';learnOpen=false;learnQ='';viewDate=TODAY;rmode='evening';introStep=-1;setStatus('local');/* Until Sunday the sample's current week is incomplete, so open on last week's full chart; › shows this week. */{const wd=pdate(TODAY).getDay();if(wd!==0)chartOff=1}setView(ds.v==='journey'?'journey':'reflect');window.scrollTo({top:0});break}
     case 'charopen':{charOpen[viewDate+':'+ds.i]=true;render();/* Focus inside the same tap, so the phone keyboard opens straight away. */const t=document.getElementById('rans-'+ds.i);if(t){t.focus({preventScroll:false})}break}
     case 'pvexit':location.reload();break;
     case 'instskip':installShow=false;if(installFrom!=='set'){G.installSeen=true;save('goals',G)}installFrom='';render();break;
