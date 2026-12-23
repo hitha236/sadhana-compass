@@ -181,9 +181,11 @@ details.carry .c-done{color:var(--gold-ink)}
 .med-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
 .med-line .q{margin:0}
 .mt-val{font-size:.92rem}
-.tabs.intro-on{z-index:60;pointer-events:none}
-.tabs.intro-on .tab{opacity:.35}
-.tabs.intro-on .tab.intro-hl{opacity:1;background:var(--surface);color:var(--ink);border-radius:10px 10px 0 0;box-shadow:0 0 0 2px var(--gold)}
+.tabs.intro-on{z-index:60;pointer-events:none;background:transparent;border-bottom-color:transparent}
+.tabs.intro-on .tab{opacity:.5;color:#fff;border-bottom-color:transparent}
+/* Welcome cards: the current tab turns the card's gold and joins it, so the card grows out of its tab. */
+.tabs.intro-on .tab.intro-hl{opacity:1;background:color-mix(in srgb,var(--gold) 22%,var(--surface));color:var(--ink);border-radius:14px 14px 0 0;border-bottom-color:transparent}
+.intro-bg.intro-bub .intro.q-bubble::before{display:none}
 .intro-bg{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--ink) 45%,transparent);display:grid;place-items:center;padding:16px}
 .intro{background:var(--surface);color:var(--ink);border-radius:18px;max-width:380px;width:100%;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .intro h2{margin:4px 0 10px;font:400 1.35rem var(--font-display)}
@@ -233,6 +235,10 @@ details.carry .c-done{color:var(--gold-ink)}
 .set-about{margin:28px 8px 8px;text-align:center;color:var(--ink-2);font-size:.86rem;line-height:1.55}
 .ms-card .ms-none{margin:4px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));color:var(--ink-2);font-size:.92rem;line-height:1.5}
 .q-bubble .mk-key.mk-key-fold{margin:10px 0 4px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.bk-h{display:block;margin:10px 0 4px}
+.bk-steps{margin:0;padding-left:20px}
+.bk-steps li{margin:0 0 6px}
+.inst-again{margin:14px 0 0;font-size:.86rem;color:var(--ink-2)}
 .rate-top{margin:0 0 14px}
 .mn-foot .btn{white-space:nowrap;flex:none}
 .intro-gap{height:18px}
@@ -2047,14 +2053,16 @@ function exportCardHTML(){
   </section>
   <section class="card set-card" id="exportset">
     ${setHead('jr','Your journal',G.lastBackup?'Last backup: '+esc(dLong(G.lastBackup)):'No backup yet')}${setBody('jr')}
+    <div class="lbl" style="margin-top:10px">Where my entries are kept ${hq('st')}</div>
+    ${ht('st',db&&uid?'Your entries are stored privately in your account. Only you can read them.':'Your entries are stored only on this device. No one else can see them.','margin:8px 0 6px')}
     <div class="lbl" style="margin-top:10px">Download ${hq('j')}</div>
-    ${ht('j','Download your reflections to read and keep. The journal opens in any browser and can be printed or saved as a PDF.','margin:8px 0 6px')}
+    ${ht('j','<b>For you to read.</b> Your reflections as a page you can open in any browser, print, or save as a PDF.','margin:8px 0 6px')}
     <div class="lbl" style="margin-top:0">Period</div>
     <div class="chips">${[['all','All'],['year','This year'],['30','Last 30 days']].map(([v,l])=>`<button type="button" class="chip" data-act="exprange" data-v="${v}" aria-pressed="${expRange===v}">${l}</button>`).join('')}</div>
     <label class="chk"><input type="checkbox" data-bind="explog" ${expLog?'checked':''}> Include my daily practice (meditation and chart answers)</label>
     <div class="row-actions"><button class="btn" data-act="export" data-k="journal">Download journal</button><span class="mono mute">${n} entr${n===1?'y':'ies'}</span></div>
     <div class="backup-row"><div class="lbl" style="margin:0">Backup ${hq('bk')}</div>
-    ${ht('bk',(STANDALONE?'Your entries are kept only on this phone. ':'')+'A backup is a complete copy of everything: every entry plus your settings. Keep it somewhere safe, like Google Drive or your email. To move your journal to another phone, or into the installed app, open Sadhana Compass there and choose Restore.','margin:4px 0 6px')}
+    ${ht('bk','<b>For the app, not for reading.</b> A backup holds everything (every entry and your settings) in a form only Sadhana Compass can open.<span class="bk-h">To move your journal to a new phone, or from the browser to the home-screen app:</span><ol class="bk-steps"><li>Here, tap <b>Save a backup</b>. Keep the file where you can reach it from the other place, like Google Drive, Files or your email.</li><li>Open Sadhana Compass there and go to <b>Settings &rarr; Your journal</b>.</li><li>Tap <b>Restore from a backup</b> and choose the saved file.</li></ol>','margin:4px 0 6px')}
     <p class="hint" style="margin:4px 0 8px">${G.lastBackup?'Last backup: '+esc(dLong(G.lastBackup)):'No backup saved yet.'}</p>
     <div class="row-actions"><button class="btn" data-act="export" data-k="backup">Save a backup</button><label class="link restore-l">Restore from a backup<input type="file" accept=".json,application/json" data-act="restorefile" hidden></label></div>
     ${restorePending?`<div class="restore-ok"><p>Backup from <b>${esc(dLong((restorePending.exported||'').slice(0,10)||TODAY))}</b> with <b>${restorePending.days.length}</b> day${restorePending.days.length===1?'':'s'}. Restoring adds these to this ${STANDALONE?'phone':'journal'}; days in both will use the backup&rsquo;s version.</p><div class="row-actions"><button class="btn sm" data-act="restorego">Restore</button><button class="link quiet" data-act="restorecancel">Cancel</button></div></div>`:''}
@@ -2369,13 +2377,13 @@ function installHTML(){
   const set=installFrom==='set';
   const body=IS_IOS?`<ol class="inst-steps">${IN_APP?'<li>Open this link in <b>Safari</b> or <b>Chrome</b>.</li>':''}<li>Tap the <b>Share</b> button ${SHARE_IC} ${IOS_CHROME?'in the address bar':'at the bottom of the screen'}.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>If you see <b>Open as Web App</b>, leave it on.</li><li>Tap <b>Add</b>, then open the app from your home screen.</li></ol>${set?`<p class="inst-warn"><b>Your entries stay here in the browser.</b> To bring them along, first save a backup in Settings &rarr; Your journal, then restore it in the home-screen app.</p>`:`<p class="inst-warn">Do this before you begin: entries written here in ${IOS_CHROME?'Chrome':'Safari'} won&rsquo;t move to the home-screen app.</p>`}`
     :`${IN_APP?'<p class="inst-app">Open this link in <b>Chrome</b>.</p>':''}${bipEvt?'<button class="btn inst-go" data-act="instgo">Install app</button>':''}<p class="inst-alt">${bipEvt?'If no box appears, tap':'Tap'} <b>&#8942;</b> in Chrome, then <b>Install app</b> or <b>Add to Home screen</b>.</p>`;
-  return `<div class="intro-bg"><div class="intro inst" role="dialog" aria-modal="true" aria-labelledby="inst-t"><h2 id="inst-t">Add it to your home screen</h2><p>It opens like an app: full screen, one tap away.</p>${body}<div class="intro-a inst-a">${set?'<span></span><button class="btn ghost" data-act="instskip">Close</button>':'<button class="link quiet" data-act="instskip">Continue in the browser</button><span></span>'}</div></div></div>`;
+  return `<div class="intro-bg"><div class="intro inst" role="dialog" aria-modal="true" aria-labelledby="inst-t"><h2 id="inst-t">Add it to your home screen</h2><p>It opens like an app: full screen, one tap away.</p>${body}${set?'':'<p class="inst-again">To see this again: <b>Settings &#9881;</b> &rarr; <b>Add to home screen</b>.</p>'}<div class="intro-a inst-a">${set?'<span></span><button class="btn ghost" data-act="instskip">Close</button>':'<button class="link quiet" data-act="instskip">Continue in the browser</button><span></span>'}</div></div></div>`;
 }
 function introHTML(){
   if(installShow)return installHTML();
   if(introStep<0)return '';const [t,b]=INTRO_CARDS[introStep];
   return `<div class="intro-bg${introStep>0?' intro-bub':''}"><div class="intro${introStep>0?' q-bubble':''}" role="dialog" aria-modal="true" aria-labelledby="intro-t">
-    ${introStep?`<p class="mono mute intro-n">${introStep} OF ${INTRO_CARDS.length-1}</p>`:''}<h2 id="intro-t">${t}</h2><p>${b}</p>
+    ${introStep?`<h2 id="intro-t" class="sr">${t}</h2>`:`<h2 id="intro-t">${t}</h2>`}<p>${b}</p>
     ${introStep?`<div class="intro-dots" aria-hidden="true">${INTRO_CARDS.slice(1).map((x,i)=>`<span class="${i+1===introStep?'on':''}"></span>`).join('')}</div>`:'<div class="intro-gap"></div>'}
     <div class="intro-a">${introStep?'<button class="link" data-act="introback">Back</button>':'<button class="link quiet" data-act="introskip">Skip</button>'}<button class="btn" data-act="intronext">${introStep===INTRO_CARDS.length-1?'Begin':'Next'}</button></div>
   </div></div>`;
@@ -2426,8 +2434,6 @@ function settingsHTML(){
   </div></section>
 
   ${exportCardHTML()}
-  <p class="hint" style="margin:4px 2px 0">${hq('st')} Where my entries are kept</p>
-    ${ht('st',db&&uid?'Your entries are stored privately in your account. Only you can read them.':'Your entries are stored in this browser only.','margin:0')}
   <p class="set-about">Made with love by a fellow devotee.<br>Not an official YSS/SRF app.</p>
 `;
 }
@@ -2454,7 +2460,7 @@ function render(){
   qBubble();
   document.querySelectorAll('.wk-chips').forEach(c=>{const sel=c.querySelector('[aria-pressed="true"]');if(sel)c.scrollLeft=Math.max(0,sel.offsetLeft-c.offsetLeft-40)});
   if(keep){const n=document.querySelector(keep);if(n){n.focus({preventScroll:true});if(sel&&n.setSelectionRange){try{n.setSelectionRange(sel[0],sel[1])}catch(e){}}}}
-  {let h=document.getElementById('intro-mount');if(!h){h=document.createElement('div');h.id='intro-mount';document.body.appendChild(h)}h.innerHTML=introHTML();if(introStep>0){/* The card speaks from its tab: sit just under the tabs, arrow at the tab's centre. */const bg=h.querySelector('.intro-bg'),c=h.querySelector('.intro'),tb=document.querySelector('.tabs'),hl=document.querySelector('.tab.intro-hl');if(bg&&c&&tb&&hl){const tr=tb.getBoundingClientRect();bg.style.setProperty('--ibt',Math.round(tr.bottom+14)+'px');const cr=c.getBoundingClientRect(),r=hl.getBoundingClientRect();c.style.setProperty('--qx',Math.max(24,Math.min(cr.width-24,r.left+r.width/2-cr.left))+'px')}}if(introStep>=0){const b=h.querySelector('.btn');if(b&&!h.contains(document.activeElement))b.focus()}}
+  {let h=document.getElementById('intro-mount');if(!h){h=document.createElement('div');h.id='intro-mount';document.body.appendChild(h)}h.innerHTML=introHTML();if(introStep>0){/* The card speaks from its tab: sit just under the tabs, arrow at the tab's centre. */const bg=h.querySelector('.intro-bg'),c=h.querySelector('.intro'),tb=document.querySelector('.tabs'),hl=document.querySelector('.tab.intro-hl');if(bg&&c&&tb&&hl){const tr=tb.getBoundingClientRect();bg.style.setProperty('--ibt',Math.floor(hl.getBoundingClientRect().bottom)+'px');const cr=c.getBoundingClientRect(),r=hl.getBoundingClientRect();c.style.setProperty('--qx',Math.max(24,Math.min(cr.width-24,r.left+r.width/2-cr.left))+'px');/* A tab at the edge meets the card with a square corner, so the join looks whole. */c.style.borderTopLeftRadius=Math.abs(r.left-cr.left)<3?'0':'';c.style.borderTopRightRadius=Math.abs(r.right-cr.right)<3?'0':''}}if(introStep>=0){const b=h.querySelector('.btn');if(b&&!h.contains(document.activeElement))b.focus()}}
 }
 
 /* ---------- events ---------- */
