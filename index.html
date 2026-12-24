@@ -301,6 +301,7 @@ details.carry[open] .wk-chev{transform:rotate(90deg)}
 .q-tip{margin:-2px 0 6px;font-size:.8rem}
 .thought{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;margin:-2px 0 8px;font:italic 400 .86rem/1.4 var(--font-body);color:var(--ink-2);overflow-wrap:anywhere}
 .thought.open{display:block;-webkit-line-clamp:unset}
+.thought .th-step{font-style:normal}
 .thought .mono{font-style:normal;font-size:.6rem;letter-spacing:.06em;color:var(--gold-ink);margin-right:4px}
 .pre-tip{color:var(--gold-ink)}
 textarea[data-bind=rans][placeholder*="\a"],textarea[data-bind=rans]{min-height:3.8rem}
@@ -787,7 +788,7 @@ body.noscroll{overflow:hidden}
 .mkb{font:500 .78rem var(--font-body);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
 .mkb.must[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 18%,var(--surface));border-color:var(--gold);color:var(--gold-ink)}
 .mkb.imp[aria-pressed="true"]{background:color-mix(in srgb,var(--primary) 14%,var(--surface));border-color:var(--primary);color:var(--primary)}
-.un-msg{margin:10px 0 4px;font-size:.85rem;line-height:1.5!important;color:var(--ink-2)}
+.un-msg{margin:4px 0 10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 18%,var(--surface));font-size:.88rem;line-height:1.5!important;color:var(--ink)}
 .un-msg .link{font-size:inherit;margin-left:4px}
 .mk-msg{flex-basis:100%;margin:2px 0 0;font-size:.8rem;color:var(--ink-2)}
 .mk-msg p{margin:0}
@@ -929,7 +930,11 @@ html:has(.ms-on){overflow:hidden}
 .ms-pts li{position:relative;margin:0 0 6px;font-size:.86rem;line-height:1.45;color:var(--ink-2)}
 .ms-pts li::before{content:'';position:absolute;left:-14px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--line)}
 .ms-pts b{color:var(--ink)}
-.ms-card h3.ms-h{display:flex;align-items:center;gap:10px;max-width:none}
+.ms-card h3.ms-ht{display:block;line-height:1.15}
+.ms-ht small{display:block;margin-top:3px;font:500 .92rem var(--font-body)}
+.ms-ht small.must{color:var(--gold-ink)}
+.ms-ht small.imp{color:var(--primary)}
+.ms-h{display:flex;align-items:center;gap:10px;max-width:none}
 .ms-card .ms-ic.imp{font-size:1.05rem}
 .ms-card .ms-sub{margin:-2px 0 0 46px;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
 .ms-why{font-weight:600;color:var(--ink)}
@@ -1236,7 +1241,7 @@ function msHTML(){
   const wrap=h=>`<div class="ms-bg" role="dialog" aria-modal="true" aria-label="Set up your marks"><section class="card ms-card${msStep<0?' ms-intro':''}">${h}</section></div>`;
   if(msStep<0)return wrap(`<h3>Your evening chart</h3>
     <p>The questions here come from the introspection chart in Lesson 69, <i>The Art of Introspection</i>.</p>
-    <p>The app shapes the chart around <b><i>your</i> journey, with two simple marks</b>. Set them up now, or explore first.</p>
+    <p>The app shapes the chart around <b><i>your</i> journey, with two simple marks</b>.</p>
     <div class="ms-act ms-act2"><button class="link quiet" data-act="mslater">Later</button><button class="btn" data-act="msbegin">Set up</button></div>`);
   const imp=msStep>=2,god=msStep%2===0;
   /* ↑ is chosen from the ★s: in the ↑ steps only ★ practices are shown; an ↑ stays a non-negotiable. */
@@ -1252,7 +1257,7 @@ function msHTML(){
     :god?'Choose from your non-negotiables the <b>one</b> you want to focus on most.':'Choose from your non-negotiables the <b>one</b> you want to focus on most.';
   const n=msStep+1;
   return wrap(`<div class="ms-prog" aria-label="Step ${n} of 4"><span class="mono">${n} OF 4</span><div class="ms-bar"><i style="width:${n*25}%"></i></div></div>
-    <h3 class="ms-h"><span class="ms-ic ${imp?'imp':'must'}" aria-hidden="true">${imp?'&#8593;':'&#9733;'}</span>${imp?'Improve in '+area:'Non-negotiables in '+area}</h3>
+    <h3 class="ms-h"><span class="ms-ic ${imp?'imp':'must'}" aria-hidden="true">${imp?'&#8593;':'&#9733;'}</span><span class="ms-ht">${imp?'Improve':'Non-negotiables'}<small class="${imp?'imp':'must'}">in ${area}</small></span></h3>
     <p class="ms-lead2">${none?'':lead}</p>
     ${none?`<p class="ms-none">You haven&rsquo;t chosen a non-negotiable in ${area} yet. Go back to choose one, or tap ${n===4?'Done':'Next'} to skip.</p>`:chips}
     ${n===1||n===3?'<p class="ms-note">You can change these any time.</p>':''}
@@ -1476,7 +1481,7 @@ let routineNoteShown=0,legendShown=0;
 const RLAB=['','mind elsewhere','struggled','steady','deep','absorbed'];
 /* The rating key as a short list, each number in a circle like the rating buttons. */
 /* One rating card for both moments: first-time (Got it) and from the ? (Close). */
-const rateCard=(first,top)=>`<div class="rnote lnote first-tip${top?' rate-top':' q-bubble'}" role="note"><p><b>How to rate each technique</b></p>${scaleList()}<ul class="ms-pts ms-pts2 mn-pts"><li>Tap again to clear.</li><li>Didn&rsquo;t practise it? Leave it blank. It counts as 0 in your average.</li></ul><div class="mn-foot">${first?`<span>To see this again, tap the <b>?</b>${top?' beside either meditation':''}</span>`+'<button class="btn sm" data-act="legenddone">Got it</button>':'<span></span><button class="btn sm" data-act="legend">Close</button>'}</div></div>`;
+const rateCard=(first,top)=>`<div class="rnote lnote first-tip${top?' rate-top':' q-bubble'}" role="note"><p><b>How to rate each technique</b></p>${scaleList()}<ul class="ms-pts ms-pts2 mn-pts"><li>Tap again to clear.</li><li>Didn&rsquo;t practise it? Leave it blank. It lowers that sitting&rsquo;s average.</li></ul><div class="mn-foot">${first?`<span>To see this again, tap the <b>?</b>${top?' next to a meditation':''}</span>`+'<button class="btn sm" data-act="legenddone">Got it</button>':'<span></span><button class="btn sm" data-act="legend">Close</button>'}</div></div>`;
 const scaleList=()=>`<ul class="rscale">${[1,2,3,4,5].map(v=>`<li><span class="rs-n">${v}</span>${RLAB[v]}</li>`).join('')}</ul>`;
 /* First-time users see the rating scale until they have rated meditation on 3 days, or tap Got it. */
 function needLegend(){if(G.legendDone)return false;let n=0;for(const k in D){if(dayLogged(D[k]))n++;if(n>=3)return false}return true}
@@ -1620,7 +1625,7 @@ function sleepHTML(){const d=D[viewDate];if(!d)return '';const q=d.sleepQ,m=mark
 function iptCore(i){
   const d=D[viewDate],p=INTRO[i];
   if(i===2)return iptBase(i)+`<label class="lesson" for="lesson-in">Lesson I'm on <input id="lesson-in" type="number" min="1" max="999" inputmode="numeric" data-bind="lesson" value="${esc(curLesson())}" placeholder="–"></label>`;
-  if(INTRO[i].s==='One thought applied'){const t=todaysThought(d);if(t)return iptBase(i)+`<button type="button" class="thought${thoughtOpen?' open':''}" data-act="thought" aria-expanded="${thoughtOpen}" aria-label="Today\u2019s thought: ${esc(t)}">\u201c${esc(t)}\u201d</button>`}
+  /* Matched by the line's number, so renaming its label can't break it. */if(INTRO[i].n===5){const t=todaysThought(d),st=((d&&d.morning&&d.morning.tstep)||'').trim();if(t)return iptBase(i)+`<button type="button" class="thought${thoughtOpen?' open':''}" data-act="thought" aria-expanded="${thoughtOpen}" aria-label="Today\u2019s thought: ${esc(t)}${st?'. Step: '+esc(st):''}">\u201c${esc(t)}\u201d${st?`<span class="th-step"> &middot; ${esc(st)}</span>`:''}</button>`}
   return iptBase(i);
 }
 function iptBase(i){
@@ -1647,7 +1652,7 @@ let restHintShown=0;
 const restHint=()=>!G.markNote&&!G.markSetup&&!G.tipMark&&tipMarkAt==null&&!restHintShown++?'<p class="rest-hint">Tap a line&rsquo;s name to mark it &#9733; or &#8593;.</p>':'';
 function moreBtn(k,rest,d,mk){const a=rest.filter(i=>markAns(d,i)>0).length,o=!!moreQ[k],n=rest.length;
   return `<button class="more-q" data-act="moreq" data-k="${k}" aria-expanded="${o}"><span>${o?'Fold the rest of the chart':`Continue the chart (${n})`}${!o&&a?` &middot; ${a} answered`:''}</span><span class="mq-c" aria-hidden="true">${o?'&#8963;':'&#8964;'}</span></button>`}
-function foldHTML(idx,d){const mk=byMark(idx),rest=idx.filter(i=>!markOf(i));if(!mk.length)return idx.map(iptHTML).join('');return mk.map(iptHTML).join('')+gradGoneMsg('god')+(rest.length?moreBtn('god',rest,d,mk)+(moreQ.god?restHint()+rest.map(iptHTML).join(''):''):'')}
+function foldHTML(idx,d){const mk=byMark(idx),rest=idx.filter(i=>!markOf(i));if(!mk.length)return unMsgHTML('god')+idx.map(iptHTML).join('');return unMsgHTML('god')+mk.map(iptHTML).join('')+gradGoneMsg('god')+(rest.length?moreBtn('god',rest,d,mk)+(moreQ.god?restHint()+rest.map(iptHTML).join(''):''):'')}
 /* One gold invitation once every marked line in both parts is answered. */
 function prioInvite(d){
   const dl=['body','mind','world'].reduce((a,g)=>a.concat(g==='body'?['sleep']:[],ord(g)),[]),gl=ord('god');
@@ -1660,7 +1665,7 @@ function d2Marked(d){
   const groups=['body','mind','world'],lines=g=>(g==='body'?['sleep']:[]).concat(ord(g));
   const mk=byMark(groups.reduce((a,g)=>a.concat(lines(g)),[])),rest=groups.reduce((a,g)=>a.concat(lines(g).filter(i=>!markOf(i))),[]);
   const card=(g,L)=>L.length?`<section class="card chart" aria-label="${esc(PILLARS.find(x=>x.k===g).n)}">${L.map(lineHTML).join('')}</section>`:'';
-  return `<section class="card chart" aria-label="Highlighted practices">${mk.map(lineHTML).join('')}${gradGoneMsg('duty')}</section>`+(rest.length?moreBtn('d2',rest,d,mk)+(moreQ.d2?restHint()+groups.map(g=>card(g,lines(g).filter(i=>!markOf(i)))).join(''):''):'');
+  return `<section class="card chart" aria-label="Highlighted practices">${unMsgHTML('duty')}${mk.map(lineHTML).join('')}${gradGoneMsg('duty')}</section>`+(rest.length?moreBtn('d2',rest,d,mk)+(moreQ.d2?restHint()+groups.map(g=>card(g,lines(g).filter(i=>!markOf(i)))).join(''):''):'');
 }
 /* An Improve line answered Yes (or deep sleep) on 6 of the last 7 days is offered a move to Non-negotiable. "Keep improving" hides the offer for a week. */
 function steadyImp(){const sn=G.gradSnooze||{};return impList().filter(k=>!(sn[k]&&sn[k]>TODAY)).map(k=>{let y=0;for(let i=0;i<28;i++)if(markAns(D[addDays(TODAY,-i)],k)===3)y++;return{k,y}}).filter(x=>x.y>=24)}
@@ -1673,7 +1678,7 @@ let gradMsgK=null;
 const eveToday=()=>view==='reflect'&&rmode==='evening'&&viewDate===TODAY;
 function gradAt(i){if(!eveToday())return '';const x=steadyImp().find(o=>String(o.k)===String(i));return (x?gradCard(x.k,x.y):'')+(String(gradMsgK)===String(i)&&markOf(i)?gradMsgHTML():'')}
 /* After "Choose something else" the line folds away, so its reply shows where the marked lines end. */
-const gradGoneMsg=c=>(eveToday()&&gradMsg&&gradMsgK!=null&&!markOf(gradMsgK)&&cardOf(gradMsgK)===c?gradMsgHTML():'')+unMsgHTML(c);
+const gradGoneMsg=c=>(eveToday()&&gradMsg&&gradMsgK!=null&&!markOf(gradMsgK)&&cardOf(gradMsgK)===c?gradMsgHTML():'')
 /* Removing ★ from an ↑ line removes both; say so where the marked lines end, with Undo. */
 const unMsgHTML=c=>unMsg&&cardOf(unMsg.i)===c&&!markOf(unMsg.i)?`<p class="hint un-msg" role="status">&#9733; and &#8593; removed from ${esc(markName(unMsg.i))}. An Improve needs to be a non-negotiable. <button type="button" class="link" data-act="unundo">Undo</button></p>`:'';
 /* Journey: how often the non-negotiables were all kept this week, and each highlighted line day by day. */
@@ -2488,7 +2493,7 @@ function act(a,ds){
     case 'gradfree':{const k=ds.i==='sleep'?'sleep':+ds.i;G.mark=G.mark||{};G.markTouched=true;delete G.mark[k];gradMsgK=k;gradMsg=esc(markName(k))+' is unmarked. Tap a line to choose a new focus.';save('goals',G);render();clearTimeout(gradT);gradT=setTimeout(()=>{gradMsg='';render()},7000);break}
     case 'mark':{const i=ds.i==='sleep'?'sleep':+ds.i,v=ds.v,cur=markOf(i);G.mark=G.mark||{};G.markTouched=true;
       /* ↑ sits on top of ★: removing ↑ keeps ★; removing ★ removes both. */
-      if(v==='must'&&cur){delete G.mark[i];if(cur==='imp'){unMsg={i};clearTimeout(unT);unT=setTimeout(()=>{unMsg=null;render()},6000)}}
+      if(v==='must'&&cur){delete G.mark[i];if(cur==='imp'){unMsg={i};clearTimeout(unT);unT=setTimeout(()=>{unMsg=null;render()},12000)}}
       else if(v==='imp'&&cur==='imp')G.mark[i]='must';
       else if(v==='imp'&&impIn(cardOf(i)).length>=IMP_CAP[cardOf(i)]){markMsg=i;swapMsg=null;render();clearTimeout(markMsgT);markMsgT=setTimeout(()=>{markMsg=-1;render()},15000);break}
       else G.mark[i]=v;
