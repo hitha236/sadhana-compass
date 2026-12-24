@@ -224,13 +224,13 @@ details.carry .c-done{color:var(--gold-ink)}
 .ms-bar i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .3s}
 .ms-card .ms-lead2{padding-bottom:12px;border-bottom:1px solid var(--line);margin:0 0 12px;color:var(--ink-2);font-size:.95rem;line-height:1.5}
 .ms-card .ms-lead2 b{color:var(--ink)}
-.ms-card .ms-note{margin:14px 0 0;color:var(--ink-2);font-size:.88rem}
+.ms-card .ms-note{margin:14px 0 0;color:color-mix(in srgb,var(--ink-2) 88%,var(--surface));font-size:.8rem}
 .ms-act.ms-act2{justify-content:space-between;margin-top:18px}
 .ms-later{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 16%,var(--surface))}
 .ms-later p{margin:0;font-size:.95rem;font-style:normal;font-family:var(--font-body,inherit)}
 .ms-later span{color:var(--ink-2);font-size:.88rem}
 .ch-help .ms-guide{display:block;margin:10px 0 2px;font-weight:600}
-.q-bubble .mk-key.mk-key-top{margin:8px 0 6px;padding:0 0 12px;border-top:0;border-bottom:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+.q-bubble .mk-key.mk-key-top{margin:8px 0 0;padding:0;border-top:0;border-bottom:0}
 .q-bubble .mn-pts.mn-after{margin-top:12px}
 .set-about{margin:28px 8px 8px;text-align:center;color:var(--ink-2);font-size:.86rem;line-height:1.55}
 .ms-card .ms-none{margin:4px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));color:var(--ink-2);font-size:.92rem;line-height:1.5}
@@ -582,6 +582,9 @@ textarea.grow{min-height:2.7rem;resize:none;overflow:hidden;line-height:1.5}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 .84rem var(--font-body);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.chip[data-act="exprange"][aria-pressed="true"]{background:color-mix(in srgb,var(--primary) 14%,var(--surface));border-color:var(--primary);color:var(--primary);font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[data-act="exprange"][aria-pressed="true"]{background:color-mix(in srgb,var(--primary) 30%,var(--surface))}}
+:root[data-theme="dark"] .chip[data-act="exprange"][aria-pressed="true"]{background:color-mix(in srgb,var(--primary) 30%,var(--surface))}
 .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .cand .pill{display:inline-block;margin-top:4px}
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -784,6 +787,8 @@ body.noscroll{overflow:hidden}
 .mkb{font:500 .78rem var(--font-body);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
 .mkb.must[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 18%,var(--surface));border-color:var(--gold);color:var(--gold-ink)}
 .mkb.imp[aria-pressed="true"]{background:color-mix(in srgb,var(--primary) 14%,var(--surface));border-color:var(--primary);color:var(--primary)}
+.un-msg{margin:10px 0 4px;font-size:.85rem;line-height:1.5!important;color:var(--ink-2)}
+.un-msg .link{font-size:inherit;margin-left:4px}
 .mk-msg{flex-basis:100%;margin:2px 0 0;font-size:.8rem;color:var(--ink-2)}
 .mk-msg p{margin:0}
 .mk-msg.mk-ok{color:var(--gold-ink)}
@@ -867,16 +872,6 @@ html:has(.ms-on){overflow:hidden}
 .jn-new h3{margin:0 0 6px;font:400 1.3rem var(--font-display)}
 .jn-new p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.5}
 .jn-act{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:14px}
-.why-ask{background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
-.why-ask h3{margin:0 0 6px;font:400 1.3rem var(--font-display)}
-.why-ask p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.5}
-.why-ask textarea{margin-top:8px}
-.why-splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;background:var(--bg);opacity:0;transition:opacity .45s ease}
-.why-splash.on{opacity:1}
-.ws-in{max-width:24rem;text-align:center}
-.ws-in .brand-mark{width:44px;height:44px;margin:0 auto 18px;display:block}
-.ws-l{margin:0 0 10px;font:600 .7rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
-.ws-t{margin:0;font:400 1.45rem/1.45 var(--font-display);color:var(--ink)}
 .q-bubble .mn-pts{margin:8px 0 4px}
 /* Key: each symbol in its circle with its meaning beside it, then the how-to points below a thin line. */
 .sc-head .qhelp{margin-left:8px;margin-right:auto}
@@ -891,8 +886,6 @@ html:has(.ms-on){overflow:hidden}
 .rscale li{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:.92rem}
 .rs-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);font:600 .8rem var(--font-body);color:var(--ink)}
 .rnote .rn-act{display:flex;align-items:center;gap:16px;margin-top:10px}
-.ws-by{margin:14px 0 0;font:600 .7rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
-.ws-tap{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));margin:0;font-size:.8rem;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){.why-splash{transition:none}}
 .why-line{margin:4px 4px 16px;padding:2px 0 2px 14px;border-left:2px solid var(--gold)}
 .why-l{display:block;font:600 .66rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
@@ -948,7 +941,9 @@ html:has(.ms-on){overflow:hidden}
 .ms-cap{font-weight:400;color:var(--ink-2);text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:.8rem}
 .ms-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ms-chips .ms-chip{text-align:center}
-.ms-sh{margin:12px 0 6px;font-size:.82rem;color:var(--ink-2)}
+.ms-sh{margin:22px 0 6px;font-size:.82rem;color:var(--ink-2)}
+.ms-card .ms-sh{margin-top:22px!important}
+.ms-card .ms-sh:first-child,.ms-card .ms-lead2+.ms-sh{margin-top:12px!important}
 .ms-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .88rem var(--font-body);cursor:pointer}
 /* Chosen chips are light, like the marks in the chart, so they don't compete with Next. */
 .ms-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--primary) 14%,var(--surface));border-color:var(--primary);color:var(--primary);font-weight:600}
@@ -1206,13 +1201,13 @@ const focusLine=f=>f.line||'Think of '+f.n+'.';
 const hhmm=v=>/^\d{2}:\d{2}$/.test(v||'')?v:'';
 function normBell(b){b=b||{};const ev=[0,30,45,60,90,120].includes(+b.every)?+b.every:0;
   return{am:hhmm(b.am),pm:hhmm(b.pm),every:ev,from:hhmm(b.from)||'07:00',to:hhmm(b.to)||'21:00',dur:Math.min(10,Math.max(1,Math.round(+b.dur)||3)),focus:FOCI.some(f=>f.k===b.focus)?b.focus:'altar'}}
-/* Highlighted chart lines, by INTRO index: 'must' (non-negotiable, done no matter what) or 'imp' (working to improve: at most 1 in God contact and 2 in body, mind and world).
+/* Highlighted chart lines, by INTRO index: 'must' (non-negotiable, done no matter what) or 'imp' (working to improve: one in God contact and one in body, mind and world).
    Until someone chooses, remembering God, study and exercise start as non-negotiable. */
-const IMP_CAP={god:1,duty:2},IMP_MAX=3,MARK_DEFAULT={};
+const IMP_CAP={god:1,duty:1},IMP_MAX=2,MARK_DEFAULT={};
 /* Improve limits follow the two evening cards: God contact, and body, mind and world (sleep included). */
 const cardOf=k=>k==='sleep'||k===undefined||!INTRO[+k]||INTRO[+k].p!=='god'?'duty':'god';
 function normMark(m){if(!m||typeof m!=='object')return Object.assign({},MARK_DEFAULT);const o={},n={god:0,duty:0};
-  Object.keys(m).forEach(k=>{const v=m[k];if(k!=='sleep'&&!INTRO[+k])return;const c=cardOf(k);if(v==='must')o[k]='must';else if(v==='imp'&&n[c]<IMP_CAP[c]){o[k]='imp';n[c]++}});return o}
+  Object.keys(m).forEach(k=>{const v=m[k];if(k!=='sleep'&&!INTRO[+k])return;const c=cardOf(k);if(v==='must')o[k]='must';else if(v==='imp'){if(n[c]<IMP_CAP[c]){o[k]='imp';n[c]++}else o[k]='must'}});return o}
 /* 'sleep' is markable too, though it is not a chart line. */
 const markName=k=>k==='sleep'?'Sleep':INTRO[k].s;
 /* Listed in the order the lines appear in the evening. */
@@ -1221,14 +1216,14 @@ const markOf=i=>(G&&G.mark&&G.mark[i])||'';
 const impList=()=>markKeys('imp');
 const impIn=c=>impList().filter(k=>cardOf(k)===c);
 const mustList=()=>markKeys('must');
-let markMsg=-1,markMsgT=null,swapMsg=null,swapT=null;
+let markMsg=-1,markMsgT=null,swapMsg=null,swapT=null,unMsg=null,unT=null;
 const mkIcon=i=>{const m=markOf(i);return m==='must'?'<span class="mk must" aria-hidden="true">&#9733;</span>':m==='imp'?'<span class="mk imp" aria-hidden="true">&#8593;</span>':''};
 const mkSr=i=>{const m=markOf(i);return m==='must'?' (non-negotiable)':m==='imp'?' (working to improve)':''};
 let tipMarkAt=null,keyOpen=false,tapAuto=false;/* tapAuto: the marks card opened by itself after a first hand-made mark */
 /* The marks card: the same three points everywhere, with the meaning of the symbols one tap away. */
-const MK_KEY=`<div class="mk-key mk-key-top"><p><span class="ms-ic must" aria-hidden="true">&#9733;</span><span><b>Non-negotiable</b><br>The few practices that matter most to you right now, whether they&rsquo;re already steady or still growing.</span></p><p><span class="ms-ic imp" aria-hidden="true">&#8593;</span><span><b>Improve</b><br>The non-negotiables you want to focus on most. One in God contact, up to two in body, mind &amp; world.</span></p></div>`;
+const MK_KEY=`<div class="mk-key mk-key-top"><p><span class="ms-ic must" aria-hidden="true">&#9733;</span><span><b>Non-negotiable</b><br>The few practices that matter most to you now, already steady or still growing.</span></p><p><span class="ms-ic imp" aria-hidden="true">&#8593;</span><span><b>Improve</b><br>Your main focus among them: one in God contact, one in body, mind &amp; world.</span></p></div>`;
 /* With key: the meanings come first, then how the marks work in the chart. Without: just the three points (right after the guided setup). */
-const marksBody=(key=true)=>`${key?MK_KEY:''}<ul class="ms-pts ms-pts2 mn-pts${key?' mn-after':''}"><li>Your &#8593; and &#9733; lines come first.</li><li><b>Continue the chart</b> opens the rest of the chart, just as much a part of your introspection.</li><li>Tap a line&rsquo;s name to change its mark.</li></ul>`;
+const marksBody=(key=true)=>`${key?MK_KEY:''}<ul class="ms-pts ms-pts2 mn-pts${key?' mn-after':''}">${mustList().length||impList().length?`<li>Your &#8593; and &#9733; lines come first.</li><li>The rest waits under <b style="white-space:nowrap">Continue the chart</b>, just as much a part of your introspection.</li><li>Tap a line&rsquo;s name to change its mark.</li>`:`<li>No marks yet, so your whole chart is open.</li><li>Tap a line&rsquo;s name to mark it.</li>`}</ul>`;
 /* First evening: the new user chooses their own marks in two short steps, instead of default stars. */
 let msStep=-1,msSel={},msMsg='',msWas={};
 let msForce=false;/* set when the guided setup is opened from the marks card after marking by hand */
@@ -1239,7 +1234,7 @@ const MS_GROUPS=[['God contact',()=>ord('god'),'god'],['Body, mind & world',()=>
 function msHTML(){
   /* Four short steps over the visible (blurred) chart: ★ God contact, ★ body-mind-world, ↑ God contact, ↑ body-mind-world. */
   const wrap=h=>`<div class="ms-bg" role="dialog" aria-modal="true" aria-label="Set up your marks"><section class="card ms-card${msStep<0?' ms-intro':''}">${h}</section></div>`;
-  if(msStep<0)return wrap(`<h3>Making the most of Reflect</h3>
+  if(msStep<0)return wrap(`<h3>Your evening chart</h3>
     <p>The questions here come from the introspection chart in Lesson 69, <i>The Art of Introspection</i>.</p>
     <p>The app shapes the chart around <b><i>your</i> journey, with two simple marks</b>. Set them up now, or explore first.</p>
     <div class="ms-act ms-act2"><button class="link quiet" data-act="mslater">Later</button><button class="btn" data-act="msbegin">Set up</button></div>`);
@@ -1254,7 +1249,7 @@ function msHTML(){
   const none=imp&&!pick(subs?[].concat(...subs.map(([,sf])=>sf())):f()).length;
   const area=god?'God contact':'body, mind &amp; world';
   const lead=!imp?'Choose a few practices that matter most to you right now, whether they\u2019re already steady or still growing.'
-    :god?'Choose from your non-negotiables the <b>one</b> you want to focus on most. A few goals have a far better chance of success than many.':'Choose from your non-negotiables <b>up to two</b> you want to focus on most.';
+    :god?'Choose from your non-negotiables the <b>one</b> you want to focus on most.':'Choose from your non-negotiables the <b>one</b> you want to focus on most.';
   const n=msStep+1;
   return wrap(`<div class="ms-prog" aria-label="Step ${n} of 4"><span class="mono">${n} OF 4</span><div class="ms-bar"><i style="width:${n*25}%"></i></div></div>
     <h3 class="ms-h"><span class="ms-ic ${imp?'imp':'must'}" aria-hidden="true">${imp?'&#8593;':'&#9733;'}</span>${imp?'Improve in '+area:'Non-negotiables in '+area}</h3>
@@ -1270,7 +1265,7 @@ function msFinish(lvl){msForce=false;const keepImp=lvl>1;const m={};if(lvl)Objec
 /* Retired: the marks card and its ? now explain ★ and ↑, so this tip only repeated them. */
 const markTipHTML=i=>false&&!G.tipMark&&view==='reflect'&&String(tipMarkAt)===String(i)?`<div class="hint first-tip mk-tip"><p><b>&#9733; Non-negotiable:</b> practices you keep no matter what.<br><b>&#8593; Improve:</b> what you&rsquo;re working on most right now.</p><p class="tip-ok"><span></span><button class="btn sm" data-act="tipok" data-k="tipMark">Got it</button></p></div>`:'';
 function markRowHTML(i){const m=markOf(i),c=cardOf(i),cur=impIn(c);
-  return markTipHTML(i)+`<div class="mk-row" role="group" aria-label="Highlight ${esc(markName(i))}"><button type="button" class="mkb must" data-act="mark" data-i="${i}" data-v="must" aria-pressed="${m==='must'||m==='imp'}">&#9733; Non-negotiable</button><button type="button" class="mkb imp" data-act="mark" data-i="${i}" data-v="imp" aria-pressed="${m==='imp'}">&#8593; Improve</button>${markMsg===i?`<div class="mk-msg" role="status"><p>${c==='god'?`One Improve in God contact at a time: a few goals are easier to keep than many. You\u2019re improving ${esc(markName(cur[0]))} now.`:`Two Improves in body, mind &amp; world at a time: a few goals are easier to keep than many. You\u2019re improving ${cur.map(j=>esc(markName(j))).join(' and ')} now.`}</p><div class="mk-sw">${c==='god'?`<button type="button" class="btn sm ghost" data-act="impswap" data-i="${i}" data-o="${cur[0]}">Switch to ${esc(markName(i))}</button>`:cur.map(j=>`<button type="button" class="btn sm ghost" data-act="impswap" data-i="${i}" data-o="${j}">Replace ${esc(markName(j))}</button>`).join('')}</div></div>`:''}${swapMsg&&String(swapMsg.i)===String(i)?`<div class="mk-msg mk-ok" role="status"><p>Now focusing on ${esc(markName(swapMsg.i))}. ${esc(markName(swapMsg.o))} stays &#9733; non-negotiable.</p></div>`:''}</div>`}
+  return markTipHTML(i)+`<div class="mk-row" role="group" aria-label="Highlight ${esc(markName(i))}"><button type="button" class="mkb must" data-act="mark" data-i="${i}" data-v="must" aria-pressed="${m==='must'||m==='imp'}">&#9733; Non-negotiable</button>${m?`<button type="button" class="mkb imp" data-act="mark" data-i="${i}" data-v="imp" aria-pressed="${m==='imp'}">&#8593; Improve</button>`:''}${markMsg===i?`<div class="mk-msg" role="status"><p>One Improve in ${c==='god'?'God contact':'body, mind &amp; world'} at a time. You\u2019re improving ${esc(markName(cur[0]))} now.</p><div class="mk-sw"><button type="button" class="btn sm ghost" data-act="impswap" data-i="${i}" data-o="${cur[0]}">Switch to ${esc(markName(i))}</button></div></div>`:''}${swapMsg&&String(swapMsg.i)===String(i)?`<div class="mk-msg mk-ok" role="status"><p>Now focusing on ${esc(markName(swapMsg.i))}. ${esc(markName(swapMsg.o))} stays &#9733; non-negotiable.</p></div>`:''}</div>`}
 function markKeyHTML(){
   /* The list of marks no longer shows here (the lines carry their own ★/↑ and bars; Journey has the summary).
      Only the one-time note for new users stays. */
@@ -1678,7 +1673,9 @@ let gradMsgK=null;
 const eveToday=()=>view==='reflect'&&rmode==='evening'&&viewDate===TODAY;
 function gradAt(i){if(!eveToday())return '';const x=steadyImp().find(o=>String(o.k)===String(i));return (x?gradCard(x.k,x.y):'')+(String(gradMsgK)===String(i)&&markOf(i)?gradMsgHTML():'')}
 /* After "Choose something else" the line folds away, so its reply shows where the marked lines end. */
-const gradGoneMsg=c=>eveToday()&&gradMsg&&gradMsgK!=null&&!markOf(gradMsgK)&&cardOf(gradMsgK)===c?gradMsgHTML():'';
+const gradGoneMsg=c=>(eveToday()&&gradMsg&&gradMsgK!=null&&!markOf(gradMsgK)&&cardOf(gradMsgK)===c?gradMsgHTML():'')+unMsgHTML(c);
+/* Removing ★ from an ↑ line removes both; say so where the marked lines end, with Undo. */
+const unMsgHTML=c=>unMsg&&cardOf(unMsg.i)===c&&!markOf(unMsg.i)?`<p class="hint un-msg" role="status">&#9733; and &#8593; removed from ${esc(markName(unMsg.i))}. An Improve needs to be a non-negotiable. <button type="button" class="link" data-act="unundo">Undo</button></p>`:'';
 /* Journey: how often the non-negotiables were all kept this week, and each highlighted line day by day. */
 function keptHTML(mk){
   const ms=mustList(),im=impList();if(!ms.length&&!im.length)return '';
@@ -1899,7 +1896,7 @@ function reflectHTML(){
   ${viewDate===TODAY?'':`<p class="mono mute r-date">${esc(sub).toUpperCase()}</p>`}
   ${viewDate!==TODAY?`<p class="hint" style="margin:-4px 0 12px">Reading an earlier reflection. <button class="link" data-act="rtoday">Back to today</button></p>`:''}
   ${c&&rmode==='week'?carryHTML(c):''}${(()=>{const w=weekCarry();return w?carryHTML(w):''})()}${rmode==='week'?yourWeekHTML():''}
-  ${rmode==='evening'?`<div class="ev-title"><h2>What did I do today? <button class="qhelp" data-act="taphelp" aria-expanded="${showTap||(!G.tipTap&&introStep<0)}" aria-label="How does this work?">?</button></h2>${msOn()?msHTML():''}${msLaterOn()?msLaterHTML():''}${!msOn()&&!showTap&&G.markSetup&&!G.markNote&&(mustList().length||impList().length)?'<div class="rnote lnote first-tip q-bubble" role="note"><p><b>How your marks work</b></p>'+marksBody()+'<div class="mn-foot"><span>To see this again, tap the <b>?</b></span><button class="btn sm" data-act="tipok" data-k="markNote">Got it</button></div></div>':''}${showTap||(!G.tipTap&&introStep<0&&!msOn()&&!msLaterOn())?`<div class="rnote lnote first-tip q-bubble ch-help" role="note"><p><b>How your marks work</b></p>${marksBody()}${!G.markSetup?'<button class="link ms-guide" data-act="msguide">Set up all your marks</button>':''}<div class="mn-foot">${G.tipTap&&!tapAuto?'<span></span><button class="btn sm" data-act="taphelp">Close</button>':tapAuto?'<span>To see this again, tap the <b>?</b> above</span><button class="btn sm" data-act="taphelp">Got it</button>':'<span>To see this again, tap the <b>?</b></span><button class="btn sm" data-act="tipok" data-k="tipTap">Got it</button>'}</div></div>`:''}</div>${markKeyHTML()}`:''}
+  ${rmode==='evening'?`<div class="ev-title"><h2>What did I do today? <button class="qhelp" data-act="taphelp" aria-expanded="${showTap||(!G.tipTap&&introStep<0)}" aria-label="How does this work?">?</button></h2>${msOn()?msHTML():''}${msLaterOn()?msLaterHTML():''}${!msOn()&&!showTap&&G.markSetup&&!G.markNote?'<div class="rnote lnote first-tip q-bubble" role="note"><p><b>How your marks work</b></p>'+marksBody()+'<div class="mn-foot"><span>To see this again, tap the <b>?</b></span><button class="btn sm" data-act="tipok" data-k="markNote">Got it</button></div></div>':''}${showTap||(!G.tipTap&&introStep<0&&!msOn()&&!msLaterOn())?`<div class="rnote lnote first-tip q-bubble ch-help" role="note"><p><b>How your marks work</b></p>${marksBody()}${!G.markSetup?'<button class="link ms-guide" data-act="msguide">Set up all your marks</button>':''}<div class="mn-foot">${G.tipTap&&!tapAuto?'<span></span><button class="btn sm" data-act="taphelp">Close</button>':tapAuto?'<span>To see this again, tap the <b>?</b> above</span><button class="btn sm" data-act="taphelp">Got it</button>':'<span>To see this again, tap the <b>?</b></span><button class="btn sm" data-act="tipok" data-k="tipTap">Got it</button>'}</div></div>`:''}</div>${markKeyHTML()}`:''}
   <section class="card rcard">
     ${pr}
     ${showLearn?`<div class="q-block"><label class="q" for="rlearn">${learnLabel}</label>${ta('rlearn','rlearn',r.learned)}</div>`:''}
@@ -2383,22 +2380,8 @@ const setBody=k=>`<div class="set-body"${setOpen[k]?'':' hidden'}>`;
 /* After about a week of use, invite the user once to write their own why. */
 let whyOpen=false;
 const usedDays=()=>Object.keys(D).filter(k=>{const d=D[k];return k<=TODAY&&d&&((d.intro||[]).some(v=>v>0)||[].concat(d.am||[],d.pm||[]).some(v=>v>0))}).length;
-function whyAskHTML(){
-  if(PREVIEW||introStep>=0)return '';
-  if(!whyOpen&&(G.whyAsked||(G.why||'').trim()||usedDays()<5))return '';
-  return `<section class="card why-ask"><h3>Why does Self-realization matter to you?</h3>${whyOpen?`<label class="sr" for="why-a">My why</label><textarea id="why-a" rows="3" data-bind="why" placeholder="One or two sentences in your own words">${esc(G.why||'')}</textarea><div class="jn-act"><button class="btn" data-act="whydone">Save</button></div>`:`<p>Write your answer in one or two sentences. It will greet you each morning in place of Master&rsquo;s words.</p><div class="jn-act"><button class="link quiet" data-act="whyno">Not now</button><button class="btn" data-act="whywrite">Write my why</button></div>`}</section>`;
-}
-/* Once a day, on the first open: the user's own why, for a couple of seconds. Tap to go straight in. */
-function showWhy(){
-  /* Their own why if written; otherwise a line from Paramahansa Yogananda. */
-  if(PREVIEW||DEMO||introStep>=0||G.whyDay===TODAY)return;
-  G.whyDay=TODAY;save('goals',G);
-  const mk=$('.brand-mark'),o=document.createElement('div');o.className='why-splash';o.setAttribute('role','dialog');o.setAttribute('aria-label','A thought for today');
-  o.innerHTML=`<div class="ws-in">${mk?mk.outerHTML:''}<p class="ws-t">Man has come on earth solely to learn to know God.</p><p class="ws-by">Paramahansa Yogananda</p></div><p class="ws-tap">Tap to continue</p>`;
-  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
-  let done=false;const close=()=>{if(done)return;done=true;o.classList.remove('on');setTimeout(()=>o.remove(),500)};
-  o.addEventListener('click',close);setTimeout(close,2800);
-}
+
+
 function settingsHTML(){
   return `<div class="set-head"><button class="link" data-act="setback">&larr; Back</button><h2>Settings</h2></div>
   <p class="intro-link"><button class="link" data-act="introgo">How Sadhana Compass works</button></p>
@@ -2411,7 +2394,7 @@ function settingsHTML(){
   <section class="card set-card">
     ${setHead('ic','My introspection chart',(()=>{const b=impList().length,a=mustList().length+b;return a?`${a} &#9733; &middot; ${b} &#8593;`:'Nothing marked'})())}${setBody('ic')}
     <div class="lbl" style="margin-top:10px">Highlighted practices ${hq('mk')}</div>
-    ${ht('mk','<b>&#9733; Non-negotiable:</b> the few practices that matter most to you right now, whether they&rsquo;re already steady or still growing.<span style="display:block;height:8px"></span><b>&#8593; Improve:</b> the non-negotiables you want to focus on most. One in God contact, up to two in body, mind &amp; world. When it&rsquo;s steady, make it &#9733; Non-negotiable. If something else matters more, unmark it and choose a new focus.<span style="display:block;height:8px"></span>After about a month of steady Yes, the app will ask once whether to keep improving it, make it non-negotiable or choose something else.')}
+    ${ht('mk','<b>&#9733; Non-negotiable:</b> the few practices that matter most to you now, already steady or still growing.<span style="display:block;height:8px"></span><b>&#8593; Improve:</b> your main focus among them: one in God contact, one in body, mind &amp; world. When it&rsquo;s steady, make it &#9733; Non-negotiable. If something else matters more, unmark it and choose a new focus.<span style="display:block;height:8px"></span>After about a month of steady Yes, the app will ask once whether to keep improving it, make it non-negotiable or choose something else.')}
     <div class="mk-set">${['god','body','mind','world'].map(g=>`<div class="grp-h">${esc(pillarName(g))}</div>`+(g==='body'?['sleep']:[]).concat(ord(g)).map(i=>`<div class="row2"><span class="rq">${esc(markName(i))}</span>${markRowHTML(i).replace('class="mk-row"','class="mk-row" style="margin:0"')}</div>`).join('')).join('')}</div>
     <div class="lbl" style="margin-top:16px"><label for="sleepgoal-s" style="display:inline;margin:0">My ideal hours of sleep</label> ${hq('sg')}</div>
     ${ht('sg','Sleep counts as Yes when you reach these hours and it was deep, Partly when only one of the two is true, and No when neither is.')}
@@ -2505,7 +2488,7 @@ function act(a,ds){
     case 'gradfree':{const k=ds.i==='sleep'?'sleep':+ds.i;G.mark=G.mark||{};G.markTouched=true;delete G.mark[k];gradMsgK=k;gradMsg=esc(markName(k))+' is unmarked. Tap a line to choose a new focus.';save('goals',G);render();clearTimeout(gradT);gradT=setTimeout(()=>{gradMsg='';render()},7000);break}
     case 'mark':{const i=ds.i==='sleep'?'sleep':+ds.i,v=ds.v,cur=markOf(i);G.mark=G.mark||{};G.markTouched=true;
       /* ↑ sits on top of ★: removing ↑ keeps ★; removing ★ removes both. */
-      if(v==='must'&&cur)delete G.mark[i];
+      if(v==='must'&&cur){delete G.mark[i];if(cur==='imp'){unMsg={i};clearTimeout(unT);unT=setTimeout(()=>{unMsg=null;render()},6000)}}
       else if(v==='imp'&&cur==='imp')G.mark[i]='must';
       else if(v==='imp'&&impIn(cardOf(i)).length>=IMP_CAP[cardOf(i)]){markMsg=i;swapMsg=null;render();clearTimeout(markMsgT);markMsgT=setTimeout(()=>{markMsg=-1;render()},15000);break}
       else G.mark[i]=v;
@@ -2513,6 +2496,7 @@ function act(a,ds){
       const firstHand=!G.markSetup&&!G.markHelp&&G.mark[i];if(firstHand){G.markHelp=true;showTap=true;keyOpen=true;tapAuto=true}
       markMsg=-1;save('goals',G);render();if(firstHand){const c=$('.ch-help');if(c)window.scrollTo({top:c.getBoundingClientRect().top+scrollY-130,behavior:'smooth'})}break}
     /* Switch the Improve slot to a new line in one tap; then offer to keep the old one as non-negotiable. */
+    case 'unundo':{if(unMsg){G.mark=G.mark||{};G.mark[unMsg.i]='imp';save('goals',G);unMsg=null;clearTimeout(unT);render()}break}
     case 'impswap':{const i=ds.i==='sleep'?'sleep':+ds.i,o=ds.o==='sleep'?'sleep':+ds.o;G.mark=G.mark||{};G.markTouched=true;G.mark[o]='must';G.mark[i]='imp';save('goals',G);
       markMsg=-1;clearTimeout(markMsgT);swapMsg={i,o};clearTimeout(swapT);swapT=setTimeout(()=>{swapMsg=null;render()},4000);render();
       /* The line moves up to the marked lines, so follow it there and flash it once. */
@@ -2523,7 +2507,7 @@ function act(a,ds){
       if(want==='imp'&&msSel[k]==='imp'){msSel[k]='must';render();break}
       if(want==='imp'&&msSel[k]!=='must')break;
       if(want==='imp'){const c=cardOf(k==='sleep'?'sleep':+k),n=Object.keys(msSel).filter(j=>msSel[j]==='imp'&&cardOf(j==='sleep'?'sleep':+j)===c).length;
-        if(n>=IMP_CAP[c]){msMsg={c,sub:(c==='duty'?(MS_GROUPS[1][3].find(([,sf])=>sf().map(String).includes(String(k)))||[])[0]:null),t:(()=>{const ch=Object.keys(msSel).filter(j=>msSel[j]==='imp'&&cardOf(j==='sleep'?'sleep':+j)===c).map(j=>'<b>'+esc(markName(j==='sleep'?'sleep':+j))+'</b>').join(' and ');return c==='god'?`Only one in God contact. You&rsquo;ve chosen ${ch}; unselect it to choose another.`:`Up to two in body, mind &amp; world. You&rsquo;ve chosen ${ch}; unselect one to choose another.`})()};render();break}}
+        if(n>=IMP_CAP[c]){/* One per area: the ↑ simply moves to the new choice; the old one stays ★. */Object.keys(msSel).forEach(j=>{if(msSel[j]==='imp'&&cardOf(j==='sleep'?'sleep':+j)===c)msSel[j]='must'})}}
       msSel[k]=want;render();break}
     case 'msnext':msStep++;msMsg='';render();{const b=$('.ms-bg');if(b)b.scrollTop=0}break;
     case 'msbegin':msStep=0;msMsg='';render();break;
@@ -2601,7 +2585,7 @@ function act(a,ds){
     case 'introback':introStep=Math.max(0,introStep-1);setView(INTRO_TABS[introStep]);break;
     case 'pvstart':PREVIEW=true;for(const k in D)delete D[k];for(const k in W)delete W[k];G=normGoals(null);showTap=false;digOpen=-1;chartOff=0;qPick=-1;learnArea='God contact';learnOpen=false;learnQ='';viewDate=TODAY;D[TODAY]=newDay(TODAY);rmode=curSess()==='am'?'morning':'evening';introStep=0;setStatus('local');setView('today');break;
     case 'smpstart':{PREVIEW=true;SAMPLE=true;for(const k in D)delete D[k];for(const k in W)delete W[k];
-      G=normGoals({introDone:true,tipTap:true,tipPrac:true,legendDone:true,routineSet:true,sleepGoal:7,markTouched:true,lessons:[{at:addDays(TODAY,-61),n:53},{at:addDays(TODAY,-47),n:54},{at:addDays(TODAY,-33),n:55},{at:addDays(TODAY,-19),n:56},{at:addDays(TODAY,-5),n:57}],mark:{21:'must',0:'must',2:'must',1:'must',3:'imp',18:'imp',6:'imp'}});
+      G=normGoals({introDone:true,tipTap:true,tipPrac:true,legendDone:true,routineSet:true,sleepGoal:7,markTouched:true,lessons:[{at:addDays(TODAY,-61),n:53},{at:addDays(TODAY,-47),n:54},{at:addDays(TODAY,-33),n:55},{at:addDays(TODAY,-19),n:56},{at:addDays(TODAY,-5),n:57}],mark:{21:'must',0:'must',2:'must',1:'must',3:'imp',18:'imp',6:'must'}});
       Object.assign(D,sampleJournal());D[TODAY]=newDay(TODAY);
       showTap=false;digOpen=-1;chartOff=0;qPick=-1;learnArea='God contact';learnOpen=false;learnQ='';viewDate=TODAY;rmode='evening';introStep=-1;setStatus('local');/* Until Sunday the sample's current week is incomplete, so open on last week's full chart; › shows this week. */{const wd=pdate(TODAY).getDay();if(wd!==0)chartOff=1}setView(ds.v==='journey'?'journey':'reflect');window.scrollTo({top:0});break}
     case 'charopen':{charOpen[viewDate+':'+ds.i]=true;render();/* Focus inside the same tap, so the phone keyboard opens straight away. */const t=document.getElementById('rans-'+ds.i);if(t){t.focus({preventScroll:false})}break}
